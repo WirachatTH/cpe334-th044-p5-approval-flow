@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-08 |
 | Sprint | 3 (slice 1 delivered for Deliverable 2) |
-| Status | Agreed at v0.2; slice 1 implemented (not yet reviewed); slices 2 and 3 not implemented (Draft → Agreed → Implemented → Verified) |
+| Status | Agreed at v0.2; slice 1 implemented, reviewed and merged in PR #80; slices 2 and 3 not implemented (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-16, FR-17; FR-05, FR-07; BR-08, BR-18; NFR-02, NFR-06, NFR-11 |
 | GitHub Issue | #79 |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -21,6 +21,7 @@
 | 0.1 | 2026-11-28 | Menelaus122 | First complete draft | Issue #79 | |
 | 0.2 | 2026-11-28 | Menelaus122 | AC-F08-08 adds requests that match the filters but are not in the inbox, and a status the inbox never holds; §1.3 keeps the scope and the search apart. §1.4 says that `from` and `to` compare the day of the first submission, and that a filter written as a list or an object is refused (AC-F08-09). AC-F08-03 covers both midnights. | Review of PR #80, points 1 to 5; agreed with these changes | #80 |
 | 0.3 | 2026-11-28 | Menelaus122 | Slice 1 is implemented: status, section 6, and section 7 filled in; two further cases under TEST-F08-10. No change to any AC or behaviour. | Evidence of the implementation | #80 |
+| 0.4 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #80 | |
 
 ---
 

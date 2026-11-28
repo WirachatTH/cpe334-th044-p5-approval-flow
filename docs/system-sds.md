@@ -23,6 +23,7 @@
 | 0.10 | 2026-11-27 | Menelaus122 | Section 3.4: the new enum values of Sprint 2 are a decided exception to the rollback rule (SRS D-15). | Review of PR #73 |
 | 0.11 | 2026-11-27 | Menelaus122 | A fifth constraint of F-07, `request_first_approval_scope`. | Review of PR #77 |
 | 0.12 | 2026-11-28 | Menelaus122 | F-08: filters on the lists, the decided route and screen, and paging (slices 2 and 3 in Sprint 3). | Issue #79 (F-08) |
+| 0.16 | 2026-11-29 | Menelaus122 | The data diagram shows the first-approval relation of F-07, which the entity table already lists. | Issue #88 |
 
 ---
 
@@ -119,6 +120,7 @@ erDiagram
   User ||--o{ Request : "submits (requesterId)"
   User ||--o{ Request : "is assigned (assignedReviewerId)"
   User |o--o{ Request : "decided (decidedById)"
+  User |o--o{ Request : "gave first approval (firstApprovedById)"
   Request ||--|{ RequestEvent : "history"
   User ||--o{ RequestEvent : "acts (actorId)"
 ```

@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-03 |
 | Sprint | 1 |
-| Status | v0.6 behaviour implemented (rejection category, #65; evidence in F-04 section 6); the review of PR #66 is open (Draft → Agreed → Implemented → Verified) |
+| Status | Implemented: the v0.6 change was reviewed and merged in PR #66 and released in `v1.2.0-lab7`; the changes of v0.8 to v0.10 belong to F-06, F-07, and F-08 (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-04, FR-05, FR-06; BR-03, BR-04, BR-05, BR-06, BR-07, BR-08, BR-13 (submission entry), BR-15; NFR-02, NFR-07, NFR-11 |
 | GitHub Issue | #7 (contract), #10 (implementation), #65 (v0.6 change) |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -28,6 +28,7 @@
 | 0.8 | 2026-11-27 | Menelaus122 | `RequestDetail` gains `revision`, and the status and history values gain those of return and resubmission (F-06 contract §2.2). The exact key list of `TEST-F03-01` and `-12` gains `revision`. | Issue #71 (F-06) | #71 |
 | 0.9 | 2026-11-27 | Menelaus122 | `RequestDetail` gains `firstApproval`, and the detail is also visible to a reviewer while the request waits for a second approval and to the second decider (F-07 contract §2.2). The exact key list of `TEST-F03-01` and `-12` gains `firstApproval`. | Issue #76 (F-07) | #76 |
 | 0.10 | 2026-11-28 | Menelaus122 | My Requests accepts the filters of the F-08 contract (§1.4, §2.2). Without parameters it answers as before until F-08 slice 3 adds paging. | Issue #79 (F-08) | #79 |
+| 0.11 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #66 | |
 
 ---
 
