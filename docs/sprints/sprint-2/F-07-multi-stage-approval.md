@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-07 |
 | Sprint | 2 |
-| Status | Implemented: agreed at v0.2, reviewed and merged in PR #77, released in PR #83; the changes of v0.4 and v0.5 were reviewed and merged in PR #80 (Draft → Agreed → Implemented → Verified) |
+| Status | Implemented: agreed at v0.2, reviewed and merged in PR #77, released in PR #83; the changes of v0.4 and v0.5 were reviewed and merged in PR #80 and released in PR #90 (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-15; FR-06, FR-07, FR-11; BR-08, BR-09, BR-10, BR-11, BR-12, BR-13, BR-14, BR-17; NFR-02, NFR-07, NFR-11 |
 | GitHub Issue | #76 |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -24,6 +24,7 @@
 | 0.4 | 2026-11-28 | Menelaus122 | The first approval stands above the decision panel (§2.1, AC-F07-17), so a second reviewer reads it before deciding. AC-F07-15 names a rejected request with one person as both approvers, and AC-F07-17 any other `403`; the constraint and that message were already specified. | Approving review of PR #77, points a, b, and d | #80 |
 | 0.5 | 2026-11-28 | Menelaus122 | Section 7: the evidence of the changes made after the review of PR #77. No change to any AC or behaviour. | Evidence of the follow-ups | #80 |
 | 0.6 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #77, #80, and #83 | |
+| 0.7 | 2026-11-29 | Menelaus122 | Status row: released in PR #90. No change to any AC, behaviour, or test. | Issue #86 | |
 
 ---
 

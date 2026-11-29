@@ -7,8 +7,8 @@
 > Status: Sprint 1 requirements verified at the commit named in section 4. Section 5 lists the acceptance criteria added
 > after the Sprint 1 release, for Lab 5, and the results of the Lab 5 checks for NFR-08, NFR-10, NFR-15, and NFR-16.
 > Section 6 lists the results of change request #65 (Lab 7), sections 7 to 9 those of F-06, F-07, and the first part of
-> F-08, and section 10 the checks on the deployed service after the Sprint 2 release. What is only **Specified** is not
-> implemented.
+> F-08, section 10 the checks on the deployed service after the Sprint 2 release, and section 11 those after the release
+> of the first part of F-08. What is only **Specified** is not implemented.
 
 ## Version history
 
@@ -38,6 +38,8 @@
 | 0.22 | 2026-11-29 | Menelaus122 | `AC-F10-12` is added to the row of NFR-05; Q-07 and Q-08 are decided. `AC-F09-06`, `AC-F09-09`, `AC-F10-04`, `AC-F10-05`, `AC-F10-07`, and `AC-F10-10` are revised. Nothing of F-09 or F-10 is implemented. | Review of PR #85 |
 | 0.23 | 2026-11-29 | Menelaus122 | The note on NFR-14 names the temporary service of `AC-F10-05`. No status or link changes. | Issue #88: review of PR #85 |
 | 0.24 | 2026-11-29 | Menelaus122 | The new section 10 records the checks on the deployed service after the Sprint 2 release; the coverage gaps of FR-13 to FR-15, BR-16, and BR-17 and the status line follow. No AC, TEST, status of section 1, or earlier figure changes. | Issue #88; checks after release PR #83 |
+| 0.25 | 2026-11-29 | Menelaus122 | The new section 11 records the release of PR #90 and the checks on the deployed service after it; the coverage gap of FR-16, FR-17, and BR-18 follows. The extra blank line at the end of the file is removed. No AC, TEST, status of section 1, or earlier figure changes. | Issue #86; review of PR #89 |
+| 0.26 | 2026-11-29 | Menelaus122 | Section 11 adds the check of the filter bar of My Requests that WirachatTH did by hand with the keyboard; the coverage gap of FR-16 follows. No AC, TEST, status, or earlier figure changes. | Issue #86; WirachatTH's report during the review of PR #91 |
 
 ---
 
@@ -113,7 +115,7 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 | NFR-11 | The automated part (messages beside fields, `aria-describedby`, status as text) is verified. The keyboard-only journey TEST-REL-04 (Playwright, keyboard events only, no mouse) passes on the five main screens. It is not a pass by a person (RD-7). | Done by hand by WirachatTH on 15 Nov 2026 on the deployed service, whose server and client code are identical to the tag `v1.0.0-sprint1` (it is not the code of `v1.1.0-lab5`, which adds the build footer); recorded in Deliverable 1, Part F.5 (Figures 14 to 21). |
 | FR-13, FR-14, BR-16 | Verified by automated tests. The normal path was run on the deployed service after the Sprint 2 release (section 10); the refusals were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
 | FR-15, BR-17 | Verified by automated tests. The normal path and the amount of exactly 100,000.00 were run on the deployed service after the Sprint 2 release (section 10); the refusals and an amount just above the threshold were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
-| FR-16, FR-17, BR-18 | F-08 slice 1 (filtering and search) is implemented and verified (section 9). Slices 2 (FR-17, decided requests) and 3 (paging) are specified, not implemented. | Slices 2 and 3 in Sprint 3 (#79). |
+| FR-16, FR-17, BR-18 | F-08 slice 1 (filtering and search) is implemented, verified (section 9), and released; its normal path and two refusals were run on the deployed service, and the filter bar of My Requests was tried by hand with the keyboard (section 11). It was not tried there whether a filter could show another user's request. Slices 2 (FR-17, decided requests) and 3 (paging) are specified, not implemented. | Slices 2 and 3 in Sprint 3 (#79). |
 | FR-18 | Specified in the F-09 contract, not implemented. | Tests, then the implementation, in Sprint 3. |
 | NFR-12 to NFR-14 | Specified in the F-10 contract, not implemented. NFR-14 needs a measurement on a temporary deployed service (`AC-F10-05`). | Sprint 3, after F-08 slice 3. |
 | Q-05, Q-06, Q-07, Q-08 (SRS section 9) | Open questions that change F-06, F-07, F-09, and F-10. | Q-05 was decided in the F-06 contract (D-13). Q-06 was confirmed and recorded with the F-07 contract (D-14). Q-07 (no export, D-16) and Q-08 (a shared count, D-17) were decided with the F-09 and F-10 contracts (PR #85). |
@@ -455,3 +457,43 @@ features on the deployed service. They are not an AC test run, and the results i
 | 10. A request from before the release | FR-06 | REQ-000069 (made 27 November): readable, Rejected, "Category: Not recorded", with its two history entries | pass |
 | 11. Requester on the Review Inbox | FR-10, NFR-02 | Ploy on `/reviews` saw "This page is not available to you."; `GET /api/reviews/inbox` answered 403 | pass |
 
+## 11. Checks on the deployed service after the release of PR #90
+
+This release carries F-08 slice 1, the follow-ups of the review of PR #77 (the first approval above the decision panel),
+and the F-09 and F-10 contracts. These checks are not an AC test run, and the results in sections 8 and 9 stay as they
+were.
+
+| Item | Value |
+|---|---|
+| Deployed commit | `b2db8d7` (merge of PR #90 into `main`, 29 November 2026, 14:53 Thai time), tag `v1.4.0-d2` |
+| Deployment | Deploy demo run 46240065034: success. Migration execution `approval-flow-migrate-bsc2x` (no new migration). Revision `approval-flow-00011-nml`, image digest `sha256:b2bbb600d040232f9026a99f8800c49e7bd86b47ab8338a4f800fece6e86e0b9` |
+| Checks without signing in | 14:58: `/api/health`, `/api/ready`, and `/` answered 200; the two lists answered 401 |
+| Checks with signed-in accounts | 15:09 to 15:16, synthetic data |
+| Who | Menelaus122 typed every password and signed in (Ploy, Mint, then Anan). An AI tool operated the browser and read the pages and the status codes. WirachatTH did not take part. This is **not** a pass by a person by hand |
+| Not run | The return and resubmission journey (run on `50ae94f`, section 10), the refusals of F-07, whether a filter could show another user's request, a keyboard pass on the Review Inbox and the Sprint 2 screens, a performance measurement, and a rollback. Slices 2 and 3 of F-08, F-09, and F-10 are not implemented |
+
+| Check | Requirements | Observed | Result |
+|---|---|---|---|
+| 1. Health, readiness, build, and no session | FR-12, NFR-15, NFR-01 | Health, readiness (database connected), and the page answered 200; the two lists 401; the page showed `Build b2db8d7` | pass |
+| 2. Filter by status | FR-16, FR-05 | Ploy chose "Approved": only Approved rows, 38 as the API gives; the address held the status | pass |
+| 3. Search | FR-16 | Part of a title, and a request number in lower case: REQ-000073 only, both times | pass |
+| 4. Amount range | FR-16 | Minimum and maximum 100000: REQ-000074 only | pass |
+| 5. Date range | FR-16 | From and to 29 November: REQ-000072 to REQ-000074; after loading the address again both fields kept the date | pass |
+| 6. Invalid range | FR-16, NFR-11 | Maximum below minimum: "The maximum is below the minimum." at the maximum field, which had focus; no request was sent | pass |
+| 7. No match and clear | FR-16 | "No requests match these filters."; Clear filters showed all 62 rows | pass |
+| 8. Submit above the threshold | FR-04, BR-17 | REQ-000075 (250,000.00, to Mint): Submitted | pass |
+| 9. Refusals | NFR-06, NFR-02, FR-10 | `status=DONE` on the API: 400 `VALIDATION_ERROR`, "Choose a status from the list."; Ploy on `/reviews`: "This page is not available to you." | pass |
+| 10. Inbox filters and first approval | FR-07, FR-15, FR-16 | Mint's status field offered "All", "Submitted", and "Awaiting second approval"; the search "R2" found REQ-000075; her approval gave "Awaiting second approval" | pass |
+| 11. First approval above the panel | FR-07, FR-15, FR-16 | Anan filtered "Awaiting second approval" and opened REQ-000075, listed with "Second approval": the first approval stood above the decision panel | pass |
+| 12. Second approval | FR-15, BR-17, BR-13 | Anan approved: Approved, with both approvals in the history; after sign-out the two lists answered 401 | pass |
+
+**The filter bar of My Requests, by hand with the keyboard.** This check is separate from checks 1 to 12 and is recorded
+as WirachatTH reported it.
+
+| Item | Value |
+|---|---|
+| Who | WirachatTH, who did every step personally; an AI tool had drafted the steps |
+| When and where | 29 November, 15:47 to 15:50 Thai time, `Build b2db8d7`, browser Brave, signed in as Ploy |
+| Steps | Tab through the filter fields; search `REQ-000073`; Clear filters; the status "Rejected"; an invalid date and an invalid amount; a search without a result; Alt+Left |
+| Result | Every step behaved as expected; no problem found |
+| Scope | My Requests only. The Review Inbox was not tried |
