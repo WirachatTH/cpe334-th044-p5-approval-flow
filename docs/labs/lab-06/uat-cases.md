@@ -1,8 +1,8 @@
 # Lab 6: Sprint 1 user acceptance test (UAT) plan
 
-> DRAFT v0.3 (Issue #63). Written from the Sprint 1 contracts and the client
-> source. **Only partly executed against the deployed release**: the checks that need no password were run on
-> 2026-11-23; the signed-in cases are still to be run (see the dry-run record in section 4.5).
+> Version 0.4 (Issue #63). Written from the Sprint 1 contracts and the client source. Version 0.3 is the version sent
+> to TH-019; version 0.4 only corrects the expected text of UAT-12 step 1. Before the handoff our own dry run covered
+> only the checks that need no password, on 2026-11-23 (section 4.5).
 > Contains no secret: the demo password is handed over privately.
 > Expected results come from the Sprint 1 contracts (`docs/sprints/sprint-1/F-01` to `F-05`) and from the
 > messages that the client source actually shows (checked in `client/src` on `staging` 48469b2).
@@ -14,6 +14,7 @@
 | 0.1 | 2026-11-22 | Menelaus122 | First draft of the handoff and cases UAT-01 to UAT-12 | Lab 6 Part A |
 | 0.2 | 2026-11-23 | Menelaus122 | Added a Purpose line to every case and the dry-run record (4.5) | Handout section 3.1 asks each case for a purpose; wrong expected text would cause false defects |
 | 0.3 | 2026-11-23 | Menelaus122 | UAT-12 step 1: the message reads "1 minute" when N is 1, and "15 minutes" right after the sixth attempt. Section 4.5 filled in for the part of the dry run that needs no password | Dry run on the deployed release: the client builds this text from the `Retry-After` header (`client/src/screens/Login.tsx`) and the first draft did not mention the singular form |
+| 0.4 | 2026-11-29 | Menelaus122 | UAT-12 step 1: any wait from 1 to 15 minutes is correct; the sentence that expected "15 minutes" right after the sixth attempt is removed. Status line brought up to date. No other case changed | `AC-F01-07` allows a `Retry-After` from 1 to 900 seconds. TH-019 saw "14 minutes" and pointed out the difference |
 
 ---
 
@@ -234,7 +235,7 @@ After each refusal nothing is sent and the focus moves to the field. After all a
 
 | # | Action | Expected |
 |---|---|---|
-| 1 | Sign in as REQ-B with a wrong password six times in a row | The first five show "Email or password is incorrect." The sixth shows "Too many sign-in attempts. Try again in N minutes." (N from 1 to 15; it reads "1 minute" when N is 1). Expect "15 minutes" right after the sixth attempt |
+| 1 | Sign in as REQ-B with a wrong password six times in a row | The first five show "Email or password is incorrect." The sixth shows "Too many sign-in attempts. Try again in N minutes." Any whole N from 1 to 15 is correct, also right after the sixth attempt (`AC-F01-07`: a wait of 1 to 900 seconds); the message reads "1 minute" when N is 1 |
 | 2 | Immediately sign in as REQ-B with the **correct** password | Still refused with the "Too many sign-in attempts" message |
 | 3 | Sign in as REQ-A (a different account) | Allowed |
 
