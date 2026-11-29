@@ -1,34 +1,20 @@
-import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useApi } from "../context/AuthContext.js";
-import { formatAmount, formatDate, type InboxItem } from "../format.js";
+import { FilterBar } from "../components/FilterBar.js";
+import { formatAmount, formatDate, type InboxItem, type RequestStatus } from "../format.js";
+import { useFilteredList } from "../useFilteredList.js";
 
-// Review Inbox (F-04 contract §2.1): the requests assigned to me that wait for a decision, oldest first, with
-// loading, empty, and error states. Each row opens Request Detail, where the decision is made.
+// The two statuses the inbox can hold (F-07).
+const STATUSES: RequestStatus[] = ["SUBMITTED", "AWAITING_SECOND_APPROVAL"];
+
+// Review Inbox (F-04 contract §2.1, changed by F-07 and F-08): the requests I may decide next, oldest first, with
+// filters and with loading, empty, and error states. Each row opens Request Detail, where the decision is made.
 export function ReviewInbox() {
-  const api = useApi();
-  const [state, setState] = useState<{ kind: "loading" } | { kind: "error" } | { kind: "ready"; requests: InboxItem[] }>({
-    kind: "loading",
-  });
-
-  const load = useCallback(async () => {
-    setState({ kind: "loading" });
-    try {
-      const res = await api("/api/reviews/inbox");
-      if (!res.ok) return setState({ kind: "error" });
-      setState({ kind: "ready", requests: (await res.json()).requests });
-    } catch {
-      setState({ kind: "error" });
-    }
-  }, [api]);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+  const { state, reload, filtered, bar } = useFilteredList<InboxItem>("/api/reviews/inbox");
 
   return (
     <section>
       <h1>Review Inbox</h1>
+      <FilterBar {...bar} statuses={STATUSES} />
       {state.kind === "loading" && (
         <div className="centered" role="status">
           <div className="spinner" aria-hidden="true" />
@@ -40,12 +26,14 @@ export function ReviewInbox() {
           <p role="alert" className="form-error">
             Something went wrong. Please try again.
           </p>
-          <button type="button" onClick={() => void load()}>
+          <button type="button" onClick={() => void reload()}>
             Try again
           </button>
         </div>
       )}
-      {state.kind === "ready" && state.requests.length === 0 && <p>No requests are waiting for your review.</p>}
+      {state.kind === "ready" && state.requests.length === 0 && (
+        <p>{filtered ? "No requests match these filters." : "No requests are waiting for your review."}</p>
+      )}
       {state.kind === "ready" && state.requests.length > 0 && (
         <table>
           <thead>
@@ -63,7 +51,15 @@ export function ReviewInbox() {
                 <td>
                   <Link to={`/requests/${request.id}`}>{request.requestNumber}</Link>
                 </td>
-                <td>{request.title}</td>
+                <td>
+                  {request.title}
+                  {request.status === "AWAITING_SECOND_APPROVAL" && (
+                    <>
+                      {" "}
+                      <span className="status status-awaiting_second_approval">Second approval</span>
+                    </>
+                  )}
+                </td>
                 <td>{request.requester.name}</td>
                 <td className="amount">{formatAmount(request.amount)}</td>
                 <td>{formatDate(request.createdAt)}</td>

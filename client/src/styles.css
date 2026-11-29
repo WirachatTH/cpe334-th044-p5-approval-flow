@@ -106,6 +106,23 @@ button:disabled {
   max-width: 400px;
 }
 
+/* The filter bar of a list (F-08): the fields wrap onto as many rows as the screen needs. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.filters .field {
+  flex: 1 1 200px;
+}
+
+.filters .actions {
+  flex-basis: 100%;
+}
+
 .field {
   margin-bottom: 16px;
 }
@@ -221,6 +238,17 @@ td.amount {
 .status-rejected {
   color: var(--error);
   background: #fde8e6;
+}
+
+.status-returned {
+  background: #e3edf9;
+  border-color: #2b5c9e;
+  color: #1d416f;
+}
+
+.status-awaiting_second_approval {
+  color: #5b2a86;
+  background: #f0e6fa;
 }
 
 .details {

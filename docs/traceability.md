@@ -4,9 +4,11 @@
 > Every baseline FR, BR, and important NFR from [`srs.md`](srs.md) appears in section 1. The features are in
 > [`features.md`](features.md). Later-sprint requirements have a feature and a sprint now; their AC and TEST IDs are added
 > when their contract is written.
-> Status: Sprint 1 requirements verified at the commit named in section 4; later sprints planned. Section 5 lists the
-> acceptance criteria added after the Sprint 1 release, for Lab 5, and the results of the Lab 5 checks for NFR-08, NFR-10,
-> NFR-15, and NFR-16.
+> Status: Sprint 1 requirements verified at the commit named in section 4. Section 5 lists the acceptance criteria added
+> after the Sprint 1 release, for Lab 5, and the results of the Lab 5 checks for NFR-08, NFR-10, NFR-15, and NFR-16.
+> Section 6 lists the results of change request #65 (Lab 7), sections 7 to 9 those of F-06, F-07, and the first part of
+> F-08, and section 10 the checks on the deployed service after the Sprint 2 release. What is only **Specified** is not
+> implemented.
 
 ## Version history
 
@@ -17,6 +19,25 @@
 | 0.3 | 2026-11-15 | Menelaus122 | The rows for FR-16, FR-17, FR-18, and BR-18 and the coverage-gap row say that the contracts of F-08, F-09, and F-10 are written in Sprint 2 (`plan.md` section 3), not at the start of Sprint 3. No sprint allocation and no result changes. | Review of PR #48, and the description of PR #50 |
 | 0.4 | 2026-11-16 | Menelaus122 | New section 5: AC-F05-29 and AC-F05-30 (the build footer, Lab 5 R-08) with their TESTs and results. Sections 1 to 4, and the Sprint 1 figures in them, are unchanged. | PRs #56 and #57 added the two ACs after the release |
 | 0.5 | 2026-11-22 | Menelaus122 | The status of NFR-08, NFR-10, NFR-15, and NFR-16 in sections 1 and 2 follows the Lab 5 checks, which are listed in section 5. The keyboard pass by a person (NFR-11, RD-7) is recorded as done in sections 1, 2, and 4. The Sprint 1 figures in section 4 (108 ACs, 107 automated, tested at `7f8cf54`) and every AC and TEST row are unchanged. | The deployment (PRs #58, #59, #60) gave the evidence; the keyboard pass was done on 15 Nov, after section 4 was written |
+| 0.6 | 2026-11-22 | Menelaus122 | The NFR-11 row in section 2 names the tag that the code of the keyboard pass is identical to (`v1.0.0-sprint1`) and says it is not the code of `v1.1.0-lab5`. No status, AC, TEST, or figure changes. | Review of PR #61: "the release tag" could be read as the Lab 5 release, which changes 6 client files for the footer |
+| 0.7 | 2026-11-26 | Menelaus122 | The BR-12 row follows the revised rule and lists AC-F04-24 to AC-F04-29, which are specified and not yet implemented. The Sprint 1 figures in section 4 are unchanged. | Change request #65 (Lab 7) |
+| 0.8 | 2026-11-26 | Menelaus122 | FR-09, BR-12, and NFR-07 list the acceptance criteria of the rejection category (AC-F04-30 to AC-F04-34), specified and not yet implemented. | Change request #65 (Lab 7) |
+| 0.9 | 2026-11-26 | Menelaus122 | FR-06, FR-08, BR-09, BR-10, BR-11, BR-13, NFR-02, and NFR-11 list the acceptance criteria of #65 that link to them (AC-F04-24, -26 to -29, -31, -32, and -34), specified and not yet implemented. | Review of PR #66 |
+| 0.10 | 2026-11-26 | Menelaus122 | Change request #65 is implemented: the rows of section 1 that it revised are Verified at `5890f39`, and the new section 6 lists AC-F04-24 to AC-F04-34 with their tests and results. Sections 3 to 5 are unchanged. | Implementation of #65 (PR #66) |
+| 0.11 | 2026-11-27 | Menelaus122 | The F-06 contract defines AC-F06-01 to AC-F06-24: the rows of FR-13, FR-14, and BR-16 are Specified, and the other rows that its ACs link to list them. Nothing of F-06 is implemented. | Issue #71 |
+| 0.12 | 2026-11-27 | Menelaus122 | The F-07 contract defines AC-F07-01 to AC-F07-20: the rows of FR-15 and BR-17 are Specified, and the other rows that its ACs link to list them. Nothing of F-07 is implemented. | Issue #76 |
+| 0.13 | 2026-11-27 | Menelaus122 | AC-F06-25 to AC-F06-28 are listed in the rows they link to, specified and not implemented. | Review of PR #73 |
+| 0.14 | 2026-11-27 | Menelaus122 | AC-F06-29 is listed in the rows of FR-14 and BR-11, specified and not implemented. | Second review of PR #73 |
+| 0.15 | 2026-11-27 | Menelaus122 | F-06 is implemented: the rows its ACs link to are Verified at `e6369bc`, and the new section 7 lists AC-F06-01 to AC-F06-29 with their tests. | Implementation of #71 (PR #73) |
+| 0.16 | 2026-11-28 | Menelaus122 | F-07 is implemented: the rows its ACs link to are Verified at `84aee97`, and the new section 8 lists AC-F07-01 to AC-F07-20 with their tests. AC-F05-02 and AC-F05-19 are marked as revised to five accounts. The two test gaps found in the review of PR #73 are covered at `073c02a` (a case under TEST-F06-17 and one under TEST-F06-22). | Implementation of #76 (PR #77) |
+| 0.17 | 2026-11-28 | Menelaus122 | The F-08 contract defines AC-F08-01 to AC-F08-22: the rows of FR-16, FR-17, and BR-18 are Specified, and the other rows that its ACs link to list them. Nothing of F-08 is implemented. | Issue #79 (F-08) |
+| 0.18 | 2026-11-28 | Menelaus122 | The two test gaps and the screen order found in the review of PR #77 are covered at `920b78e`, `3932403`, and `965bfa6` (cases under TEST-F07-15 and TEST-F07-17); the suites passed at `fcdba09` (section 8). | Follow-ups of the review of PR #77 (PR #80) |
+| 0.19 | 2026-11-28 | Menelaus122 | F-08 slice 1 is implemented: AC-F08-01 to AC-F08-13 are verified at `71e32d1` (new section 9). The ACs of slices 2 and 3 stay specified. | Implementation of #79 (PR #80) |
+| 0.20 | 2026-11-28 | Menelaus122 | The F-09 contract defines AC-F09-01 to AC-F09-13: the rows of FR-18 are Specified, and the other rows that its ACs link to list them. Nothing of F-09 is implemented. | Issue #84 (F-09) |
+| 0.21 | 2026-11-28 | Menelaus122 | The F-10 contract defines AC-F10-01 to AC-F10-11: the rows of NFR-12 to NFR-14 are Specified, and the other rows that its ACs link to list them. Nothing of F-10 is implemented. | Issue #84 (F-10) |
+| 0.22 | 2026-11-29 | Menelaus122 | `AC-F10-12` is added to the row of NFR-05; Q-07 and Q-08 are decided. `AC-F09-06`, `AC-F09-09`, `AC-F10-04`, `AC-F10-05`, `AC-F10-07`, and `AC-F10-10` are revised. Nothing of F-09 or F-10 is implemented. | Review of PR #85 |
+| 0.23 | 2026-11-29 | Menelaus122 | The note on NFR-14 names the temporary service of `AC-F10-05`. No status or link changes. | Issue #88: review of PR #85 |
+| 0.24 | 2026-11-29 | Menelaus122 | The new section 10 records the checks on the deployed service after the Sprint 2 release; the coverage gaps of FR-13 to FR-15, BR-16, and BR-17 and the status line follow. No AC, TEST, status of section 1, or earlier figure changes. | Issue #88; checks after release PR #83 |
 
 ---
 
@@ -24,7 +45,7 @@
 
 How to read it:
 - Every Sprint 1 AC has one TEST with the same number: `AC-F04-09` is checked by `TEST-F04-09`. Section 4 lists each pair with the actual test file, test name, and result.
-- A status of **Verified** means every linked test passed in the run in section 4. **Planned** means the feature and sprint are allocated and the AC and TEST IDs do not exist yet. NFR-08, NFR-10, NFR-15, and NFR-16 have no test: their status comes from the Lab 5 check named in the row, and section 5 lists the result. **Partly verified** means only part of that evidence exists.
+- A status of **Verified** means every linked test passed in the run in section 4. **Planned** means the feature and sprint are allocated and the AC and TEST IDs do not exist yet. **Specified** means a contract defines them and they are not implemented. NFR-08, NFR-10, NFR-15, and NFR-16 have no test: their status comes from the Lab 5 check named in the row, and section 5 lists the result. **Partly verified** means only part of that evidence exists.
 - `SYS-nn` is a cross-cutting responsibility from [`features.md`](features.md) section 2.
 
 | Requirement | Feature or responsibility | Sprint | Verification (AC / TEST) | Status |
@@ -33,53 +54,53 @@ How to read it:
 | FR-02 Sign out | F-01 | 1 | AC-F01-12, AC-F01-13, AC-F01-18, AC-F01-21 | Verified |
 | FR-03 Stay signed in | F-01 | 1 | AC-F01-09, AC-F01-17, AC-F01-19 | Verified |
 | FR-04 Submit a request | F-03 | 1 | AC-F03-01, AC-F03-02, AC-F03-10, AC-F03-15, AC-F03-16, AC-F03-17, AC-F03-20 | Verified |
-| FR-05 List own requests | F-03 | 1 | AC-F03-11, AC-F03-18, AC-F03-20, AC-F03-21 | Verified |
-| FR-06 Request detail and history | F-03, F-04 | 1 | AC-F03-12, AC-F03-19, AC-F03-21, AC-F04-13 | Verified |
-| FR-07 Review inbox | F-04 | 1 | AC-F04-01, AC-F04-02, AC-F04-15, AC-F04-16, AC-F04-20, AC-F04-23 | Verified |
-| FR-08 Approve | F-04 | 1 | AC-F04-03, AC-F04-04, AC-F04-18, AC-F04-20 | Verified |
-| FR-09 Reject with a reason | F-04 | 1 | AC-F04-05, AC-F04-13 | Verified |
-| FR-10 Navigation by role | F-02 | 1 | AC-F02-11, AC-F02-12 | Verified |
-| FR-11 Seeded accounts | F-05 | 1 | AC-F05-02, AC-F05-03, AC-F05-19 | Verified |
+| FR-05 List own requests | F-03; F-08 | 1 | AC-F03-11, AC-F03-18, AC-F03-20, AC-F03-21; Sprint 3 (F-08): AC-F08-10 | Verified; the F-08 ACs are verified at `71e32d1` (section 9) |
+| FR-06 Request detail and history | F-03, F-04; F-06; F-07 | 1 | AC-F03-12, AC-F03-19, AC-F03-21, AC-F04-13; revised (#65): AC-F04-32, AC-F04-34; Sprint 2 (F-06): AC-F06-23; Sprint 2 (F-07): AC-F07-10, AC-F07-18 | Verified; the ACs of #65 at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8) |
+| FR-07 Review inbox | F-04; F-06; F-07; F-08 | 1 | AC-F04-01, AC-F04-02, AC-F04-15, AC-F04-16, AC-F04-20, AC-F04-23; Sprint 2 (F-06): AC-F06-07; Sprint 2 (F-07): AC-F07-11, AC-F07-18; Sprint 3 (F-08): AC-F08-08, AC-F08-12 | Verified; the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8); the F-08 ACs are verified at `71e32d1` (section 9) |
+| FR-08 Approve | F-04 | 1 | AC-F04-03, AC-F04-04, AC-F04-18, AC-F04-20; revised (#65): AC-F04-26, AC-F04-31 | Verified; the ACs of #65 at `5890f39` (section 6) |
+| FR-09 Reject with a category and a reason | F-04 | 1 | AC-F04-05, AC-F04-13; revised (#65): AC-F04-25, AC-F04-29, AC-F04-32, AC-F04-34 | Verified; the ACs of #65 at `5890f39` (section 6) |
+| FR-10 Navigation by role | F-02; F-06 | 1 | AC-F02-11, AC-F02-12; Sprint 2 (F-06): AC-F06-20, AC-F06-26 | Verified; the F-06 ACs are verified at `e6369bc` (section 7) |
+| FR-11 Seeded accounts | F-05; F-07 | 1 | AC-F05-02, AC-F05-03, AC-F05-19 (-02 and -19 revised by F-07: five accounts); Sprint 2 (F-07): AC-F07-16 | Verified; AC-F05-02 and AC-F05-19 as revised, and AC-F07-16, passed at `84aee97` (section 8) |
 | FR-12 Health and readiness | F-02, F-05 | 1 | AC-F02-13, AC-F05-08, AC-F05-09, AC-F05-10 | Verified |
-| FR-13 Return for changes | F-06 | 2 | AC and TEST IDs are defined in the F-06 contract at the start of Sprint 2 | Planned |
-| FR-14 Edit and resubmit | F-06 | 2 | AC and TEST IDs are defined in the F-06 contract at the start of Sprint 2 | Planned |
-| FR-15 Second approval | F-07 | 2 | AC and TEST IDs are defined in the F-07 contract at the start of Sprint 2 | Planned |
-| FR-16 Filter and search | F-08 | 3 | AC and TEST IDs are defined in the F-08 contract, written in Sprint 2 (plan.md section 3) | Planned |
-| FR-17 Decided requests | F-08 | 3 | AC and TEST IDs are defined in the F-08 contract, written in Sprint 2 (plan.md section 3) | Planned |
-| FR-18 Summaries | F-09 | 3 | AC and TEST IDs are defined in the F-09 contract, written in Sprint 2 (plan.md section 3) | Planned |
+| FR-13 Return for changes | F-06 | 2 | AC-F06-01, AC-F06-19, AC-F06-23, AC-F06-24 | Verified at `e6369bc` (section 7) |
+| FR-14 Edit and resubmit | F-06 | 2 | AC-F06-07, AC-F06-08, AC-F06-16, AC-F06-21, AC-F06-24, AC-F06-25, AC-F06-29 | Verified at `e6369bc` (section 7) |
+| FR-15 Second approval | F-07 | 2 | AC-F07-01, AC-F07-03, AC-F07-04, AC-F07-05, AC-F07-17, AC-F07-19 | Verified at `84aee97` (section 8) |
+| FR-16 Filter and search | F-08 | 3 | AC-F08-01, AC-F08-02, AC-F08-03, AC-F08-04, AC-F08-05, AC-F08-06, AC-F08-08, AC-F08-09, AC-F08-10, AC-F08-11, AC-F08-12, AC-F08-13, AC-F08-16, AC-F08-19, AC-F08-20, AC-F08-21, AC-F08-22 | Slice 1 (AC-F08-01 to AC-F08-06 and AC-F08-08 to AC-F08-13) verified at `71e32d1` (section 9); the others are specified, not implemented |
+| FR-17 Decided requests | F-08 | 3 | AC-F08-14, AC-F08-15, AC-F08-16, AC-F08-18 | Specified |
+| FR-18 Summaries | F-09 | 3 | AC-F09-01, AC-F09-02, AC-F09-03, AC-F09-06, AC-F09-07, AC-F09-09, AC-F09-10, AC-F09-11, AC-F09-12, AC-F09-13 | Specified |
 | BR-01 Session required | F-02 | 1 | AC-F02-01 | Verified |
 | BR-02 One role, from the session | F-02 | 1 | AC-F02-07 | Verified |
 | BR-03 Requester is the session user | F-03 | 1 | AC-F03-03 | Verified |
-| BR-04 Amount range | F-03 | 1 | AC-F03-05, AC-F03-09 | Verified |
-| BR-05 Title and description | F-03 | 1 | AC-F03-06 | Verified |
+| BR-04 Amount range | F-03; F-06 | 1 | AC-F03-05, AC-F03-09; Sprint 2 (F-06): AC-F06-10, AC-F06-11 | Verified; the F-06 ACs are verified at `e6369bc` (section 7) |
+| BR-05 Title and description | F-03; F-06 | 1 | AC-F03-06; Sprint 2 (F-06): AC-F06-10, AC-F06-11 | Verified; the F-06 ACs are verified at `e6369bc` (section 7) |
 | BR-06 Reviewer rule | F-03 | 1 | AC-F03-07, AC-F03-08, AC-F03-09, AC-F03-10 | Verified |
 | BR-07 Number and first status | F-03 | 1 | AC-F03-01, AC-F03-03, AC-F03-04, AC-F03-09 | Verified |
-| BR-08 Who can see a request | F-03, F-04 (SYS-07) | 1 | AC-F03-11, AC-F03-12, AC-F03-13, AC-F04-01, AC-F04-09 | Verified |
-| BR-09 Only the assigned reviewer decides | F-02, F-04 | 1 | AC-F02-03, AC-F04-09, AC-F04-10, AC-F04-16 | Verified |
-| BR-10 No self-approval | F-04 | 1 | AC-F04-08, AC-F04-23 | Verified |
-| BR-11 Only SUBMITTED is decided | F-04 | 1 | AC-F04-07, AC-F04-11, AC-F04-19 | Verified |
-| BR-12 Rejection reason | F-04 | 1 | AC-F04-04, AC-F04-05, AC-F04-06, AC-F04-14, AC-F04-17, AC-F04-21, AC-F04-22 | Verified |
-| BR-13 Append-only history | F-03, F-04 | 1 | AC-F03-01, AC-F04-03, AC-F04-05, AC-F04-14 | Verified |
-| BR-14 Competing decisions | F-04 | 1 | AC-F04-12, AC-F04-19 | Verified |
-| BR-15 No edit after submission | F-03 | 1 | AC-F03-14 | Verified |
-| BR-16 Return rules | F-06 | 2 | AC and TEST IDs are defined in the F-06 contract at the start of Sprint 2 | Planned |
-| BR-17 Multi-stage threshold | F-07 | 2 | AC and TEST IDs are defined in the F-07 contract at the start of Sprint 2; the threshold and status name are provisional (Q-06) | Planned |
-| BR-18 Scope of lists and reports | F-08, F-09 (SYS-07) | 3 | AC and TEST IDs are defined in the F-08 contract, written in Sprint 2 (plan.md section 3); Sprint 1 applies it to the two lists that exist (TEST-F03-11, TEST-F04-01) | Planned |
-| NFR-01 Authentication enforced | F-01, F-02, F-05 (SYS-03) | 1 | AC-F01-09, AC-F02-01, AC-F02-02, AC-F02-09, AC-F05-24 | Verified |
-| NFR-02 Authorization in the backend | F-02, F-03, F-04 (SYS-03) | 1 | AC-F02-03, AC-F02-04, AC-F02-05, AC-F02-06, AC-F02-07, AC-F02-08, AC-F02-09, AC-F02-12, AC-F02-14, AC-F03-13, AC-F04-09, AC-F04-10 | Verified |
+| BR-08 Who can see a request | F-03, F-04 (SYS-07); F-06; F-07; F-08; F-09 | 1 | AC-F03-11, AC-F03-12, AC-F03-13, AC-F04-01, AC-F04-09; Sprint 2 (F-06): AC-F06-04, AC-F06-12, AC-F06-26; Sprint 2 (F-07): AC-F07-09, AC-F07-10, AC-F07-11; Sprint 3 (F-08): AC-F08-07; Sprint 3 (F-09): AC-F09-04, AC-F09-05 | Verified; the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8); the F-08 ACs are verified at `71e32d1` (section 9); the F-09 ACs are specified, not implemented |
+| BR-09 Only the assigned reviewer decides | F-02, F-04; F-07 | 1 | AC-F02-03, AC-F04-09, AC-F04-10, AC-F04-16; revised (#65): AC-F04-27; Sprint 2 (F-07): AC-F07-06, AC-F07-08, AC-F07-09 | Verified; the ACs of #65 at `5890f39` (section 6); the F-07 ACs are verified at `84aee97` (section 8) |
+| BR-10 No self-approval | F-04; F-06; F-07 | 1 | AC-F04-08, AC-F04-23; revised (#65): AC-F04-27; Sprint 2 (F-06): AC-F06-04; Sprint 2 (F-07): AC-F07-07, AC-F07-15 | Verified; the ACs of #65 at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8) |
+| BR-11 Only SUBMITTED is decided | F-04; F-06; F-07 | 1 | AC-F04-07, AC-F04-11, AC-F04-19; revised (#65): AC-F04-24; Sprint 2 (F-06): AC-F06-05, AC-F06-06, AC-F06-13, AC-F06-29; Sprint 2 (F-07): AC-F07-12 | Verified; the ACs of #65 at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8) |
+| BR-12 Rejection reason | F-04; F-07 | 1 | AC-F04-04, AC-F04-05, AC-F04-06, AC-F04-14, AC-F04-17, AC-F04-21, AC-F04-22; revised rule (#65): AC-F04-24, AC-F04-25, AC-F04-26, AC-F04-27, AC-F04-28, AC-F04-29, AC-F04-30, AC-F04-31, AC-F04-32, AC-F04-33, AC-F04-34; Sprint 2 (F-07): AC-F07-04, AC-F07-05 | Verified; the ACs of #65 at `5890f39` (section 6); the F-07 ACs are verified at `84aee97` (section 8) |
+| BR-13 Append-only history | F-03, F-04; F-06; F-07 | 1 | AC-F03-01, AC-F04-03, AC-F04-05, AC-F04-14; revised (#65): AC-F04-32; Sprint 2 (F-06): AC-F06-01, AC-F06-08, AC-F06-16, AC-F06-18, AC-F06-28; Sprint 2 (F-07): AC-F07-01, AC-F07-03 | Verified; the ACs of #65 at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8) |
+| BR-14 Competing decisions | F-04; F-06; F-07 | 1 | AC-F04-12, AC-F04-19; Sprint 2 (F-06): AC-F06-17; Sprint 2 (F-07): AC-F07-13, AC-F07-14 | Verified; the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8) |
+| BR-15 No edit after submission | F-03; F-06 | 1 | AC-F03-14; Sprint 2 (F-06): AC-F06-09, AC-F06-13 | Verified; the F-06 ACs are verified at `e6369bc` (section 7) |
+| BR-16 Return rules | F-06 | 2 | AC-F06-01, AC-F06-02, AC-F06-03, AC-F06-04, AC-F06-05, AC-F06-08, AC-F06-09, AC-F06-12, AC-F06-14, AC-F06-15, AC-F06-20, AC-F06-22 | Verified at `e6369bc` (section 7) |
+| BR-17 Multi-stage threshold | F-07 | 2 | AC-F07-01, AC-F07-02, AC-F07-06, AC-F07-07, AC-F07-14, AC-F07-15, AC-F07-20 | Verified at `84aee97` (section 8) |
+| BR-18 Scope of lists and reports | F-08, F-09 (SYS-07) | 3 | AC-F08-07, AC-F08-08, AC-F08-14, AC-F08-17; Sprint 1 applies it to the two lists that exist (TEST-F03-11, TEST-F04-01); Sprint 3 (F-09): AC-F09-04, AC-F09-05, AC-F09-06 | AC-F08-07 and AC-F08-08 verified at `71e32d1` (section 9); AC-F08-14 and AC-F08-17 are specified, not implemented; the F-09 ACs are specified, not implemented |
+| NFR-01 Authentication enforced | F-01, F-02, F-05 (SYS-03); F-09 | 1 | AC-F01-09, AC-F02-01, AC-F02-02, AC-F02-09, AC-F05-24; Sprint 3 (F-09): AC-F09-08 | Verified; the F-09 ACs are specified, not implemented |
+| NFR-02 Authorization in the backend | F-02, F-03, F-04 (SYS-03); F-06; F-07; F-08; F-09; F-10 | 1 | AC-F02-03, AC-F02-04, AC-F02-05, AC-F02-06, AC-F02-07, AC-F02-08, AC-F02-09, AC-F02-12, AC-F02-14, AC-F03-13, AC-F04-09, AC-F04-10; revised (#65): AC-F04-27; Sprint 2 (F-06): AC-F06-04, AC-F06-09, AC-F06-12; Sprint 2 (F-07): AC-F07-08, AC-F07-09, AC-F07-10; Sprint 3 (F-08): AC-F08-07, AC-F08-17; Sprint 3 (F-09): AC-F09-04; Sprint 3 (F-10): AC-F10-11 | Verified; the ACs of #65 at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8); AC-F08-07 is verified at `71e32d1` (section 9); AC-F08-17 is specified, not implemented; the F-09 ACs are specified, not implemented; the F-10 ACs are specified, not implemented |
 | NFR-03 Password hashing | F-01, F-05 | 1 | AC-F01-01, AC-F05-05, AC-F05-07 | Verified |
-| NFR-04 Session protection | F-01 | 1 | AC-F01-01, AC-F01-06, AC-F01-10, AC-F01-11, AC-F01-12, AC-F01-19, AC-F01-21 | Verified |
-| NFR-05 Sign-in throttle | F-01 | 1 | AC-F01-05, AC-F01-07, AC-F01-08, AC-F01-16, AC-F01-20 | Verified |
-| NFR-06 Safe errors | F-01, F-02, F-05 (SYS-01) | 1 | AC-F01-04, AC-F02-05, AC-F02-10, AC-F02-13, AC-F02-15, AC-F05-10, AC-F05-24, AC-F05-25 | Verified |
-| NFR-07 Database integrity | F-03, F-04 (SYS-04) | 1 | AC-F03-09, AC-F04-14 | Verified |
+| NFR-04 Session protection | F-01; F-10 | 1 | AC-F01-01, AC-F01-06, AC-F01-10, AC-F01-11, AC-F01-12, AC-F01-19, AC-F01-21; Sprint 3 (F-10): AC-F10-10 | Verified; the F-10 ACs are specified, not implemented |
+| NFR-05 Sign-in throttle | F-01; F-10 | 1 | AC-F01-05, AC-F01-07, AC-F01-08, AC-F01-16, AC-F01-20; Sprint 3 (F-10): AC-F10-06, AC-F10-07, AC-F10-08, AC-F10-12 | Verified; the F-10 ACs are specified, not implemented |
+| NFR-06 Safe errors | F-01, F-02, F-05 (SYS-01); F-08; F-09; F-10 | 1 | AC-F01-04, AC-F02-05, AC-F02-10, AC-F02-13, AC-F02-15, AC-F05-10, AC-F05-24, AC-F05-25; Sprint 3 (F-08): AC-F08-06; Sprint 3 (F-09): AC-F09-07; Sprint 3 (F-10): AC-F10-09 | Verified; the F-08 ACs are verified at `71e32d1` (section 9); the F-09 ACs are specified, not implemented; the F-10 ACs are specified, not implemented |
+| NFR-07 Database integrity | F-03, F-04 (SYS-04); F-06; F-07 | 1 | AC-F03-09, AC-F04-14; revised (#65): AC-F04-33; Sprint 2 (F-06): AC-F06-18; Sprint 2 (F-07): AC-F07-15, AC-F07-20 | Verified; the ACs of #65 at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8) |
 | NFR-08 Persistence | F-05, SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 check C-05: a request created before a restart and a redeploy is still there afterwards, with before and after evidence on the deployed service | Verified (Lab 5 check C-05, section 5) |
 | NFR-09 Configuration and secrets | F-05 (SYS-02) | 1 | AC-F05-03, AC-F05-04, AC-F05-05, AC-F05-06, AC-F05-18, AC-F05-20, AC-F05-21, AC-F05-22, AC-F05-27 | Verified |
 | NFR-10 Reproducible build | F-05, SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 check C-03: a fresh clone builds, migrates, seeds, and answers 200 on `/api/ready` | Verified (Lab 5 check C-03, section 5) |
-| NFR-11 Basic usability | F-01, F-03, F-04 (SYS-06) | 1 | AC-F01-15, AC-F03-16, AC-F03-18, AC-F04-17 | Verified (automated, including the keyboard-only journey TEST-REL-04); the pass by a person (RD-7) was done by hand on 15 Nov 2026 (section 2) |
-| NFR-12 Accessibility (WCAG 2.1 AA) | F-10, SYS-06 | 3 | Playwright with axe on every main screen; TEST IDs in the F-10 contract | Planned |
-| NFR-13 Responsiveness | F-10, SYS-06 | 3 | Playwright screenshots and layout checks at 390 × 844, 820 × 1180, and 1440 × 900; TEST IDs in the F-10 contract | Planned |
-| NFR-14 Performance | F-10 | 3 | A scripted timing run of 50 requests per operation on the deployed service; TEST IDs in the F-10 contract | Planned |
-| NFR-15 Operability | SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 pipeline run (smoke test after every deploy) and the Cloud Run revision tag (C-06) | Verified (Lab 5 check C-06; the smoke test does not sign in, section 5) |
+| NFR-11 Basic usability | F-01, F-03, F-04 (SYS-06); F-06; F-07; F-08; F-09; F-10 | 1 | AC-F01-15, AC-F03-16, AC-F03-18, AC-F04-17; revised (#65): AC-F04-28, AC-F04-29; Sprint 2 (F-06): AC-F06-19, AC-F06-21, AC-F06-24, AC-F06-25, AC-F06-27; Sprint 2 (F-07): AC-F07-17; Sprint 3 (F-08): AC-F08-11, AC-F08-13, AC-F08-18, AC-F08-22; Sprint 3 (F-09): AC-F09-11, AC-F09-12; Sprint 3 (F-10): AC-F10-02, AC-F10-09 | Verified (automated, including the keyboard-only journey TEST-REL-04); the pass by a person (RD-7) was done by hand on 15 Nov 2026 (section 2); AC-F04-28 and AC-F04-29 verified at `5890f39` (section 6); the F-06 ACs are verified at `e6369bc` (section 7); the F-07 ACs are verified at `84aee97` (section 8); AC-F08-11 and AC-F08-13 are verified at `71e32d1` (section 9); AC-F08-18 and AC-F08-22 are specified, not implemented; the F-09 ACs are specified, not implemented; the F-10 ACs are specified, not implemented |
+| NFR-12 Accessibility (WCAG 2.1 AA) | F-10, SYS-06 | 3 | AC-F10-01, AC-F10-02 | Specified |
+| NFR-13 Responsiveness | F-10, SYS-06 | 3 | AC-F10-03, AC-F10-04 | Specified |
+| NFR-14 Performance | F-10 | 3 | AC-F10-05 | Specified |
+| NFR-15 Operability | SYS-05; F-10 | Lab 5 (Sprint 1 release) | Lab 5 pipeline run (smoke test after every deploy) and the Cloud Run revision tag (C-06); Sprint 3 (F-10): AC-F10-11 | Verified (Lab 5 check C-06; the smoke test does not sign in, section 5); the F-10 ACs are specified, not implemented |
 | NFR-16 Cost | SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | Partly verified (budget and database size shown; section 5) |
 
 ## 2. Coverage gaps
@@ -89,9 +110,13 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 | Requirement | Gap | Plan |
 |---|---|---|
 | NFR-08, NFR-10, NFR-15, NFR-16 | No automated Sprint 1 test: they can only be checked on a fresh clone or on the deployed service. | Checked in Lab 5: C-03 (NFR-10), C-05 (NFR-08), C-06 (NFR-15), and the Console screenshots (NFR-16). The results are in section 5. NFR-16 is only partly verified: the budget and the database size are shown, but the Cloud Run instance limits and the storage setting are set in `deploy/deploy.sh` and not shown in a Console screenshot. |
-| NFR-11 | The automated part (messages beside fields, `aria-describedby`, status as text) is verified. The keyboard-only journey TEST-REL-04 (Playwright, keyboard events only, no mouse) passes on the five main screens. It is not a pass by a person (RD-7). | Done by hand by WirachatTH on 15 Nov 2026 on the deployed service, whose server and client code are identical to the release tag; recorded in Deliverable 1, Part F.5 (Figures 14 to 21). |
-| FR-13 to FR-18, BR-16 to BR-18, NFR-12 to NFR-14 | No AC or TEST yet. | Allocated to F-06 to F-10 in section 1. The contract of each feature is written before its tests and code: at the start of Sprint 2 for F-06 and F-07, and during Sprint 2 for F-08, F-09, and F-10 (plan.md section 3). |
-| Q-05, Q-06, Q-07, Q-08 (SRS section 9) | Open questions that change F-06, F-07, F-09, and F-10. | Q-05 is decided in the F-06 contract and Q-06 in the F-07 contract (Sprint 2), Q-07 in the F-09 contract and Q-08 in F-10 (Sprint 3). BR-17 carries provisional values until Q-06 is closed. |
+| NFR-11 | The automated part (messages beside fields, `aria-describedby`, status as text) is verified. The keyboard-only journey TEST-REL-04 (Playwright, keyboard events only, no mouse) passes on the five main screens. It is not a pass by a person (RD-7). | Done by hand by WirachatTH on 15 Nov 2026 on the deployed service, whose server and client code are identical to the tag `v1.0.0-sprint1` (it is not the code of `v1.1.0-lab5`, which adds the build footer); recorded in Deliverable 1, Part F.5 (Figures 14 to 21). |
+| FR-13, FR-14, BR-16 | Verified by automated tests. The normal path was run on the deployed service after the Sprint 2 release (section 10); the refusals were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
+| FR-15, BR-17 | Verified by automated tests. The normal path and the amount of exactly 100,000.00 were run on the deployed service after the Sprint 2 release (section 10); the refusals and an amount just above the threshold were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
+| FR-16, FR-17, BR-18 | F-08 slice 1 (filtering and search) is implemented and verified (section 9). Slices 2 (FR-17, decided requests) and 3 (paging) are specified, not implemented. | Slices 2 and 3 in Sprint 3 (#79). |
+| FR-18 | Specified in the F-09 contract, not implemented. | Tests, then the implementation, in Sprint 3. |
+| NFR-12 to NFR-14 | Specified in the F-10 contract, not implemented. NFR-14 needs a measurement on a temporary deployed service (`AC-F10-05`). | Sprint 3, after F-08 slice 3. |
+| Q-05, Q-06, Q-07, Q-08 (SRS section 9) | Open questions that change F-06, F-07, F-09, and F-10. | Q-05 was decided in the F-06 contract (D-13). Q-06 was confirmed and recorded with the F-07 contract (D-14). Q-07 (no export, D-16) and Q-08 (a shared count, D-17) were decided with the F-09 and F-10 contracts (PR #85). |
 
 Self-registration, password recovery, account administration, real payments, attachments, notifications, comments, delegation, single sign-on, and multiple organisations are excluded on purpose (SRS section 3.2), so they have no feature.
 
@@ -265,3 +290,168 @@ NFR-08, NFR-10, NFR-15, and NFR-16 had no automated Sprint 1 test (section 2). T
 | NFR-08 Persistence | C-05 | REQ-000004 was created on 16 Nov at 22:28 on revision `approval-flow-00003-l98` and left Submitted. Run 43899764286 deployed the new revision `approval-flow-00004-rq6`. At 23:18 the same four requests were listed and REQ-000004 was still Submitted; it was decided at 23:19 on the new revision | Verified. A restart without a new revision was not run separately: each revision starts new containers |
 | NFR-15 Operability | C-06 | Run 43899764286, started by the merge of release PR #59 (commit `21b7135`, tag `v1.1.0-lab5`): the tests, the image tagged with the full commit, the migration job `approval-flow-migrate-zlb8p` before the service changed, the deploy by digest, and the smoke test of `/api/health`, `/api/ready`, and `/`. The serving revision has the digest of the image tagged `21b7135…`, and the Login page shows `Build 21b7135` | Verified. The smoke test does not sign in (`SMOKE_EMAIL` and `SMOKE_PASSWORD` are not set) |
 | NFR-16 Cost | Console | The budget `CPE334-TH044-P5-alert` (alerts only, at 10, 20, 50, and 90 percent) and the Cloud SQL instance `approval-flow-pg` (PostgreSQL 16, 1 vCPU, single zone) are shown in the Lab 5 report (Figures 19 and 6). The Cloud Run limits (minimum 0, maximum 3 instances) and the storage setting (10 GB, auto-increase off) are set in `deploy/deploy.sh` and are not shown in a Console screenshot | Partly verified |
+
+## 6. Change request #65 (Lab 7)
+
+BR-12 and FR-09 were revised after the Sprint 1 release: a rejection needs a category and a reason of at least 10
+characters ([F-04](sprints/sprint-1/F-04-review-decision.md) v0.8 to v0.10). The Sprint 1 figures in sections 1 to 4 stay as
+they were when that release was verified.
+
+| Item | Value |
+|---|---|
+| Code commit tested | `5890f39` (branch `feat/65-rejection-reason-min-length`, PR #66) |
+| Server | `cd server && npm test`: 14 files, **145 passed, 0 failed, 0 skipped** |
+| Client | `cd client && npm test`: 9 files, **54 passed, 0 failed, 0 skipped** |
+| End-to-end | `cd client && npm run e2e` against an API from the same commit on a local database: **9 passed** |
+| Not run | The previous image against the new columns, the deployed service, and a keyboard pass by a person on the new select |
+
+| AC | TEST | Level | File | Test title (first case) | Tests | Result |
+|---|---|---|---|---|---|---|
+| AC-F04-24 | TEST-F04-24 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-24 / AC-F04-24: a rejection reason under 10 characters is refused, counted in code points | 1 | pass |
+| AC-F04-25 | TEST-F04-25 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-25 / AC-F04-25: ten characters after trimming are accepted and stored with the category | 1 | pass |
+| AC-F04-26 | TEST-F04-26 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-26 / AC-F04-26: an approval reason has no minimum | 1 | pass |
+| AC-F04-27 | TEST-F04-27 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-27 / AC-F04-27: who may decide is checked before the reason and the category | 1 | pass |
+| AC-F04-28 | TEST-F04-28 | component | `client/tests/sprint-1/DecisionPanel.test.tsx` | TEST-F04-28 / AC-F04-28 (a): a short reason and no category show both messages, with focus on the reason | 7 | pass |
+| AC-F04-29 | TEST-F04-29 | e2e | `client/e2e/sprint-1/reviews.spec.ts` | TEST-F04-29 / AC-F04-29: Mint rejects with a category chosen by keyboard, and Ploy sees both after a reload | 1 | pass |
+| AC-F04-30 | TEST-F04-30 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-30 / AC-F04-30: a missing or unknown category is refused, together with a short reason | 1 | pass |
+| AC-F04-31 | TEST-F04-31 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-31 / AC-F04-31: an approval takes no category | 1 | pass |
+| AC-F04-32 | TEST-F04-32 | API-DB | `server/tests/sprint-1/reviews.api.test.ts` | TEST-F04-32 / AC-F04-32: every category is stored and returned to the requester | 1 | pass |
+| AC-F04-33 | TEST-F04-33 | DB integration | `server/tests/sprint-1/request-constraints.db.test.ts` | TEST-F04-33 (controls): rejected rows with and without a category are accepted | 6 | pass |
+| AC-F04-34 | TEST-F04-34 | component | `client/tests/sprint-1/RequestDetail.test.tsx` | TEST-F04-34 / AC-F04-34: a rejection shows its category in the Decision section and the history | 3 | pass |
+
+## 7. Sprint 2: F-06, return and resubmission
+
+[F-06](sprints/sprint-2/F-06-return-and-resubmission.md) v0.3. The Sprint 1 figures in section 4 stay as they were.
+
+| Item | Value |
+|---|---|
+| Code commit tested | `e6369bc` (branch `feat/71-return-and-resubmit`, PR #73) |
+| Server | `cd server && npm test`: 20 files, **174 passed, 0 failed, 0 skipped** |
+| Client | `cd client && npm test`: 12 files, **77 passed, 0 failed, 0 skipped** |
+| End-to-end | `cd client && npm run e2e -- --workers=1` against an API from the same commit on a local database: **10 passed**. With parallel workers on the same machine `TEST-REL-04` exceeded its time limit in two runs |
+| Not run | The deployed service, a pass by a person, and the previous image against the new values |
+
+| AC | TEST | Level | File | Result |
+|---|---|---|---|---|
+| AC-F06-01 | TEST-F06-01 | API-DB | `server/tests/sprint-2/returns.api.test.ts` | pass |
+| AC-F06-02 | TEST-F06-02 | API-DB | `server/tests/sprint-2/returns.api.test.ts` | pass |
+| AC-F06-03 | TEST-F06-03 | API-DB | `server/tests/sprint-2/returns.api.test.ts` | pass |
+| AC-F06-04 | TEST-F06-04 | API-DB | `server/tests/sprint-2/returns.api.test.ts` | pass |
+| AC-F06-05 | TEST-F06-05 | API-DB | `server/tests/sprint-2/returns.api.test.ts` | pass |
+| AC-F06-06 | TEST-F06-06 | API-DB | `server/tests/sprint-2/returns.api.test.ts` | pass |
+| AC-F06-07 | TEST-F06-07 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-08 | TEST-F06-08 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-09 | TEST-F06-09 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-10 | TEST-F06-10 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-11 | TEST-F06-11 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-12 | TEST-F06-12 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-13 | TEST-F06-13 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-14 | TEST-F06-14 | API-DB | `server/tests/sprint-2/revision.api.test.ts` | pass |
+| AC-F06-15 | TEST-F06-15 | API-DB | `server/tests/sprint-2/revision.api.test.ts` | pass |
+| AC-F06-16 | TEST-F06-16 | API-DB | `server/tests/sprint-2/resubmission.api.test.ts` | pass |
+| AC-F06-17 | TEST-F06-17 | API-DB | `server/tests/sprint-2/return-concurrency.api.test.ts` | pass |
+| AC-F06-18 | TEST-F06-18 | API-DB | `server/tests/sprint-2/return-constraints.db.test.ts` | pass |
+| AC-F06-19 | TEST-F06-19 | component | `client/tests/sprint-2/ReturnPanel.test.tsx` | pass |
+| AC-F06-20 | TEST-F06-20 | component | `client/tests/sprint-2/RequestDetailReturn.test.tsx` | pass |
+| AC-F06-21 | TEST-F06-21 | component | `client/tests/sprint-2/ResubmitForm.test.tsx` | pass |
+| AC-F06-22 | TEST-F06-22 | component | `client/tests/sprint-2/ReturnPanel.test.tsx` | pass |
+| AC-F06-23 | TEST-F06-23 | component | `client/tests/sprint-2/RequestDetailReturn.test.tsx` | pass |
+| AC-F06-24 | TEST-F06-24 | e2e | `client/e2e/sprint-2/return.spec.ts` | pass |
+| AC-F06-25 | TEST-F06-25 | component | `client/tests/sprint-2/ResubmitForm.test.tsx`, `client/tests/sprint-2/ReturnPanel.test.tsx` | pass |
+| AC-F06-26 | TEST-F06-26 | component | `client/tests/sprint-2/ResubmitForm.test.tsx`, `client/tests/sprint-2/ReturnPanel.test.tsx` | pass |
+| AC-F06-27 | TEST-F06-27 | component | `client/tests/sprint-2/ResubmitForm.test.tsx`, `client/tests/sprint-2/ReturnPanel.test.tsx` | pass |
+| AC-F06-28 | TEST-F06-28 | API-DB | `server/tests/sprint-2/return-rollback.api.test.ts` | pass |
+| AC-F06-29 | TEST-F06-29 | component | `client/tests/sprint-2/ResubmitForm.test.tsx` | pass |
+
+## 8. Sprint 2: F-07, multi-stage approval
+
+[F-07](sprints/sprint-2/F-07-multi-stage-approval.md) v0.5. The figures in sections 4 and 7 stay as they were. The revised AC-F05-02 and AC-F05-19 (five accounts) passed in the same server run.
+
+| Item | Value |
+|---|---|
+| Code commit tested | `84aee97` (branch `feat/76-second-approval`, PR #77) |
+| Server | `cd server && npm test`: 25 files, **203 passed, 0 failed, 0 skipped** |
+| Client | `cd client && npm test`: 13 files, **91 passed, 0 failed, 0 skipped** |
+| End-to-end | `cd client && npm run e2e -- --workers=1` against an API from the same commit on a local database: **11 passed** |
+| Not run | The deployed service, a pass by a person, and the previous image against the new values |
+| After the review of PR #77 | At `fcdba09` (branch `feat/79-filtering-and-search`, PR #80): server **204 passed**, client **93 passed**, end to end **11 passed** (`--workers=1`), 0 failed |
+
+| AC | TEST | Level | File | Result |
+|---|---|---|---|---|
+| AC-F07-01 | TEST-F07-01 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-02 | TEST-F07-02 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-03 | TEST-F07-03 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-04 | TEST-F07-04 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-05 | TEST-F07-05 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-06 | TEST-F07-06 | API-DB | `server/tests/sprint-2/second-approval-access.api.test.ts` | pass |
+| AC-F07-07 | TEST-F07-07 | API-DB | `server/tests/sprint-2/second-approval-access.api.test.ts` | pass |
+| AC-F07-08 | TEST-F07-08 | API-DB | `server/tests/sprint-2/second-approval-access.api.test.ts` | pass |
+| AC-F07-09 | TEST-F07-09 | API-DB | `server/tests/sprint-2/second-approval-access.api.test.ts` | pass |
+| AC-F07-10 | TEST-F07-10 | API-DB | `server/tests/sprint-2/second-approval-access.api.test.ts` | pass |
+| AC-F07-11 | TEST-F07-11 | API-DB | `server/tests/sprint-2/second-approval-access.api.test.ts` | pass |
+| AC-F07-12 | TEST-F07-12 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-13 | TEST-F07-13 | API-DB | `server/tests/sprint-2/second-approval-concurrency.api.test.ts` | pass |
+| AC-F07-14 | TEST-F07-14 | API-DB | `server/tests/sprint-2/second-approval.api.test.ts` | pass |
+| AC-F07-15 | TEST-F07-15 | DB integration | `server/tests/sprint-2/second-approval-constraints.db.test.ts` | pass |
+| AC-F07-16 | TEST-F07-16 | integration | `server/tests/sprint-2/seed-accounts.test.ts` | pass |
+| AC-F07-17 | TEST-F07-17 | component | `client/tests/sprint-2/SecondApproval.test.tsx` | pass |
+| AC-F07-18 | TEST-F07-18 | component | `client/tests/sprint-2/SecondApproval.test.tsx` | pass |
+| AC-F07-19 | TEST-F07-19 | e2e | `client/e2e/sprint-2/second-approval.spec.ts` | pass |
+| AC-F07-20 | TEST-F07-20 | DB integration | `server/tests/sprint-2/second-approval-constraints.db.test.ts` | pass |
+
+## 9. Sprint 3 work for Deliverable 2: F-08 slice 1, filtering and search
+
+[F-08](sprints/sprint-2/F-08-filtering-and-search.md) v0.3. The figures in sections 4, 7, and 8 stay as they were.
+
+| Item | Value |
+|---|---|
+| Code commit tested | `71e32d1` (branch `feat/79-filtering-and-search`, PR #80) |
+| Server | `cd server && npm test`: 28 files, **238 passed, 0 failed, 0 skipped** |
+| Client | `cd client && npm test`: 15 files, **106 passed, 0 failed, 0 skipped** |
+| End-to-end | `cd client && npm run e2e -- --workers=1` against an API from the same commit on a local database: **12 passed** |
+| Not run | The deployed service, a pass by a person, and a performance measurement |
+
+| AC | TEST | Level | File | Result |
+|---|---|---|---|---|
+| AC-F08-01 | TEST-F08-01 | API-DB | `server/tests/sprint-3/filters.api.test.ts` | pass |
+| AC-F08-02 | TEST-F08-02 | API-DB | `server/tests/sprint-3/filters.api.test.ts` | pass |
+| AC-F08-03 | TEST-F08-03 | API-DB | `server/tests/sprint-3/filters.api.test.ts` | pass |
+| AC-F08-04 | TEST-F08-04 | API-DB | `server/tests/sprint-3/filters.api.test.ts` | pass |
+| AC-F08-05 | TEST-F08-05 | API-DB | `server/tests/sprint-3/filters.api.test.ts` | pass |
+| AC-F08-06 | TEST-F08-06 | API-DB | `server/tests/sprint-3/filter-validation.api.test.ts` | pass |
+| AC-F08-07 | TEST-F08-07 | API-DB | `server/tests/sprint-3/filter-access.api.test.ts` | pass |
+| AC-F08-08 | TEST-F08-08 | API-DB | `server/tests/sprint-3/filters.api.test.ts` | pass |
+| AC-F08-09 | TEST-F08-09 | API-DB | `server/tests/sprint-3/filter-validation.api.test.ts` | pass |
+| AC-F08-10 | TEST-F08-10 | component | `client/tests/sprint-3/MyRequestsFilters.test.tsx` | pass |
+| AC-F08-11 | TEST-F08-11 | component | `client/tests/sprint-3/MyRequestsFilters.test.tsx` | pass |
+| AC-F08-12 | TEST-F08-12 | component | `client/tests/sprint-3/ReviewInboxFilters.test.tsx` | pass |
+| AC-F08-13 | TEST-F08-13 | e2e | `client/e2e/sprint-3/search.spec.ts` | pass |
+
+## 10. Checks on the deployed service after the Sprint 2 release
+
+The Sprint 2 release (F-06 and F-07) is the merge of release PR #83. These checks follow the normal path of the new
+features on the deployed service. They are not an AC test run, and the results in sections 7 and 8 stay as they were.
+
+| Item | Value |
+|---|---|
+| Deployed commit | `50ae94f` (merge of PR #83 into `main`, 28 November 2026) |
+| Deployment | Deploy demo run 46167394984: success. Revision `approval-flow-00010-gmq`, image digest `sha256:adf62ecfd151f3a77ce597cf7f36b442b7b2659e7e9752143861e27d7543c63a` |
+| Checks without signing in | 29 November, 00:20 Thai time: `/api/health`, `/api/ready`, and `/` answered 200; the two lists answered 401 |
+| Checks with signed-in accounts | 29 November, 14:17 to 14:27 Thai time, synthetic data |
+| Who | Menelaus122 typed every password and signed in (Ploy, Mint, Anan, then Ploy). An AI tool operated the browser and read the pages and the status codes. WirachatTH did not take part. This is **not** a pass by a person by hand |
+| Not run | The refusals of F-06 and F-07, a keyboard pass, the previous image against the new values, and a performance measurement. F-08 is not in this release |
+
+| Check | Requirements | Observed | Result |
+|---|---|---|---|
+| 1. Health, readiness, and build | FR-12, NFR-15 | `/api/health` and `/api/ready` answered 200 (database connected); the sign-in page showed `Build 50ae94f` | pass |
+| 2. Submit | FR-04 | REQ-000072 (100.00, to Mint): Submitted | pass |
+| 3. Return for changes | FR-13, BR-16 | Mint returned REQ-000072 with a comment: Returned, with the comment in the decision and in the history | pass |
+| 4. Edit and resubmit | FR-14 | Ploy changed the description and resubmitted: the same number, Submitted; the history shows submitted, returned, and resubmitted | pass |
+| 5. Submit above the threshold | FR-04, BR-17 | REQ-000073 (250,000.00, to Mint): Submitted | pass |
+| 6. First approval | FR-15, BR-17 | Mint approved REQ-000073: "Awaiting second approval" and "Waiting for a second reviewer.", with no decision panel; it left Mint's inbox | pass |
+| 7. Second approval | FR-15, FR-07 | Anan's inbox listed it with "Second approval"; Anan approved: Approved | pass |
+| 8. Both approvals kept | FR-06, BR-13 | Ploy saw the first approval by Mint and the approval by Anan in the history | pass |
+| 9. Exactly the threshold | BR-17 | REQ-000074 (100,000.00): approved by Mint alone | pass |
+| 10. A request from before the release | FR-06 | REQ-000069 (made 27 November): readable, Rejected, "Category: Not recorded", with its two history entries | pass |
+| 11. Requester on the Review Inbox | FR-10, NFR-02 | Ploy on `/reviews` saw "This page is not available to you."; `GET /api/reviews/inbox` answered 403 | pass |
+

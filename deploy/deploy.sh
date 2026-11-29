@@ -218,7 +218,7 @@ else
 fi
 
 # ==============================================================================
-# 7. Password of the four demo accounts (secret, created once). It meets the seed's rules (10 to 128 characters with
+# 7. Password of the five demo accounts (secret, created once). It meets the seed's rules (10 to 128 characters with
 #    a letter and a digit). It is read by the migration job's seed, never by the running service.
 # ==============================================================================
 if [ "$DRY_RUN" = "1" ]; then
@@ -337,6 +337,6 @@ printf '%s\n' "Deployment completed."
 printf '%s\n' "Service URL    : ${SERVICE_URL}"
 printf '%s\n' "Health check   : ${SERVICE_URL}/api/health"
 printf '%s\n' "Readiness check: ${SERVICE_URL}/api/ready"
-printf '%s\n' "Demo accounts  : ploy.requester@example.com, nattapong.requester@example.com, mint.reviewer@example.com, korn.reviewer@example.com"
+printf '%s\n' "Demo accounts  : ploy.requester@example.com, nattapong.requester@example.com, mint.reviewer@example.com, korn.reviewer@example.com, anan.reviewer@example.com"
 printf '%s\n' "Demo password  : stored in Secret Manager as ${SECRET_DEMO_PASS} (not printed)."
 printf '%s\n' "=================================================================="
