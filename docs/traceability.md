@@ -39,6 +39,7 @@
 | 0.23 | 2026-11-29 | Menelaus122 | The note on NFR-14 names the temporary service of `AC-F10-05`. No status or link changes. | Issue #88: review of PR #85 |
 | 0.24 | 2026-11-29 | Menelaus122 | The new section 10 records the checks on the deployed service after the Sprint 2 release; the coverage gaps of FR-13 to FR-15, BR-16, and BR-17 and the status line follow. No AC, TEST, status of section 1, or earlier figure changes. | Issue #88; checks after release PR #83 |
 | 0.25 | 2026-11-29 | Menelaus122 | The new section 11 records the release of PR #90 and the checks on the deployed service after it; the coverage gap of FR-16, FR-17, and BR-18 follows. The extra blank line at the end of the file is removed. No AC, TEST, status of section 1, or earlier figure changes. | Issue #86; review of PR #89 |
+| 0.26 | 2026-11-29 | Menelaus122 | Section 11 adds the check of the filter bar of My Requests that WirachatTH did by hand with the keyboard; the coverage gap of FR-16 follows. No AC, TEST, status, or earlier figure changes. | Issue #86; WirachatTH's report during the review of PR #91 |
 
 ---
 
@@ -114,7 +115,7 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 | NFR-11 | The automated part (messages beside fields, `aria-describedby`, status as text) is verified. The keyboard-only journey TEST-REL-04 (Playwright, keyboard events only, no mouse) passes on the five main screens. It is not a pass by a person (RD-7). | Done by hand by WirachatTH on 15 Nov 2026 on the deployed service, whose server and client code are identical to the tag `v1.0.0-sprint1` (it is not the code of `v1.1.0-lab5`, which adds the build footer); recorded in Deliverable 1, Part F.5 (Figures 14 to 21). |
 | FR-13, FR-14, BR-16 | Verified by automated tests. The normal path was run on the deployed service after the Sprint 2 release (section 10); the refusals were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
 | FR-15, BR-17 | Verified by automated tests. The normal path and the amount of exactly 100,000.00 were run on the deployed service after the Sprint 2 release (section 10); the refusals and an amount just above the threshold were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
-| FR-16, FR-17, BR-18 | F-08 slice 1 (filtering and search) is implemented, verified (section 9), and released; its normal path and two refusals were run on the deployed service (section 11), where it was not tried whether a filter could show another user's request. Slices 2 (FR-17, decided requests) and 3 (paging) are specified, not implemented. | Slices 2 and 3 in Sprint 3 (#79). |
+| FR-16, FR-17, BR-18 | F-08 slice 1 (filtering and search) is implemented, verified (section 9), and released; its normal path and two refusals were run on the deployed service, and the filter bar of My Requests was tried by hand with the keyboard (section 11). It was not tried there whether a filter could show another user's request. Slices 2 (FR-17, decided requests) and 3 (paging) are specified, not implemented. | Slices 2 and 3 in Sprint 3 (#79). |
 | FR-18 | Specified in the F-09 contract, not implemented. | Tests, then the implementation, in Sprint 3. |
 | NFR-12 to NFR-14 | Specified in the F-10 contract, not implemented. NFR-14 needs a measurement on a temporary deployed service (`AC-F10-05`). | Sprint 3, after F-08 slice 3. |
 | Q-05, Q-06, Q-07, Q-08 (SRS section 9) | Open questions that change F-06, F-07, F-09, and F-10. | Q-05 was decided in the F-06 contract (D-13). Q-06 was confirmed and recorded with the F-07 contract (D-14). Q-07 (no export, D-16) and Q-08 (a shared count, D-17) were decided with the F-09 and F-10 contracts (PR #85). |
@@ -469,7 +470,7 @@ were.
 | Checks without signing in | 14:58: `/api/health`, `/api/ready`, and `/` answered 200; the two lists answered 401 |
 | Checks with signed-in accounts | 15:09 to 15:16, synthetic data |
 | Who | Menelaus122 typed every password and signed in (Ploy, Mint, then Anan). An AI tool operated the browser and read the pages and the status codes. WirachatTH did not take part. This is **not** a pass by a person by hand |
-| Not run | The return and resubmission journey (run on `50ae94f`, section 10), the refusals of F-07, whether a filter could show another user's request, a keyboard pass, a performance measurement, and a rollback. Slices 2 and 3 of F-08, F-09, and F-10 are not implemented |
+| Not run | The return and resubmission journey (run on `50ae94f`, section 10), the refusals of F-07, whether a filter could show another user's request, a keyboard pass on the Review Inbox and the Sprint 2 screens, a performance measurement, and a rollback. Slices 2 and 3 of F-08, F-09, and F-10 are not implemented |
 
 | Check | Requirements | Observed | Result |
 |---|---|---|---|
@@ -485,3 +486,14 @@ were.
 | 10. Inbox filters and first approval | FR-07, FR-15, FR-16 | Mint's status field offered "All", "Submitted", and "Awaiting second approval"; the search "R2" found REQ-000075; her approval gave "Awaiting second approval" | pass |
 | 11. First approval above the panel | FR-07, FR-15, FR-16 | Anan filtered "Awaiting second approval" and opened REQ-000075, listed with "Second approval": the first approval stood above the decision panel | pass |
 | 12. Second approval | FR-15, BR-17, BR-13 | Anan approved: Approved, with both approvals in the history; after sign-out the two lists answered 401 | pass |
+
+**The filter bar of My Requests, by hand with the keyboard.** This check is separate from checks 1 to 12 and is recorded
+as WirachatTH reported it.
+
+| Item | Value |
+|---|---|
+| Who | WirachatTH, who did every step personally; an AI tool had drafted the steps |
+| When and where | 29 November, 15:47 to 15:50 Thai time, `Build b2db8d7`, browser Brave, signed in as Ploy |
+| Steps | Tab through the filter fields; search `REQ-000073`; Clear filters; the status "Rejected"; an invalid date and an invalid amount; a search without a result; Alt+Left |
+| Result | Every step behaved as expected; no problem found |
+| Scope | My Requests only. The Review Inbox was not tried |
