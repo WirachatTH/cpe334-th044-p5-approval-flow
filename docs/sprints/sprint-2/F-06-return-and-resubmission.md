@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-06 |
 | Sprint | 2 |
-| Status | Implemented (agreed in the second review of PR #73 at v0.2; the review of the implementation is open) (Draft → Agreed → Implemented → Verified) |
+| Status | Implemented: agreed at v0.2, reviewed and merged in PR #73, released in PR #83 (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-13, FR-14; FR-06, FR-07, FR-10; BR-04, BR-05, BR-08, BR-10, BR-11, BR-13, BR-14, BR-15, BR-16; NFR-02, NFR-07, NFR-11 |
 | GitHub Issue | #71 |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -22,6 +22,7 @@
 | 0.2 | 2026-11-27 | Menelaus122 | AC-F06-22 covers the revision sent by all three panel actions. AC-F06-25 to -28 added: failed calls on the screens, a refused caller, the disabled buttons, and a database error. The answer of a write that changes no row, and the messages of `SELF_REVIEW_FORBIDDEN` and `NOT_REQUESTER`, are defined (AC-F06-04, -12, -17). The rollback limitation is a decided exception (D-15). `revision: null` counts as missing; a limitation of resubmission is listed. | Review of PR #73 | #73 |
 | 0.3 | 2026-11-27 | Menelaus122 | AC-F06-29 and TEST-F06-29 added: a `409` on the resubmit form. The Return panel row of §2.1 says that the button reads "Saving…", as AC-F06-27 expects. | Second review of PR #73 (points a and b) | #73 |
 | 0.4 | 2026-11-27 | Menelaus122 | Status: Implemented; section 6 and the Definition of Done filled in. No change to any AC, behaviour, or test. | Evidence of the implementation | #73 |
+| 0.5 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #73 and #83 | |
 
 ---
 

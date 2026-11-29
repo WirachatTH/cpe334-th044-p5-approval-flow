@@ -17,6 +17,10 @@
 | 0.7 | 2026-11-27 | Menelaus122 | Sprint 2, second approval: BR-08 and BR-09 cover the second reviewer; BR-11 adds the transitions; BR-17 confirms the threshold and the status name; NFR-07 adds the approver rules; D-14 added and Q-06 decided. | F-07 contract (#76) |
 | 0.8 | 2026-11-27 | Menelaus122 | BR-10 and BR-14 cover return and resubmission; D-15 records the rollback exception of the new request states. | Review of PR #73 |
 | 0.9 | 2026-11-27 | Menelaus122 | BR-14 includes the answers of a late second operation; Q-06 is worded like BR-17. | Review of PR #77 |
+| 0.10 | 2026-11-28 | Menelaus122 | Q-07: the F-09 contract proposes no export (D-16), to be confirmed in its review. | Issue #84 (F-09) |
+| 0.11 | 2026-11-28 | Menelaus122 | Q-08: the F-10 contract proposes a shared count of failed sign-ins (D-17), to be confirmed in its review. | Issue #84 (F-10) |
+| 0.12 | 2026-11-29 | Menelaus122 | Q-07 and Q-08 are decided as the F-09 and F-10 contracts proposed (D-16, D-17). | Review of PR #85 |
+| 0.13 | 2026-11-29 | Menelaus122 | NFR-14: the timing run uses a temporary service with its own database, as `AC-F10-05` says. The target does not change. | Issue #88: review of PR #85 |
 
 ---
 
@@ -131,7 +135,7 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould.
 | NFR-11 | Usability and accessibility (basic) | Forms and states are clear and usable by keyboard | Each validation message appears beneath its field and is linked with `aria-describedby`; every action can be done with the keyboard; status is shown as text, not colour alone | Component tests and a manual keyboard pass on the Sprint 1 screens | 1 |
 | NFR-12 | Accessibility (full) | The main screens meet WCAG 2.1 AA | 0 serious or critical violations from an automated axe scan of every main screen | Playwright with axe on each main screen | 3 |
 | NFR-13 | Responsiveness | The app works on phone, tablet, and desktop | No horizontal scrolling and no clipped controls at 390 × 844, 820 × 1180, and 1440 × 900 | Playwright screenshots and layout checks at the three sizes | 3 |
-| NFR-14 | Performance | Common operations respond quickly | p95 below 500 ms for list, detail, submit, and decision requests on a warm deployed instance with 1,000 requests in the database | Scripted timing run of 50 requests per operation against the deployed service | 3 |
+| NFR-14 | Performance | Common operations respond quickly | p95 below 500 ms for list, detail, submit, and decision requests on a warm deployed instance with 1,000 requests in the database | Scripted timing run of 50 requests per operation against a temporary deployed service with its own database (`AC-F10-05`) | 3 |
 | NFR-15 | Operability | Each deployment is checked and identifiable | The read-only smoke test (`/api/health`, `/api/ready`, `/`) passes after every deploy; the running revision's image tag equals the release commit SHA | Lab 5 pipeline run and the Cloud Run revision (C-06) | Lab 5 (Sprint 1 release) |
 | NFR-16 | Cost | Running costs stay within the free-trial credit | Cloud Run minimum instances 0 and maximum 3 or fewer; smallest Cloud SQL tier; an alerts-only budget exists before any resource | Console screenshots in the Lab 5 evidence | Lab 5 (Sprint 1 release) |
 
@@ -166,6 +170,8 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould.
 | D-13 | **No reassignment of a reviewer** (Q-05): a waiting or returned request keeps its reviewer | Let the requester reassign; reassign automatically | The product has no function that deactivates an account (D-11), and BR-16 keeps the reviewer through a resubmission. Reassignment would need a new screen and a new permission rule. | 2026-11-27 |
 | D-14 | **The second approver is not assigned:** any eligible reviewer may give the second approval (Q-06) | The requester or the first approver chooses the second reviewer | No new choice or screen, and one absent reviewer does not block the request. A third reviewer account is seeded, so that a reviewer's own request also has a second approver. | 2026-11-27 |
 | D-15 | **Rollback exception for the new request states:** after the first return (F-06), or the first of two approvals (F-07), an image from before those features cannot read the affected rows, and such a release is corrected by rolling forward | Release the code that reads the new values first and enable the operations in a second release; keep the old values and add flag columns | The migrations stay additive and a rollback stays possible until the first row with a new value. Two releases or a second state model do not fit the time of Sprint 2. Accepted by WIRACHAT in the review of PR #73. | 2026-11-27 |
+| D-16 | **No export of summaries** (Q-07): a summary is read on the screen | A CSV download; a printable report | No need for a file is recorded, and an export would need its own access rules and tests. | 2026-11-29 |
+| D-17 | **Failed sign-ins are counted in PostgreSQL** (Q-08), replacing D-10 when F-10 is released | Keep the count in each process; run one instance only | Every instance sees the same count and a restart keeps it, without a new service. | 2026-11-29 |
 
 ## 9. Open questions and resolutions
 
@@ -177,5 +183,5 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould.
 | Q-04 | May reviewers submit their own requests? | Yes, and another reviewer must decide them (D-02, BR-10). | 2026-11-14 / team |
 | Q-05 | What happens to waiting requests if their reviewer is deactivated? | No reassignment is built, because no function deactivates an account (D-11, D-13). If an operator deactivates a reviewer in the database, their requests keep waiting. | 2026-11-27 / Menelaus122 |
 | Q-06 | What is the multi-stage threshold, and who may give the second approval? | Above 100,000.00 THB two approvals are needed (exactly 100,000.00 THB needs one). The second approver is any reviewer who is neither the requester nor the first approver, and the interim status is `AWAITING_SECOND_APPROVAL`. The reviewer whose turn it is may reject; after approving, the first approver cannot reject (BR-17, D-14). | 2026-11-27 / WirachatTH |
-| Q-07 | Do summaries need an export (for example CSV)? | **Open.** To be decided in the F-09 contract in Sprint 3. Owner: team. | — |
-| Q-08 | Should the login throttle be shared between Cloud Run instances? | Not in Sprint 1 (D-10). Revisit in F-10 (Sprint 3). | 2026-11-14 / team |
+| Q-07 | Do summaries need an export (for example CSV)? | No export: a summary is read on the screen (D-16). Proposed in the F-09 contract and agreed in the review of PR #85. | 2026-11-29 / WirachatTH |
+| Q-08 | Should the login throttle be shared between Cloud Run instances? | Not in Sprint 1 (D-10). Yes from F-10: failed sign-ins are counted in PostgreSQL (D-17). Proposed in the F-10 contract and agreed in the review of PR #85. | 2026-11-29 / WirachatTH |

@@ -6,10 +6,12 @@ A department's purchase and funding requests: a requester submits a request to a
 reviewer approves or rejects it with a recorded reason, and every decision leaves a permanent history entry.
 Nobody can decide their own request.
 
-> **Status: Sprint 1 in progress.** The database, the seeded demo accounts, configuration loading, and the
-> `/api/health` and `/api/ready` endpoints work (F-05). Sign-in, sign-out, sessions, and role-based access work
-> (F-01, F-02), and so does submitting a request and viewing your own requests (F-03). A reviewer can see their
-> inbox and approve or reject a request with a recorded reason (F-04).
+> **Status: the Sprint 1 and Sprint 2 features (F-01 to F-07) are implemented.** A requester submits a request; the
+> assigned reviewer approves it, rejects it with a category and a reason, or returns it for changes and a resubmission;
+> a request above 100,000.00 THB needs two approvals by different reviewers. Of Sprint 3, filtering and search of the
+> lists (the first part of F-08) is implemented. The list of decided requests, paging, summaries (F-09), and product
+> hardening (F-10) are not implemented yet. [`docs/traceability.md`](docs/traceability.md) gives the state of every
+> requirement.
 
 **Stack:** Node 24 + TypeScript, Express 4, Prisma 5 + PostgreSQL 16, React 18 + Vite, Vitest + Supertest,
 Playwright, Docker.
@@ -31,7 +33,7 @@ Run the commands from the repository root. On Windows, use Git Bash, or replace 
 2. **Choose your own passwords** (never reuse a real one):
    - In `.env`, set `POSTGRES_PASSWORD`.
    - In `server/.env`, put the **same** password into `DATABASE_URL` (replace `change-me`), and set
-     `DEMO_USER_PASSWORD` (10 to 128 characters, with a letter and a digit). It is the password of the four demo
+     `DEMO_USER_PASSWORD` (10 to 128 characters, with a letter and a digit). It is the password of the five demo
      accounts below, and it is never printed.
 3. **Start the database** (PostgreSQL 16 in Docker, on host port **5433** so it does not clash with a local
    PostgreSQL on 5432):
@@ -123,7 +125,8 @@ A variable that is already set in your shell wins over `.env`.
 |---|---|
 | [`docs/srs.md`](docs/srs.md) | Requirements: actors, scope, FR, BR, NFR, decisions |
 | [`docs/system-sds.md`](docs/system-sds.md) | Architecture, data model, API, access rules, deployment design |
-| [`docs/sprints/`](docs/sprints/) | The three-sprint plan and the Sprint 1 feature contracts and Definition of Done |
+| [`docs/sprints/`](docs/sprints/) | The three-sprint plan, the feature contracts of each sprint, and the Product Definition of Done |
+| [`docs/traceability.md`](docs/traceability.md) | Requirement → feature → sprint → acceptance criteria and test results |
 | [`docs/labs/lab-05/deployment.md`](docs/labs/lab-05/deployment.md) | Every environment variable, commands, and the release procedure |
 | [`AGENTS.md`](AGENTS.md) | How the team and its AI agents work: branches, PRs, test-first commits, secrets |
 
