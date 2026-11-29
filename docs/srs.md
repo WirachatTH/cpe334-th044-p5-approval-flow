@@ -20,6 +20,7 @@
 | 0.10 | 2026-11-28 | Menelaus122 | Q-07: the F-09 contract proposes no export (D-16), to be confirmed in its review. | Issue #84 (F-09) |
 | 0.11 | 2026-11-28 | Menelaus122 | Q-08: the F-10 contract proposes a shared count of failed sign-ins (D-17), to be confirmed in its review. | Issue #84 (F-10) |
 | 0.12 | 2026-11-29 | Menelaus122 | Q-07 and Q-08 are decided as the F-09 and F-10 contracts proposed (D-16, D-17). | Review of PR #85 |
+| 0.13 | 2026-11-29 | Menelaus122 | NFR-14: the timing run uses a temporary service with its own database, as `AC-F10-05` says. The target does not change. | Issue #88: review of PR #85 |
 
 ---
 
@@ -134,7 +135,7 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould.
 | NFR-11 | Usability and accessibility (basic) | Forms and states are clear and usable by keyboard | Each validation message appears beneath its field and is linked with `aria-describedby`; every action can be done with the keyboard; status is shown as text, not colour alone | Component tests and a manual keyboard pass on the Sprint 1 screens | 1 |
 | NFR-12 | Accessibility (full) | The main screens meet WCAG 2.1 AA | 0 serious or critical violations from an automated axe scan of every main screen | Playwright with axe on each main screen | 3 |
 | NFR-13 | Responsiveness | The app works on phone, tablet, and desktop | No horizontal scrolling and no clipped controls at 390 × 844, 820 × 1180, and 1440 × 900 | Playwright screenshots and layout checks at the three sizes | 3 |
-| NFR-14 | Performance | Common operations respond quickly | p95 below 500 ms for list, detail, submit, and decision requests on a warm deployed instance with 1,000 requests in the database | Scripted timing run of 50 requests per operation against the deployed service | 3 |
+| NFR-14 | Performance | Common operations respond quickly | p95 below 500 ms for list, detail, submit, and decision requests on a warm deployed instance with 1,000 requests in the database | Scripted timing run of 50 requests per operation against a temporary deployed service with its own database (`AC-F10-05`) | 3 |
 | NFR-15 | Operability | Each deployment is checked and identifiable | The read-only smoke test (`/api/health`, `/api/ready`, `/`) passes after every deploy; the running revision's image tag equals the release commit SHA | Lab 5 pipeline run and the Cloud Run revision (C-06) | Lab 5 (Sprint 1 release) |
 | NFR-16 | Cost | Running costs stay within the free-trial credit | Cloud Run minimum instances 0 and maximum 3 or fewer; smallest Cloud SQL tier; an alerts-only budget exists before any resource | Console screenshots in the Lab 5 evidence | Lab 5 (Sprint 1 release) |
 
