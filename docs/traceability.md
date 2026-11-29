@@ -4,9 +4,11 @@
 > Every baseline FR, BR, and important NFR from [`srs.md`](srs.md) appears in section 1. The features are in
 > [`features.md`](features.md). Later-sprint requirements have a feature and a sprint now; their AC and TEST IDs are added
 > when their contract is written.
-> Status: Sprint 1 requirements verified at the commit named in section 4; later sprints planned. Section 5 lists the
-> acceptance criteria added after the Sprint 1 release, for Lab 5, and the results of the Lab 5 checks for NFR-08, NFR-10,
-> NFR-15, and NFR-16. Section 6 lists the results of change request #65 (Lab 7).
+> Status: Sprint 1 requirements verified at the commit named in section 4. Section 5 lists the acceptance criteria added
+> after the Sprint 1 release, for Lab 5, and the results of the Lab 5 checks for NFR-08, NFR-10, NFR-15, and NFR-16.
+> Section 6 lists the results of change request #65 (Lab 7), sections 7 to 9 those of F-06, F-07, and the first part of
+> F-08, and section 10 the checks on the deployed service after the Sprint 2 release. What is only **Specified** is not
+> implemented.
 
 ## Version history
 
@@ -34,6 +36,8 @@
 | 0.20 | 2026-11-28 | Menelaus122 | The F-09 contract defines AC-F09-01 to AC-F09-13: the rows of FR-18 are Specified, and the other rows that its ACs link to list them. Nothing of F-09 is implemented. | Issue #84 (F-09) |
 | 0.21 | 2026-11-28 | Menelaus122 | The F-10 contract defines AC-F10-01 to AC-F10-11: the rows of NFR-12 to NFR-14 are Specified, and the other rows that its ACs link to list them. Nothing of F-10 is implemented. | Issue #84 (F-10) |
 | 0.22 | 2026-11-29 | Menelaus122 | `AC-F10-12` is added to the row of NFR-05; Q-07 and Q-08 are decided. `AC-F09-06`, `AC-F09-09`, `AC-F10-04`, `AC-F10-05`, `AC-F10-07`, and `AC-F10-10` are revised. Nothing of F-09 or F-10 is implemented. | Review of PR #85 |
+| 0.23 | 2026-11-29 | Menelaus122 | The note on NFR-14 names the temporary service of `AC-F10-05`. No status or link changes. | Issue #88: review of PR #85 |
+| 0.24 | 2026-11-29 | Menelaus122 | The new section 10 records the checks on the deployed service after the Sprint 2 release; the coverage gaps of FR-13 to FR-15, BR-16, and BR-17 and the status line follow. No AC, TEST, status of section 1, or earlier figure changes. | Issue #88; checks after release PR #83 |
 
 ---
 
@@ -107,11 +111,11 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 |---|---|---|
 | NFR-08, NFR-10, NFR-15, NFR-16 | No automated Sprint 1 test: they can only be checked on a fresh clone or on the deployed service. | Checked in Lab 5: C-03 (NFR-10), C-05 (NFR-08), C-06 (NFR-15), and the Console screenshots (NFR-16). The results are in section 5. NFR-16 is only partly verified: the budget and the database size are shown, but the Cloud Run instance limits and the storage setting are set in `deploy/deploy.sh` and not shown in a Console screenshot. |
 | NFR-11 | The automated part (messages beside fields, `aria-describedby`, status as text) is verified. The keyboard-only journey TEST-REL-04 (Playwright, keyboard events only, no mouse) passes on the five main screens. It is not a pass by a person (RD-7). | Done by hand by WirachatTH on 15 Nov 2026 on the deployed service, whose server and client code are identical to the tag `v1.0.0-sprint1` (it is not the code of `v1.1.0-lab5`, which adds the build footer); recorded in Deliverable 1, Part F.5 (Figures 14 to 21). |
-| FR-13, FR-14, BR-16 | Verified by automated tests only; no check on a deployed service and no pass by a person yet. | After the Sprint 2 release (#71). |
-| FR-15, BR-17 | Verified by automated tests only; no check on a deployed service and no pass by a person yet. | After the Sprint 2 release (#76). |
+| FR-13, FR-14, BR-16 | Verified by automated tests. The normal path was run on the deployed service after the Sprint 2 release (section 10); the refusals were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
+| FR-15, BR-17 | Verified by automated tests. The normal path and the amount of exactly 100,000.00 were run on the deployed service after the Sprint 2 release (section 10); the refusals and an amount just above the threshold were not tried there, and there is no pass by a person by hand. | The pass by a person is open. |
 | FR-16, FR-17, BR-18 | F-08 slice 1 (filtering and search) is implemented and verified (section 9). Slices 2 (FR-17, decided requests) and 3 (paging) are specified, not implemented. | Slices 2 and 3 in Sprint 3 (#79). |
 | FR-18 | Specified in the F-09 contract, not implemented. | Tests, then the implementation, in Sprint 3. |
-| NFR-12 to NFR-14 | Specified in the F-10 contract, not implemented. NFR-14 needs a measurement on the deployed service. | Sprint 3, after F-08 slice 3. |
+| NFR-12 to NFR-14 | Specified in the F-10 contract, not implemented. NFR-14 needs a measurement on a temporary deployed service (`AC-F10-05`). | Sprint 3, after F-08 slice 3. |
 | Q-05, Q-06, Q-07, Q-08 (SRS section 9) | Open questions that change F-06, F-07, F-09, and F-10. | Q-05 was decided in the F-06 contract (D-13). Q-06 was confirmed and recorded with the F-07 contract (D-14). Q-07 (no export, D-16) and Q-08 (a shared count, D-17) were decided with the F-09 and F-10 contracts (PR #85). |
 
 Self-registration, password recovery, account administration, real payments, attachments, notifications, comments, delegation, single sign-on, and multiple organisations are excluded on purpose (SRS section 3.2), so they have no feature.
@@ -422,3 +426,32 @@ they were when that release was verified.
 | AC-F08-11 | TEST-F08-11 | component | `client/tests/sprint-3/MyRequestsFilters.test.tsx` | pass |
 | AC-F08-12 | TEST-F08-12 | component | `client/tests/sprint-3/ReviewInboxFilters.test.tsx` | pass |
 | AC-F08-13 | TEST-F08-13 | e2e | `client/e2e/sprint-3/search.spec.ts` | pass |
+
+## 10. Checks on the deployed service after the Sprint 2 release
+
+The Sprint 2 release (F-06 and F-07) is the merge of release PR #83. These checks follow the normal path of the new
+features on the deployed service. They are not an AC test run, and the results in sections 7 and 8 stay as they were.
+
+| Item | Value |
+|---|---|
+| Deployed commit | `50ae94f` (merge of PR #83 into `main`, 28 November 2026) |
+| Deployment | Deploy demo run 46167394984: success. Revision `approval-flow-00010-gmq`, image digest `sha256:adf62ecfd151f3a77ce597cf7f36b442b7b2659e7e9752143861e27d7543c63a` |
+| Checks without signing in | 29 November, 00:20 Thai time: `/api/health`, `/api/ready`, and `/` answered 200; the two lists answered 401 |
+| Checks with signed-in accounts | 29 November, 14:17 to 14:27 Thai time, synthetic data |
+| Who | Menelaus122 typed every password and signed in (Ploy, Mint, Anan, then Ploy). An AI tool operated the browser and read the pages and the status codes. WirachatTH did not take part. This is **not** a pass by a person by hand |
+| Not run | The refusals of F-06 and F-07, a keyboard pass, the previous image against the new values, and a performance measurement. F-08 is not in this release |
+
+| Check | Requirements | Observed | Result |
+|---|---|---|---|
+| 1. Health, readiness, and build | FR-12, NFR-15 | `/api/health` and `/api/ready` answered 200 (database connected); the sign-in page showed `Build 50ae94f` | pass |
+| 2. Submit | FR-04 | REQ-000072 (100.00, to Mint): Submitted | pass |
+| 3. Return for changes | FR-13, BR-16 | Mint returned REQ-000072 with a comment: Returned, with the comment in the decision and in the history | pass |
+| 4. Edit and resubmit | FR-14 | Ploy changed the description and resubmitted: the same number, Submitted; the history shows submitted, returned, and resubmitted | pass |
+| 5. Submit above the threshold | FR-04, BR-17 | REQ-000073 (250,000.00, to Mint): Submitted | pass |
+| 6. First approval | FR-15, BR-17 | Mint approved REQ-000073: "Awaiting second approval" and "Waiting for a second reviewer.", with no decision panel; it left Mint's inbox | pass |
+| 7. Second approval | FR-15, FR-07 | Anan's inbox listed it with "Second approval"; Anan approved: Approved | pass |
+| 8. Both approvals kept | FR-06, BR-13 | Ploy saw the first approval by Mint and the approval by Anan in the history | pass |
+| 9. Exactly the threshold | BR-17 | REQ-000074 (100,000.00): approved by Mint alone | pass |
+| 10. A request from before the release | FR-06 | REQ-000069 (made 27 November): readable, Rejected, "Category: Not recorded", with its two history entries | pass |
+| 11. Requester on the Review Inbox | FR-10, NFR-02 | Ploy on `/reviews` saw "This page is not available to you."; `GET /api/reviews/inbox` answered 403 | pass |
+

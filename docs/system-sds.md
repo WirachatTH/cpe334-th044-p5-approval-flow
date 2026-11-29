@@ -26,6 +26,7 @@
 | 0.13 | 2026-11-28 | Menelaus122 | F-09: the Summary screen and its route. | Issue #84 (F-09) |
 | 0.14 | 2026-11-28 | Menelaus122 | F-10: the shared sign-in count (planned), the error page, and the sign-out of other tabs. | Issue #84 (F-10) |
 | 0.15 | 2026-11-29 | Menelaus122 | F-10: the columns and the clearing of the shared sign-in table (D-17, decided), and a second user in another tab. | Review of PR #85 |
+| 0.16 | 2026-11-29 | Menelaus122 | The data diagram shows the first-approval relation of F-07, which the entity table already lists. | Issue #88 |
 
 ---
 
@@ -122,6 +123,7 @@ erDiagram
   User ||--o{ Request : "submits (requesterId)"
   User ||--o{ Request : "is assigned (assignedReviewerId)"
   User |o--o{ Request : "decided (decidedById)"
+  User |o--o{ Request : "gave first approval (firstApprovedById)"
   Request ||--|{ RequestEvent : "history"
   User ||--o{ RequestEvent : "acts (actorId)"
 ```
