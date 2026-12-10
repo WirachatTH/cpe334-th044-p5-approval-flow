@@ -20,6 +20,7 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-11-28 | Menelaus122 | First complete draft; proposes the answer to Q-08 and takes in the UAT findings X-01 and X-03 | Issue #84 | |
 | 0.2 | 2026-11-29 | Menelaus122 | The shared table tells a reservation from a failure, and a success removes only the failures and its own row (§1.2, §2.3, new `AC-F10-12`); `403 ACCOUNT_INACTIVE` is not counted; expired rows of every e-mail are removed (§1.5, `AC-F10-07`); another tab also removes the data when another user has signed in (§2.1, `AC-F10-10`); the long description and decision reason are in `AC-F10-04`; the timing run uses its own service and database (`AC-F10-05`); Q-08 is decided. | Review of PR #85 | #85 |
+| 0.4 | 2026-12-10 | Menelaus122 | Part B in detail, before its tests: how the rows of a list look on a phone, and what is never broken across lines (§2.1). No AC changes. (v0.3 is the revision of parts E and F, Issue #95.) | Start of Issue #99 | |
 
 ---
 
@@ -106,7 +107,7 @@ No change. The throttle applies before authentication.
 |---|---|
 | Every main screen | Fixes for what the scan and the layout checks find; no change of wording or workflow |
 | Long text | A title, description, or decision reason without spaces wraps inside its cell or block at every size |
-| Wide tables on a phone | Rows stay readable without scrolling the page sideways |
+| Wide tables on a phone | Rows stay readable without scrolling the page sideways: up to 640px wide, each row of My Requests, the Review Inbox, and Decided is shown as a block, with the name of its column before each value. A request number and an amount are never broken across lines |
 | Error page | If the screen fails while rendering: heading "Something went wrong", the text "Please reload the page.", and a **Reload** button; no technical detail |
 | Sign-out in another tab | A tab that gets focus, or is told of a sign-out, asks who the user is. Without a session it shows Login. If another user has signed in, it shows that user's start page. In both cases it first removes everything it loaded for the earlier user |
 
