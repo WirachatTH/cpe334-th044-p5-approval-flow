@@ -216,6 +216,14 @@ td.amount {
   font-variant-numeric: tabular-nums;
 }
 
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+
 .status {
   display: inline-block;
   padding: 2px 10px;
