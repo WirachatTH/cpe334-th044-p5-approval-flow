@@ -39,7 +39,7 @@ export function MyRequests() {
         </p>
       )}
       {state.kind === "ready" && state.requests.length > 0 && (
-        <table>
+        <table className="stacked">
           <thead>
             <tr>
               <th scope="col">Number</th>
@@ -53,16 +53,18 @@ export function MyRequests() {
           <tbody>
             {state.requests.map((request) => (
               <tr key={request.id}>
-                <td>
+                <td className="number" data-label="Number">
                   <Link to={`/requests/${request.id}`}>{request.requestNumber}</Link>
                 </td>
-                <td>{request.title}</td>
-                <td className="amount">{formatAmount(request.amount)}</td>
-                <td>
+                <td data-label="Title">{request.title}</td>
+                <td className="amount" data-label="Amount (THB)">
+                  {formatAmount(request.amount)}
+                </td>
+                <td data-label="Status">
                   <StatusBadge status={request.status} />
                 </td>
-                <td>{request.assignedReviewer.name}</td>
-                <td>{formatDate(request.createdAt)}</td>
+                <td data-label="Reviewer">{request.assignedReviewer.name}</td>
+                <td data-label="Submitted">{formatDate(request.createdAt)}</td>
               </tr>
             ))}
           </tbody>

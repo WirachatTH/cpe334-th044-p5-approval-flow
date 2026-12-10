@@ -36,7 +36,7 @@ export function ReviewInbox() {
         <p>{filtered ? "No requests match these filters." : "No requests are waiting for your review."}</p>
       )}
       {state.kind === "ready" && state.requests.length > 0 && (
-        <table>
+        <table className="stacked">
           <thead>
             <tr>
               <th scope="col">Number</th>
@@ -49,10 +49,10 @@ export function ReviewInbox() {
           <tbody>
             {state.requests.map((request) => (
               <tr key={request.id}>
-                <td>
+                <td className="number" data-label="Number">
                   <Link to={`/requests/${request.id}`}>{request.requestNumber}</Link>
                 </td>
-                <td>
+                <td data-label="Title">
                   {request.title}
                   {request.status === "AWAITING_SECOND_APPROVAL" && (
                     <>
@@ -61,9 +61,11 @@ export function ReviewInbox() {
                     </>
                   )}
                 </td>
-                <td>{request.requester.name}</td>
-                <td className="amount">{formatAmount(request.amount)}</td>
-                <td>{formatDate(request.createdAt)}</td>
+                <td data-label="Requester">{request.requester.name}</td>
+                <td className="amount" data-label="Amount (THB)">
+                  {formatAmount(request.amount)}
+                </td>
+                <td data-label="Submitted">{formatDate(request.createdAt)}</td>
               </tr>
             ))}
           </tbody>
