@@ -8,9 +8,9 @@
 |---|---|
 | Feature ID | F-10 |
 | Sprint | 3 |
-| Status | Agreed at v0.2 (review of PR #85); not implemented (Draft → Agreed → Implemented → Verified) |
+| Status | Agreed at v0.2 (review of PR #85); parts E and F detailed at v0.3 for Issue #95; not implemented (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | NFR-12, NFR-13, NFR-14; NFR-02, NFR-04, NFR-05, NFR-06, NFR-11, NFR-15 |
-| GitHub Issue | #84 (the sign-out part also closes #74) |
+| GitHub Issue | #84 (contract); #95 (parts E and F, which also closes #74) |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
 | Depends on | F-01 to F-09 (it verifies the finished product; paging of F-08 slice 3 comes before the timing run) |
 
@@ -20,7 +20,9 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-11-28 | Menelaus122 | First complete draft; proposes the answer to Q-08 and takes in the UAT findings X-01 and X-03 | Issue #84 | |
 | 0.2 | 2026-11-29 | Menelaus122 | The shared table tells a reservation from a failure, and a success removes only the failures and its own row (§1.2, §2.3, new `AC-F10-12`); `403 ACCOUNT_INACTIVE` is not counted; expired rows of every e-mail are removed (§1.5, `AC-F10-07`); another tab also removes the data when another user has signed in (§2.1, `AC-F10-10`); the long description and decision reason are in `AC-F10-04`; the timing run uses its own service and database (`AC-F10-05`); Q-08 is decided. | Review of PR #85 | #85 |
-| 0.4 | 2026-12-10 | Menelaus122 | Part B in detail, before its tests: how the rows of a list look on a phone, and what is never broken across lines (§2.1). No AC changes. (v0.3 is the revision of parts E and F, Issue #95.) | Start of Issue #99 | |
+| 0.3 | 2026-12-10 | WirachatTH | Parts E and F in detail, before their tests: where the error page sits and when it is left (§2.1); how a tab learns of a sign-in or sign-out in another tab, and that its screens are rebuilt when the user changes (§2.1); the cases of `TEST-F10-09` and `TEST-F10-10` (§4). No AC changes. | Start of Issue #95 | |
+| 0.4 | 2026-12-10 | WirachatTH | Part F: an answer to an earlier check that arrives after this tab has signed in or out is ignored, so a late "still signed in" cannot undo a sign-out (§2.1). `TEST-F10-10` gains case (c), a component test. No AC changes. | Review of PR #97 by Menelaus122 | #97 |
+| 0.5 | 2026-12-10 | Menelaus122 | Part B in detail, before its tests: how the rows of a list look on a phone, and what is never broken across lines (§2.1). No AC changes. (v0.3 and v0.4 are the revisions of parts E and F, Issue #95.) | Start of Issue #99 | |
 
 ---
 
@@ -108,8 +110,8 @@ No change. The throttle applies before authentication.
 | Every main screen | Fixes for what the scan and the layout checks find; no change of wording or workflow |
 | Long text | A title, description, or decision reason without spaces wraps inside its cell or block at every size |
 | Wide tables on a phone | Rows stay readable without scrolling the page sideways: up to 640px wide, each row of My Requests, the Review Inbox, and Decided is shown as a block, with the name of its column before each value. A request number and an amount are never broken across lines |
-| Error page | If the screen fails while rendering: heading "Something went wrong", the text "Please reload the page.", and a **Reload** button; no technical detail |
-| Sign-out in another tab | A tab that gets focus, or is told of a sign-out, asks who the user is. Without a session it shows Login. If another user has signed in, it shows that user's start page. In both cases it first removes everything it loaded for the earlier user |
+| Error page | If the screen fails while rendering: heading "Something went wrong", the text "Please reload the page.", and a **Reload** button that reloads the page; no technical detail (no error message, no stack, no file name). It replaces the screen area of every route; the build footer stays. Going to another address leaves it |
+| Sign-out in another tab | A tab that gets focus, or is told of a sign-out, asks who the user is. Without a session it shows Login. If another user has signed in, it shows that user's start page. In both cases it first removes everything it loaded for the earlier user. A tab tells the others through a `BroadcastChannel` when it signs in or out; it asks `GET /api/auth/me` on that message, when the window gets focus, and when the tab becomes visible. The same user: nothing changes. When the user changes, every screen is built again, so nothing loaded for the earlier user stays. A failed check (no network) changes nothing. An answer to a check that was sent before this tab signed in or out is ignored |
 
 ### 2.2 API
 
@@ -155,8 +157,9 @@ Server files are in `server/tests/sprint-3/`, client files in `client/tests/spri
 | TEST-F10-06 | AC-F10-06 | API-DB | Two apps, one schema | The calls | As the AC | `throttle-shared.api.test.ts` |
 | TEST-F10-07 | AC-F10-07 | API-DB | A new app on the same schema; times set in the rows, some for a second e-mail | The calls | As the AC | `throttle-shared.api.test.ts` |
 | TEST-F10-08 | AC-F10-08 | API-DB (concurrency) | Two apps | `Promise.all` | As the AC | `throttle-shared.api.test.ts` |
-| TEST-F10-09 | AC-F10-09 | component | A route that throws | Render | As the AC | `ErrorPage.test.tsx` |
-| TEST-F10-10 | AC-F10-10 | e2e | Two pages in one browser context | Log out and focus the other; sign in as another user and focus the first | As the AC | `sign-out-tabs.spec.ts` |
+| TEST-F10-09 | AC-F10-09 | component | A route that throws: My Requests through the app routes, with a mocked row that lacks its reviewer and an error text that must not be shown | Render; then go to another address | As the AC: the heading, the text, and **Reload**; the error text and no stack line absent; the next address shows its screen | `ErrorPage.test.tsx` |
+| TEST-F10-10 | AC-F10-10 | e2e | Two pages in one browser context; Ploy has a request with a unique title | (a) Ploy on both pages; log out on the second; focus the first. (b) Ploy on both; log out on the second, sign in there as Mint; focus the first | (a) Login, without Ploy's name or title; (b) Review Inbox for Mint, without Ploy's title | `sign-out-tabs.spec.ts` |
+| TEST-F10-10 (c) | AC-F10-10 | component | Mocked API; a check of `GET /api/auth/me` held open | Focus the window, then **Log out**; then the held check answers "Ploy" | Login stays; Ploy's data does not come back | `SignOutTabs.test.tsx` |
 | TEST-F10-11 | AC-F10-11 | CI and release run | The candidate commit | All suites | Counts recorded; 0 failed, 0 skipped | `docs/traceability.md` |
 | TEST-F10-12 | AC-F10-12 | API-DB (concurrency) | Two apps; the test holds the password check of one attempt open | The calls in that order | As the AC | `throttle-shared.api.test.ts` |
 
@@ -178,9 +181,9 @@ The [Product Definition of Done](../sprint-1/README.md#product-definition-of-don
 
 | Item | Value |
 |---|---|
-| Contract commit(s) | |
-| Red commit(s) and failing test | |
-| Green commit(s) | |
-| PR (author → reviewer) | |
-| Test run (command, commit, pass / fail / skip) | |
-| Known limitations | |
+| Contract commit(s) | Parts E and F (Issue #95): `20f6763` (v0.3), `44fd10d` (v0.4). Parts A to D and the rest: not yet |
+| Red commit(s) and failing test | `59171b3`: `TEST-F10-09` (2 cases) fail with `Unable to find role="heading" and name "Something went wrong"`; `TEST-F10-10` (a) and (b) fail on the first tab (`Sign in`, `Review Inbox` not shown). CI run 48577313156. `56aa6c7`: `TEST-F10-10` (c) fails: after the late answer the tab shows Ploy's list again (local run) |
+| Green commit(s) | `3b9f069` (CI run 48577913296: server 244, client 114, end to end 14 passed, 0 failed); `e92ed4f` (local: client 19 files, 122 passed) |
+| PR (author → reviewer) | #97, WirachatTH → Menelaus122 |
+| Test run (command, commit, pass / fail / skip) | The final run of PR #97 is recorded in its description |
+| Known limitations | Parts E and F only. The error page covers rendering failures, not failures inside event handlers or after an `await` (those already show each screen's own error state). A browser without `BroadcastChannel` learns of a sign-out only on focus or when the tab becomes visible |
