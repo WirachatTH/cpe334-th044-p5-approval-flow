@@ -28,6 +28,7 @@
 | 0.15 | 2026-11-29 | Menelaus122 | F-10: the columns and the clearing of the shared sign-in table (D-17, decided), and a second user in another tab. | Review of PR #85 |
 | 0.16 | 2026-11-29 | Menelaus122 | The data diagram shows the first-approval relation of F-07, which the entity table already lists. | Issue #88 |
 | 0.17 | 2026-12-10 | Menelaus122 | F-08 slice 2: the place of "Decided" in the navigation and its empty message. | Issue #79 (F-08 slice 2) |
+| 0.18 | 2026-12-10 | Menelaus122 | F-08 slice 3: the three lists are paged. | Issue #79 (F-08 slice 3) |
 
 ---
 
@@ -243,7 +244,7 @@ After login, a requester lands on My Requests and a reviewer on Review Inbox.
 | Guard order | 1 origin guard (state-changing methods) → 2 policy lookup (an unlisted method or path → `404`; routing is case-sensitive and strict) → 3 session, only for `roles` and `optional` routes → 4 role → 5 record scope → 6 validation → 7 business rules. The first failure answers. The JSON body is read only after step 4, so a caller who may not use a route learns nothing by sending one. `public` routes such as `/api/health` and `/api/ready` never look up a session. |
 | Success | `200` read or decision, `201` create (with the created resource), `204` logout. |
 | Error envelope | `{ "error": { "code": "VALIDATION_ERROR", "message": "Some fields need attention.", "fields": { "amount": "Enter an amount greater than 0." } } }`. `message` is always safe to show: no stack trace, SQL, file path, or secret. |
-| Lists | My Requests, the Review Inbox, and the decided requests accept the filters of the F-08 contract as query parameters; a filter only narrows what the caller may already see (BR-18). The lists are not paginated until F-08 slice 3 adds `page`, `pageSize`, and `total`. |
+| Lists | My Requests, the Review Inbox, and the decided requests accept the filters of the F-08 contract as query parameters; a filter only narrows what the caller may already see (BR-18). Each of the three is paged: `page` and `pageSize` (default 20, at most 100) choose the page, and the answer gives `total`, `page`, and `pageSize` with it. |
 | Logging | One line per request (method, path, status, duration, user ID). Never a password, token, cookie, or `DATABASE_URL`. |
 
 **Endpoints** (detailed in the contracts):

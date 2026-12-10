@@ -29,6 +29,7 @@
 | 0.9 | 2026-11-27 | Menelaus122 | `RequestDetail` gains `firstApproval`, and the detail is also visible to a reviewer while the request waits for a second approval and to the second decider (F-07 contract §2.2). The exact key list of `TEST-F03-01` and `-12` gains `firstApproval`. | Issue #76 (F-07) | #76 |
 | 0.10 | 2026-11-28 | Menelaus122 | My Requests accepts the filters of the F-08 contract (§1.4, §2.2). Without parameters it answers as before until F-08 slice 3 adds paging. | Issue #79 (F-08) | #79 |
 | 0.11 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #66 | |
+| 0.12 | 2026-12-10 | Menelaus122 | My Requests is paged: it answers 20 requests at a time, with `total`, `page`, and `pageSize` (F-08 contract §1.4 and §2.2). | Issue #79 (F-08 slice 3) | |
 
 ---
 
@@ -148,7 +149,7 @@ checks need the database, so they run inside the transaction (§1.2 step 3).
 |---|---|---|---|---|---|
 | `GET` | `/api/reviewers` | R, V | none | `200 { "reviewers": [ { "id", "name" } ] }`, sorted by name | `401`, `500` |
 | `POST` | `/api/requests` | R, V | `{ "title": string, "description": string, "amount": string, "assignedReviewerId": integer }` | `201 { "request": RequestDetail }` | `400 VALIDATION_ERROR`, `401`, `403 FORBIDDEN_ORIGIN`, `500` |
-| `GET` | `/api/requests/mine` | R, V | none | `200 { "requests": [ RequestSummary ] }`, newest first | `401`, `500` |
+| `GET` | `/api/requests/mine` | R, V | none required; the filters and pages of F-08 | `200 { "requests": [ RequestSummary ], "total", "page", "pageSize" }`, newest first | `400` (F-08), `401`, `500` |
 | `GET` | `/api/requests/:id` | R, V; record scope | none | `200 { "request": RequestDetail }` | `401`, `404 NOT_FOUND`, `500` |
 
 **Shapes:**
