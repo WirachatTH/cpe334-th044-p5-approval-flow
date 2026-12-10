@@ -1,109 +1,79 @@
-// Login attempt throttle (F-01 contract §1.2 step 3, §1.5; SRS NFR-05, D-10), adapted from the team's Labs 1-4
-// scaffold (Lab 3 code).
+import type { PrismaClient } from "@prisma/client";
+
+// Login attempt throttle (F-01 contract §1.2 step 3, §1.5; F-10 contract §1.2; SRS NFR-05, D-17), first adapted from
+// the team's Labs 1-4 scaffold (Lab 3 code).
 //
 // Failures are counted per normalised email, never per IP: every browser reaches the API through the same proxy, so
 // an IP cannot tell users apart. Unknown emails are counted exactly like real ones; otherwise a 429 for one and a 401
 // for the other would reveal which emails exist.
 //
-// The limit is a sliding window: once an email has MAX_FAILURES failures inside the last WINDOW_MS, it is refused
-// until the oldest of them leaves the window (at exactly WINDOW_MS it has left).
+// The limit is a sliding window: once an email has MAX_FAILURES attempts inside the last WINDOW_MS, it is refused
+// until the oldest failure leaves the window (at exactly WINDOW_MS it has left).
 //
-// Attempts are RESERVED before the password is checked. Checking the limit, awaiting the password hash, and only then
-// counting the failure would let every request sent at the same moment pass the check before any of them was
-// counted, so a burst of guesses would get past the limit. beginAttempt has no await between its check and its
-// reservation, and Node runs it to completion before handling any other request.
-//
-// The store is in this process's memory: a restart clears it, and each Cloud Run instance counts separately
-// (SRS D-10; a known limitation).
+// The attempts are rows of the table login_attempt, so every instance sees the same count and a restart keeps it.
+// Each attempt is RESERVED before its password is checked, and counts like a failure until its outcome is recorded;
+// otherwise a burst of guesses would pass the check before any of them was counted. The check and the reservation run
+// in one transaction that holds a lock for the email, so two requests, also on two instances, cannot both take the
+// last place.
 
 export const MAX_FAILURES = 5;
 export const WINDOW_MS = 15 * 60 * 1000;
-export const MAX_TRACKED_EMAILS = 10_000;
-
-interface Entry {
-  failures: number[]; // timestamps inside the window, oldest first
-  inFlight: number; // reserved attempts whose outcome is not known yet
-}
+// A burst of sign-ins for one email waits its turn at the lock.
+const PATIENCE = { maxWait: 10_000, timeout: 10_000 };
 
 export type AttemptOutcome = "failure" | "success" | "neutral";
-export type AttemptStart = { allowed: true } | { allowed: false; retryAfterSeconds: number };
+export interface Attempt {
+  id: number;
+  key: string;
+}
+export type AttemptStart = { allowed: true; attempt: Attempt } | { allowed: false; retryAfterSeconds: number };
 
 export function throttleKey(email: string): string {
   return email.trim().toLowerCase();
 }
 
 export class LoginThrottle {
-  // Insertion order is least-recently-used first, for eviction.
-  private readonly entries = new Map<string, Entry>();
+  constructor(private readonly prisma: PrismaClient) {}
 
-  constructor(private readonly maxTracked: number = MAX_TRACKED_EMAILS) {}
-
-  private prune(entry: Entry, now: number): void {
-    while (entry.failures.length > 0 && now - entry.failures[0] >= WINDOW_MS) entry.failures.shift();
-  }
-
-  // Reserves one attempt, or refuses it. Refused when the failures inside the window plus the attempts already in
-  // flight reach the limit: in-flight attempts are guesses too.
-  beginAttempt(email: string, now: number): AttemptStart {
+  // Reserves one attempt, or refuses it.
+  beginAttempt(email: string, now: number): Promise<AttemptStart> {
     const key = throttleKey(email);
-    const entry = this.entries.get(key) ?? { failures: [], inFlight: 0 };
-    this.prune(entry, now);
+    return this.prisma.$transaction(async (tx): Promise<AttemptStart> => {
+      // Held until the transaction ends; the next one for this email then counts what this one wrote.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 0))`;
+      // The expired rows of every email are removed: sign-in is public, so rows of emails that never come back must
+      // not stay.
+      await tx.loginAttempt.deleteMany({ where: { attemptedAt: { lte: new Date(now - WINDOW_MS) } } });
 
-    if (entry.failures.length + entry.inFlight >= MAX_FAILURES) {
-      // The earliest the email can be allowed again is when its oldest failure leaves the window. With attempts still
-      // in flight there may be no failure yet; if they all fail, the window starts now.
-      const oldest = entry.failures[0] ?? now;
-      return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((oldest + WINDOW_MS - now) / 1000)) };
-    }
-
-    entry.inFlight += 1;
-    this.touch(key, entry, now);
-    return { allowed: true };
-  }
-
-  // Releases a reservation with its outcome. Every allowed attempt must end here exactly once.
-  endAttempt(email: string, outcome: AttemptOutcome, now: number): void {
-    const key = throttleKey(email);
-    const entry = this.entries.get(key);
-    if (!entry) return; // evicted while in flight; nothing left to count against
-    entry.inFlight = Math.max(0, entry.inFlight - 1);
-    this.prune(entry, now);
-
-    if (outcome === "failure") entry.failures.push(now);
-    // A success clears the count. Attempts still in flight keep their reservations and report their own outcomes.
-    if (outcome === "success") entry.failures = [];
-
-    if (entry.failures.length === 0 && entry.inFlight === 0) this.entries.delete(key);
-    else this.touch(key, entry, now);
-  }
-
-  get size(): number {
-    return this.entries.size;
-  }
-
-  clear(): void {
-    this.entries.clear();
-  }
-
-  private touch(key: string, entry: Entry, now: number): void {
-    this.entries.delete(key);
-    this.entries.set(key, entry);
-    this.evictIfFull(now);
-  }
-
-  // Over the cap, forget the least recently used email that is neither throttled nor mid-attempt. Forgetting a
-  // throttled email would let anyone lift its limit early by failing on enough other emails.
-  private evictIfFull(now: number): void {
-    while (this.entries.size > this.maxTracked) {
-      let victim: string | undefined;
-      for (const [key, entry] of this.entries) {
-        this.prune(entry, now);
-        if (entry.inFlight === 0 && entry.failures.length < MAX_FAILURES) {
-          victim = key;
-          break;
-        }
+      const counted = await tx.loginAttempt.findMany({ where: { emailKey: key }, orderBy: { attemptedAt: "asc" } });
+      if (counted.length >= MAX_FAILURES) {
+        // The earliest the email can be allowed again is when its oldest failure leaves the window. With attempts
+        // still being checked there may be no failure yet; if they all fail, the window starts now.
+        const oldest = counted.find((row) => row.failed)?.attemptedAt.getTime() ?? now;
+        return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((oldest + WINDOW_MS - now) / 1000)) };
       }
-      this.entries.delete(victim ?? this.entries.keys().next().value!);
+
+      const { id } = await tx.loginAttempt.create({ data: { emailKey: key, attemptedAt: new Date(now) } });
+      return { allowed: true, attempt: { id, key } };
+    }, PATIENCE);
+  }
+
+  // Records the outcome of a reserved attempt. Every allowed attempt ends here.
+  async endAttempt({ id, key }: Attempt, outcome: AttemptOutcome, now: number): Promise<void> {
+    if (outcome === "failure") {
+      // The window runs from the failure.
+      await this.prisma.loginAttempt.updateMany({ where: { id }, data: { failed: true, attemptedAt: new Date(now) } });
+    } else if (outcome === "success") {
+      // A success clears the failures. Attempts still being checked keep their reservations and record their own
+      // outcomes.
+      await this.prisma.loginAttempt.deleteMany({ where: { OR: [{ id }, { emailKey: key, failed: true }] } });
+    } else {
+      await this.prisma.loginAttempt.deleteMany({ where: { id } });
     }
+  }
+
+  // Forgets every attempt; used by the tests.
+  async clear(): Promise<void> {
+    await this.prisma.loginAttempt.deleteMany();
   }
 }
