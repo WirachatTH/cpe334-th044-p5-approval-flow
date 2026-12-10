@@ -21,6 +21,7 @@
 | 0.9 | 2026-11-28 | Menelaus122 | F-09: the link to its contract and the requirements it touches. | Issue #84 (F-09) |
 | 0.10 | 2026-11-28 | Menelaus122 | F-10: the link to its contract and the requirements it touches. | Issue #84 (F-10) |
 | 0.11 | 2026-11-29 | Menelaus122 | The status line says what is implemented; the F-10 row names the decided sign-in count (D-17). | Issue #88: review of PR #85 |
+| 0.12 | 2026-12-10 | Menelaus122 | Section 3 records the change of BR-12 (#65), which was approved in November. | Issue #100 |
 
 ---
 
@@ -62,4 +63,4 @@ These requirements do not belong to one feature. Each is established once and th
 
 | Date | Change | Reason | Approved in (PR) |
 |---|---|---|---|
-| 2026-11-15 | None since the first complete version | | |
+| 2026-11-27 | A rejection needs one category from a fixed list and a reason of at least 10 characters; before, any reason that was not blank was enough (FR-09, BR-12; decision D-12) | A short reason such as "No" gave the requester nothing to act on (change request #65, Lab 7) | #66, released as `v1.2.0-lab7` |
