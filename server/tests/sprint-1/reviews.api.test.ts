@@ -77,7 +77,7 @@ describe("the review inbox", () => {
     const reviewer = await freshUser(t, "REVIEWER", "idle");
     const res = await (await signedIn(t, reviewer.email)).get("/api/reviews/inbox");
     expect(res.status, res.text).toBe(200);
-    expect(res.body).toEqual({ requests: [] });
+    expect(res.body).toEqual({ requests: [], total: 0, page: 1, pageSize: 20 });
   });
 
   it("TEST-F04-23 / AC-F04-23: a request I submitted is not in my inbox, but is in its reviewer's", async () => {

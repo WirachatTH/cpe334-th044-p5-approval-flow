@@ -129,11 +129,16 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
           },
         ],
       };
-      const rows = await prisma.approvalRequest.findMany({
-        where: { AND: [scope, ...filters.where] },
-        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-        include: { requester: person },
-      });
+      const where: Prisma.ApprovalRequestWhereInput = { AND: [scope, ...filters.where] };
+      const [total, rows] = await prisma.$transaction([
+        prisma.approvalRequest.count({ where }),
+        prisma.approvalRequest.findMany({
+          where,
+          orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+          include: { requester: person },
+          ...filters.window,
+        }),
+      ]);
       res.json({
         requests: rows.map((row) => ({
           id: row.id,
@@ -144,6 +149,8 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
           status: row.status,
           createdAt: row.createdAt.toISOString(),
         })),
+        total,
+        ...filters.paging,
       });
     } catch (error) {
       next(error);
@@ -156,12 +163,18 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
     try {
       const filters = readFilters(req.query);
       if (!filters.ok) return sendError(res, 400, "VALIDATION_ERROR", "Some fields need attention.", filters.fields);
-      const decisions = await prisma.requestEvent.findMany({
-        where: { actorId: me(res.locals).id, type: { in: DECISIONS }, request: { AND: filters.where } },
-        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-        distinct: ["requestId"],
-        include: { request: { include: { requester: person } } },
-      });
+      const mine: Prisma.RequestEventWhereInput = { actorId: me(res.locals).id, type: { in: DECISIONS } };
+      // The total counts requests, not history entries, as the list does.
+      const [total, decisions] = await prisma.$transaction([
+        prisma.approvalRequest.count({ where: { AND: [{ events: { some: mine } }, ...filters.where] } }),
+        prisma.requestEvent.findMany({
+          where: { ...mine, request: { AND: filters.where } },
+          orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+          distinct: ["requestId"],
+          include: { request: { include: { requester: person } } },
+          ...filters.window,
+        }),
+      ]);
       res.json({
         requests: decisions.map(({ type, createdAt, request }) => ({
           id: request.id,
@@ -173,6 +186,8 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
           createdAt: request.createdAt.toISOString(),
           myDecision: { type, at: createdAt.toISOString() },
         })),
+        total,
+        ...filters.paging,
       });
     } catch (error) {
       next(error);

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FilterBar } from "../components/FilterBar.js";
+import { Pager } from "../components/Pager.js";
 import { StatusBadge } from "../components/StatusBadge.js";
 import {
   EVENT_LABEL, STATUS_LABEL, formatAmount, formatDateTime, type DecidedItem, type RequestStatus,
@@ -11,7 +12,7 @@ const STATUSES = Object.keys(STATUS_LABEL) as RequestStatus[];
 // Decided (F-08 contract §2.1): the requests I approved or rejected, newest decision first, with filters and with
 // loading, empty, and error states. The status is the one the request has now.
 export function Decided() {
-  const { state, reload, filtered, bar } = useFilteredList<DecidedItem>("/api/reviews/decided");
+  const { state, reload, filtered, bar, pager } = useFilteredList<DecidedItem>("/api/reviews/decided");
 
   return (
     <section>
@@ -33,7 +34,7 @@ export function Decided() {
           </button>
         </div>
       )}
-      {state.kind === "ready" && state.requests.length === 0 && (
+      {state.kind === "ready" && state.total === 0 && (
         <p>{filtered ? "No requests match these filters." : "You have not decided any requests yet."}</p>
       )}
       {state.kind === "ready" && state.requests.length > 0 && (
@@ -68,6 +69,7 @@ export function Decided() {
           </tbody>
         </table>
       )}
+      {pager && <Pager {...pager} />}
     </section>
   );
 }

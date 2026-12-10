@@ -1,12 +1,18 @@
 import { Prisma, RequestStatus } from "@prisma/client";
 
-// The filters of a list, read from its query string (F-08 contract §1.4). Every problem is reported at once. The result
-// is a list of conditions that the caller combines with its own record scope with AND, so that a filter can only make a
-// list smaller (BR-18). A parameter that is not named here is ignored.
+// The filters and the page of a list, read from its query string (F-08 contract §1.4). Every problem is reported at
+// once. The filters are a list of conditions that the caller combines with its own record scope with AND, so that a
+// filter can only make a list smaller (BR-18). A parameter that is not named here is ignored.
 
-const NAMES = ["q", "status", "from", "to", "minAmount", "maxAmount"] as const;
+const NAMES = ["q", "status", "from", "to", "minAmount", "maxAmount", "page", "pageSize"] as const;
 type Name = (typeof NAMES)[number];
 
+const PAGE_SIZE = 20;
+const PAGE_SIZE_MAX = 100;
+// The largest offset worth asking the database for: a page beyond it is empty.
+const MAX_OFFSET = 2_147_483_647;
+const BAD_PAGE = "Page must be 1 or more.";
+const BAD_PAGE_SIZE = "Page size must be between 1 and 100.";
 const TEXT_MAX = 120;
 const TEXT_TOO_LONG = "Search text must be 120 characters or fewer.";
 const CHOOSE_STATUS = "Choose a status from the list.";
@@ -21,8 +27,17 @@ const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
 export type Filters =
-  | { ok: true; where: Prisma.ApprovalRequestWhereInput[] }
+  | {
+      ok: true;
+      where: Prisma.ApprovalRequestWhereInput[];
+      // What the answer says about its page, and the part of the list the database is asked for.
+      paging: { page: number; pageSize: number };
+      window: { skip: number; take: number };
+    }
   | { ok: false; fields: Record<string, string> };
+
+// A whole number written in digits only; anything else counts as 0, which no parameter accepts.
+const wholeNumber = (text: string) => (/^\d+$/.test(text) ? Number(text) : 0);
 
 // The first instant of a calendar day in Asia/Bangkok (UTC+7, without daylight saving), or null when the text is not a
 // real date written as YYYY-MM-DD.
@@ -89,6 +104,12 @@ export function readFilters(query: Record<string, unknown>): Filters {
   if (min) where.push({ amount: { gte: min } });
   if (max) where.push({ amount: { lte: max } });
 
+  const page = given.page === undefined ? 1 : wholeNumber(given.page);
+  if (page < 1) fields.page = BAD_PAGE;
+  const pageSize = given.pageSize === undefined ? PAGE_SIZE : wholeNumber(given.pageSize);
+  if (pageSize < 1 || pageSize > PAGE_SIZE_MAX) fields.pageSize = BAD_PAGE_SIZE;
+
   if (Object.keys(fields).length > 0) return { ok: false, fields };
-  return { ok: true, where };
+  const window = { skip: Math.min((page - 1) * pageSize, MAX_OFFSET), take: pageSize };
+  return { ok: true, where, paging: { page, pageSize }, window };
 }

@@ -242,11 +242,16 @@ export function registerRequestRoutes(app: Express, { prisma }: { prisma: Prisma
     try {
       const filters = readFilters(req.query);
       if (!filters.ok) return sendError(res, 400, "VALIDATION_ERROR", "Some fields need attention.", filters.fields);
-      const rows = await prisma.approvalRequest.findMany({
-        where: { AND: [{ requesterId: me(res.locals).id }, ...filters.where] },
-        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-        include: { assignedReviewer: person },
-      });
+      const where: Prisma.ApprovalRequestWhereInput = { AND: [{ requesterId: me(res.locals).id }, ...filters.where] };
+      const [total, rows] = await prisma.$transaction([
+        prisma.approvalRequest.count({ where }),
+        prisma.approvalRequest.findMany({
+          where,
+          orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+          include: { assignedReviewer: person },
+          ...filters.window,
+        }),
+      ]);
       res.json({
         requests: rows.map((row) => ({
           id: row.id,
@@ -257,6 +262,8 @@ export function registerRequestRoutes(app: Express, { prisma }: { prisma: Prisma
           assignedReviewer: row.assignedReviewer,
           createdAt: row.createdAt.toISOString(),
         })),
+        total,
+        ...filters.paging,
       });
     } catch (error) {
       next(error);

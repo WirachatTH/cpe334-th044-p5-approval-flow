@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FilterBar } from "../components/FilterBar.js";
+import { Pager } from "../components/Pager.js";
 import { formatAmount, formatDate, type InboxItem, type RequestStatus } from "../format.js";
 import { useFilteredList } from "../useFilteredList.js";
 
@@ -9,7 +10,7 @@ const STATUSES: RequestStatus[] = ["SUBMITTED", "AWAITING_SECOND_APPROVAL"];
 // Review Inbox (F-04 contract §2.1, changed by F-07 and F-08): the requests I may decide next, oldest first, with
 // filters and with loading, empty, and error states. Each row opens Request Detail, where the decision is made.
 export function ReviewInbox() {
-  const { state, reload, filtered, bar } = useFilteredList<InboxItem>("/api/reviews/inbox");
+  const { state, reload, filtered, bar, pager } = useFilteredList<InboxItem>("/api/reviews/inbox");
 
   return (
     <section>
@@ -31,7 +32,7 @@ export function ReviewInbox() {
           </button>
         </div>
       )}
-      {state.kind === "ready" && state.requests.length === 0 && (
+      {state.kind === "ready" && state.total === 0 && (
         <p>{filtered ? "No requests match these filters." : "No requests are waiting for your review."}</p>
       )}
       {state.kind === "ready" && state.requests.length > 0 && (
@@ -68,6 +69,7 @@ export function ReviewInbox() {
           </tbody>
         </table>
       )}
+      {pager && <Pager {...pager} />}
     </section>
   );
 }
