@@ -180,9 +180,9 @@ The [Product Definition of Done](../sprint-1/README.md#product-definition-of-don
 
 | Item | Value |
 |---|---|
-| Contract commit(s) | |
-| Red commit(s) and failing test | |
-| Green commit(s) | |
-| PR (author → reviewer) | |
-| Test run (command, commit, pass / fail / skip) | |
-| Known limitations | |
+| Contract commit(s) | Parts E and F (Issue #95): `20f6763` (v0.3), `44fd10d` (v0.4). Parts A to D and the rest: not yet |
+| Red commit(s) and failing test | `59171b3`: `TEST-F10-09` (2 cases) fail with `Unable to find role="heading" and name "Something went wrong"`; `TEST-F10-10` (a) and (b) fail on the first tab (`Sign in`, `Review Inbox` not shown). CI run 48577313156. `56aa6c7`: `TEST-F10-10` (c) fails: after the late answer the tab shows Ploy's list again (local run) |
+| Green commit(s) | `3b9f069` (CI run 48577913296: server 244, client 114, end to end 14 passed, 0 failed); `e92ed4f` (local: client 19 files, 122 passed) |
+| PR (author → reviewer) | #97, WirachatTH → Menelaus122 |
+| Test run (command, commit, pass / fail / skip) | The final run of PR #97 is recorded in its description |
+| Known limitations | Parts E and F only. The error page covers rendering failures, not failures inside event handlers or after an `await` (those already show each screen's own error state). A browser without `BroadcastChannel` learns of a sign-out only on focus or when the tab becomes visible |
