@@ -29,6 +29,8 @@ const COMMENT_REQUIRED = "Enter a comment to return this request.";
 const COMMENT_TEXT = "Enter the comment as text.";
 const COMMENT_TOO_LONG = "Comment must be 1,000 characters or fewer.";
 const SAME_APPROVER = "A different reviewer must give the second approval.";
+// The history entries that are a decision of their actor (F-08 contract §1.2). A return is not one.
+const DECISIONS: RequestEventType[] = ["APPROVED", "FIRST_APPROVED", "REJECTED"];
 
 interface Decision {
   decision: "APPROVE" | "REJECT";
@@ -141,6 +143,35 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
           requester: row.requester,
           status: row.status,
           createdAt: row.createdAt.toISOString(),
+        })),
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  // The requests the caller has decided, the newest decision first (F-08 contract §2.2). The list is built from the
+  // history entries whose actor is the caller (BR-18), and a request appears once, with the latest of them.
+  app.get("/api/reviews/decided", async (req, res, next) => {
+    try {
+      const filters = readFilters(req.query);
+      if (!filters.ok) return sendError(res, 400, "VALIDATION_ERROR", "Some fields need attention.", filters.fields);
+      const decisions = await prisma.requestEvent.findMany({
+        where: { actorId: me(res.locals).id, type: { in: DECISIONS }, request: { AND: filters.where } },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        distinct: ["requestId"],
+        include: { request: { include: { requester: person } } },
+      });
+      res.json({
+        requests: decisions.map(({ type, createdAt, request }) => ({
+          id: request.id,
+          requestNumber: request.requestNumber,
+          title: request.title,
+          amount: request.amount.toFixed(2),
+          requester: request.requester,
+          status: request.status,
+          createdAt: request.createdAt.toISOString(),
+          myDecision: { type, at: createdAt.toISOString() },
         })),
       });
     } catch (error) {

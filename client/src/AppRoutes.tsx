@@ -4,6 +4,7 @@ import { Checking } from "./components/Checking.js";
 import { RequireAuth } from "./components/RequireAuth.js";
 import { RequireRole } from "./components/RequireRole.js";
 import { homeFor, useAuth } from "./context/AuthContext.js";
+import { Decided } from "./screens/Decided.js";
 import { Login } from "./screens/Login.js";
 import { MyRequests } from "./screens/MyRequests.js";
 import { NewRequest } from "./screens/NewRequest.js";
@@ -31,6 +32,7 @@ export function AppRoutes() {
           <Route path="/requests/:id" element={<RequestDetail />} />
           <Route element={<RequireRole role="REVIEWER" />}>
             <Route path="/reviews" element={<ReviewInbox />} />
+            <Route path="/reviews/decided" element={<Decided />} />
           </Route>
           <Route path="*" element={<NotAvailable />} />
         </Route>

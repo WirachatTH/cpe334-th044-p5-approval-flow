@@ -75,6 +75,11 @@ export interface InboxItem {
   createdAt: string;
 }
 
+// A row of the decided requests (F-08 contract §2.2): the request as it is now, and what I decided on it.
+export interface DecidedItem extends InboxItem {
+  myDecision: { type: "APPROVED" | "REJECTED" | "FIRST_APPROVED"; at: string };
+}
+
 export interface HistoryEntry {
   id: number;
   type: EventType;
