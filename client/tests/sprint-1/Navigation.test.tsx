@@ -8,20 +8,21 @@ import { MINT, PLOY, UNAUTHENTICATED, currentPath, mockApi, renderApp } from "./
 afterEach(() => vi.unstubAllGlobals());
 
 describe("navigation by role", () => {
-  it("TEST-F02-11 / AC-F02-11: a requester sees two links, a reviewer sees three", async () => {
+  it("TEST-F02-11 / AC-F02-11: a requester sees two links, a reviewer sees four", async () => {
     mockApi({ "GET /api/auth/me": { status: 200, body: { user: PLOY } } });
     const requester = renderApp("/requests");
     const nav = within(await screen.findByRole("navigation"));
     expect(nav.getByRole("link", { name: "My Requests" })).toBeInTheDocument();
     expect(nav.getByRole("link", { name: "New Request" })).toBeInTheDocument();
     expect(nav.queryByRole("link", { name: "Review Inbox" })).not.toBeInTheDocument();
+    expect(nav.queryByRole("link", { name: "Decided" })).not.toBeInTheDocument();
     requester.unmount();
 
     vi.unstubAllGlobals();
     mockApi({ "GET /api/auth/me": { status: 200, body: { user: MINT } } });
     renderApp("/reviews");
     const reviewerNav = within(await screen.findByRole("navigation"));
-    for (const name of ["Review Inbox", "My Requests", "New Request"]) {
+    for (const name of ["Review Inbox", "Decided", "My Requests", "New Request"]) {
       expect(reviewerNav.getByRole("link", { name })).toBeInTheDocument();
     }
   });
