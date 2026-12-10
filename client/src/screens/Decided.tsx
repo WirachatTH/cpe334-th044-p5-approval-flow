@@ -38,7 +38,7 @@ export function Decided() {
         <p>{filtered ? "No requests match these filters." : "You have not decided any requests yet."}</p>
       )}
       {state.kind === "ready" && state.requests.length > 0 && (
-        <table>
+        <table className="stacked">
           <thead>
             <tr>
               <th scope="col">Number</th>
@@ -53,17 +53,19 @@ export function Decided() {
           <tbody>
             {state.requests.map((request) => (
               <tr key={request.id}>
-                <td>
+                <td className="number" data-label="Number">
                   <Link to={`/requests/${request.id}`}>{request.requestNumber}</Link>
                 </td>
-                <td>{request.title}</td>
-                <td>{request.requester.name}</td>
-                <td className="amount">{formatAmount(request.amount)}</td>
-                <td>
+                <td data-label="Title">{request.title}</td>
+                <td data-label="Requester">{request.requester.name}</td>
+                <td className="amount" data-label="Amount (THB)">
+                  {formatAmount(request.amount)}
+                </td>
+                <td data-label="Current status">
                   <StatusBadge status={request.status} />
                 </td>
-                <td>{EVENT_LABEL[request.myDecision.type]}</td>
-                <td>{formatDateTime(request.myDecision.at)}</td>
+                <td data-label="Your decision">{EVENT_LABEL[request.myDecision.type]}</td>
+                <td data-label="Decided on">{formatDateTime(request.myDecision.at)}</td>
               </tr>
             ))}
           </tbody>

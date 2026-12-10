@@ -22,6 +22,7 @@
 | 0.2 | 2026-11-29 | Menelaus122 | The shared table tells a reservation from a failure, and a success removes only the failures and its own row (§1.2, §2.3, new `AC-F10-12`); `403 ACCOUNT_INACTIVE` is not counted; expired rows of every e-mail are removed (§1.5, `AC-F10-07`); another tab also removes the data when another user has signed in (§2.1, `AC-F10-10`); the long description and decision reason are in `AC-F10-04`; the timing run uses its own service and database (`AC-F10-05`); Q-08 is decided. | Review of PR #85 | #85 |
 | 0.3 | 2026-12-10 | WirachatTH | Parts E and F in detail, before their tests: where the error page sits and when it is left (§2.1); how a tab learns of a sign-in or sign-out in another tab, and that its screens are rebuilt when the user changes (§2.1); the cases of `TEST-F10-09` and `TEST-F10-10` (§4). No AC changes. | Start of Issue #95 | |
 | 0.4 | 2026-12-10 | WirachatTH | Part F: an answer to an earlier check that arrives after this tab has signed in or out is ignored, so a late "still signed in" cannot undo a sign-out (§2.1). `TEST-F10-10` gains case (c), a component test. No AC changes. | Review of PR #97 by Menelaus122 | #97 |
+| 0.5 | 2026-12-10 | Menelaus122 | Part B in detail, before its tests: how the rows of a list look on a phone, and what is never broken across lines (§2.1). No AC changes. (v0.3 and v0.4 are the revisions of parts E and F, Issue #95.) | Start of Issue #99 | |
 
 ---
 
@@ -108,7 +109,7 @@ No change. The throttle applies before authentication.
 |---|---|
 | Every main screen | Fixes for what the scan and the layout checks find; no change of wording or workflow |
 | Long text | A title, description, or decision reason without spaces wraps inside its cell or block at every size |
-| Wide tables on a phone | Rows stay readable without scrolling the page sideways |
+| Wide tables on a phone | Rows stay readable without scrolling the page sideways: up to 640px wide, each row of My Requests, the Review Inbox, and Decided is shown as a block, with the name of its column before each value. A request number and an amount are never broken across lines |
 | Error page | If the screen fails while rendering: heading "Something went wrong", the text "Please reload the page.", and a **Reload** button that reloads the page; no technical detail (no error message, no stack, no file name). It replaces the screen area of every route; the build footer stays. Going to another address leaves it |
 | Sign-out in another tab | A tab that gets focus, or is told of a sign-out, asks who the user is. Without a session it shows Login. If another user has signed in, it shows that user's start page. In both cases it first removes everything it loaded for the earlier user. A tab tells the others through a `BroadcastChannel` when it signs in or out; it asks `GET /api/auth/me` on that message, when the window gets focus, and when the tab becomes visible. The same user: nothing changes. When the user changes, every screen is built again, so nothing loaded for the earlier user stays. A failed check (no network) changes nothing. An answer to a check that was sent before this tab signed in or out is ignored |
 
