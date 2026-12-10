@@ -47,6 +47,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   { method: "GET", path: "/api/requests/:id", access: roles(R, V) },
   { method: "GET", path: "/api/reviews/inbox", access: roles(V) },
   { method: "GET", path: "/api/reviews/decided", access: roles(V) },
+  { method: "GET", path: "/api/reports/summary", access: roles(R, V) },
   { method: "POST", path: "/api/requests/:id/decision", access: roles(V) },
   { method: "POST", path: "/api/requests/:id/return", access: roles(V) },
   { method: "POST", path: "/api/requests/:id/resubmission", access: roles(R, V) },

@@ -34,6 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             My Requests
           </NavLink>
           <NavLink to="/requests/new">New Request</NavLink>
+          <NavLink to="/summary">Summary</NavLink>
         </nav>
         <div className="who">
           <span>{user.name}</span>

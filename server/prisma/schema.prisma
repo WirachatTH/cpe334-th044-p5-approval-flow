@@ -136,5 +136,7 @@ model RequestEvent {
   actor   User            @relation(fields: [actorId], references: [id], onDelete: Restrict)
 
   @@index([requestId, createdAt, id])
+  // What a reviewer decided, for the summary (F-09) and the decided requests (F-08).
+  @@index([actorId, createdAt])
   @@map("request_event")
 }

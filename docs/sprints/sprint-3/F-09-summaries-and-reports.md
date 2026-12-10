@@ -10,7 +10,7 @@
 | Sprint | 3 |
 | Status | Agreed at v0.2 (review of PR #85); not implemented (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-18; BR-08, BR-18; NFR-01, NFR-02, NFR-06, NFR-11 |
-| GitHub Issue | #84 |
+| GitHub Issue | #84 (contract); #98 (implementation) |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
 | Depends on | F-04 (decisions), F-07 (the five statuses and two approvals), F-08 (the date filters and their messages) |
 
@@ -20,6 +20,7 @@
 |---|---|---|---|---|---|
 | 0.1 | 2026-11-28 | Menelaus122 | First complete draft; proposes the answer to Q-07 | Issue #84 | |
 | 0.2 | 2026-11-29 | Menelaus122 | A period without a submitted request can still hold decisions: `byStatus` and `total` are zero while `myDecisions` follows the decision day (§1.5, §2.1, `AC-F09-09`); `AC-F09-06` names a request submitted before the period and decisions on both sides of both midnights; the counts are read in one `REPEATABLE READ` transaction; Q-07 is decided: no export. | Review of PR #85 | #85 |
+| 0.3 | 2026-12-10 | Menelaus122 | Before the tests: `period` holds `null` for a date that is not given (§2.2); "Summary" is the last link of the navigation (§2.1); the index is added by this feature, because F-08 slice 2 did not add it (§2.3). Which requests are counted does not change. | Start of Issue #98 | |
 
 ---
 
@@ -100,7 +101,7 @@ A blank value is ignored, and so is any other parameter. Every problem is report
 
 | Screen / element | Behaviour |
 |---|---|
-| Navigation | "Summary" for both roles, at `/summary` |
+| Navigation | "Summary" for both roles, the last link, at `/summary` |
 | Period | "From" and "To" (`YYYY-MM-DD`), **Apply** and **Clear**; the values are kept in the address; checks and messages as F-08 §2.1 |
 | By status | A table "Status", "Requests", "Total amount (THB)": one row for each of the five statuses in the order Submitted, Awaiting second approval, Returned, Approved, Rejected, then a row "Total" |
 | Your decisions | Reviewer only: "Approved: n" and "Rejected: n" under the heading "Your decisions in this period" |
@@ -127,12 +128,14 @@ GET /api/reports/summary?from=2026-11-01&to=2026-11-30
   "myDecisions": { "approved": 1, "rejected": 0 } }
 ```
 
-`myDecisions` is `null` for a requester.
+`period` repeats the two dates that were applied; a date that was not given is `null`. `byStatus` always holds the five
+statuses, in the order of the example. `myDecisions` is `null` for a requester.
 
 ### 2.3 Data
 
-No column changes. An additive index on `request_event(actor_id, created_at)` for the decision counts; F-08 slice 2
-uses the same index, and whichever comes first adds it.
+No column changes. One additive migration adds an index on `request_event(actor_id, created_at)`, for the decision
+counts here and for the decided requests of F-08, which was built without it. The previous release runs unchanged on a
+database that has the index.
 
 ## 3. Acceptance criteria
 

@@ -6,6 +6,7 @@ import { serveClientUi } from "./clientUi.js";
 import type { AppConfig } from "./config.js";
 import { errorHandler, notFound } from "./errors.js";
 import { LoginThrottle } from "./loginThrottle.js";
+import { registerReportRoutes } from "./reports.js";
 import { registerRequestRoutes } from "./requests.js";
 import { registerReviewRoutes } from "./reviews.js";
 
@@ -53,6 +54,7 @@ export function createApp({ prisma, config, throttle = new LoginThrottle() }: Ap
   registerAuthRoutes(app, { prisma, config, throttle });
   registerRequestRoutes(app, { prisma });
   registerReviewRoutes(app, { prisma });
+  registerReportRoutes(app, { prisma });
 
   app.use(notFound);
   app.use(errorHandler);

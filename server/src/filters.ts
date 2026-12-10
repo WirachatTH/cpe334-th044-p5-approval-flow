@@ -63,16 +63,53 @@ function textCondition(text: string): Prisma.ApprovalRequestWhereInput {
   };
 }
 
-export function readFilters(query: Record<string, unknown>): Filters {
-  const fields: Record<string, string> = {};
-  const given: Partial<Record<Name, string>> = {};
-  for (const name of NAMES) {
+// The parameters that are given with a value. A blank one counts as not given; one that is given twice, or written as
+// a list or an object, is a problem of its field.
+function givenValues<K extends string>(
+  query: Record<string, unknown>,
+  names: readonly K[],
+  fields: Record<string, string>,
+): Partial<Record<K, string>> {
+  const given: Partial<Record<K, string>> = {};
+  for (const name of names) {
     const value = query[name];
     if (value === undefined) continue;
-    // Given twice, or written as a list or an object.
     if (typeof value !== "string") fields[name] = ONCE;
     else if (value.trim() !== "") given[name] = value;
   }
+  return given;
+}
+
+// Two optional days in Asia/Bangkok, both included: from the start of the first one to before the start of the day
+// after the last one.
+function periodOf(given: { from?: string; to?: string }, fields: Record<string, string>) {
+  const from = given.from === undefined ? undefined : startOfDay(given.from);
+  const to = given.to === undefined ? undefined : startOfDay(given.to);
+  if (from === null) fields.from = DATE_FORMAT;
+  if (to === null) fields.to = DATE_FORMAT;
+  else if (typeof from === "number" && typeof to === "number" && to < from) fields.to = DATE_ORDER;
+  return {
+    ...(typeof from === "number" ? { gte: new Date(from) } : {}),
+    ...(typeof to === "number" ? { lt: new Date(to + DAY) } : {}),
+  };
+}
+
+export type Period =
+  | { ok: true; from: string | null; to: string | null; range: { gte?: Date; lt?: Date } }
+  | { ok: false; fields: Record<string, string> };
+
+// The period of the summary (F-09 contract §1.4): the date rules of a list, and nothing else.
+export function readPeriod(query: Record<string, unknown>): Period {
+  const fields: Record<string, string> = {};
+  const given = givenValues(query, ["from", "to"], fields);
+  const range = periodOf(given, fields);
+  if (Object.keys(fields).length > 0) return { ok: false, fields };
+  return { ok: true, from: given.from ?? null, to: given.to ?? null, range };
+}
+
+export function readFilters(query: Record<string, unknown>): Filters {
+  const fields: Record<string, string> = {};
+  const given: Partial<Record<Name, string>> = givenValues(query, NAMES, fields);
 
   const where: Prisma.ApprovalRequestWhereInput[] = [];
 
@@ -87,14 +124,8 @@ export function readFilters(query: Record<string, unknown>): Filters {
     else where.push({ status: given.status as RequestStatus });
   }
 
-  const from = given.from === undefined ? undefined : startOfDay(given.from);
-  const to = given.to === undefined ? undefined : startOfDay(given.to);
-  if (from === null) fields.from = DATE_FORMAT;
-  if (to === null) fields.to = DATE_FORMAT;
-  else if (typeof from === "number" && typeof to === "number" && to < from) fields.to = DATE_ORDER;
-  // Both days are included: from the start of the first one to before the start of the day after the last one.
-  if (typeof from === "number") where.push({ createdAt: { gte: new Date(from) } });
-  if (typeof to === "number") where.push({ createdAt: { lt: new Date(to + DAY) } });
+  const createdAt = periodOf(given, fields);
+  if (Object.keys(createdAt).length > 0) where.push({ createdAt });
 
   const min = given.minAmount === undefined ? undefined : amountOf(given.minAmount);
   const max = given.maxAmount === undefined ? undefined : amountOf(given.maxAmount);

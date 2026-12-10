@@ -46,7 +46,7 @@ describe("Decided requests", () => {
     expect(await screen.findByRole("heading", { name: "Decided" })).toBeInTheDocument();
     const links = within(screen.getByRole("navigation")).getAllByRole("link");
     expect(links.map((link) => link.textContent)).toEqual([
-      "Review Inbox", "Decided", "My Requests", "New Request",
+      "Review Inbox", "Decided", "My Requests", "New Request", "Summary",
     ]);
     expect(links.filter((link) => link.getAttribute("aria-current") === "page")).toEqual([links[1]]);
   });
