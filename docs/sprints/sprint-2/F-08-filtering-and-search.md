@@ -24,6 +24,7 @@
 | 0.4 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #80 | |
 | 0.5 | 2026-11-29 | Menelaus122 | Status row: released in PR #90. No change to any AC, behaviour, or test. | Issue #86 | |
 | 0.6 | 2026-12-10 | Menelaus122 | Slice 2 in detail, before its tests: the values of `myDecision` and the order of equal times (§2.2); the columns, the message for no decision, and the place in the navigation of the "Decided" screen (§2.1); the index that §2.3 allowed comes with F-09 instead. AC-F08-15 also covers the second approver; AC-F08-18 also covers what the screen shows. Which requests are listed does not change. | Start of slice 2 (#79) | |
+| 0.7 | 2026-12-10 | Menelaus122 | Slice 3 in detail, before its tests: how `page` and `pageSize` are written and refused (§1.4), the fields of a paged answer and the order of equal times (§2.2), and the pager, also on a page after the last one (§2.1). AC-F08-19, -20, and -22 and their tests say so. | Start of slice 3 (#79) | |
 
 ---
 
@@ -68,9 +69,9 @@ All parameters are optional. An empty or blank value is ignored, and so is a par
 | `status` | One request status | "Choose a status from the list." |
 | `from`, `to` | A real calendar date `YYYY-MM-DD`, compared with the day of `createdAt`: the first submission, shown as "Submitted", which a resubmission does not change. The days are those of Asia/Bangkok, and both are included | "Enter a date as YYYY-MM-DD." and, for `to` before `from`, `fields.to` "The end date is before the start date." |
 | `minAmount`, `maxAmount` | The amount format of F-03 §1.4 without its range (0 is allowed); both limits are included | "Enter the amount as a number, for example 1250.50." and, for a maximum below the minimum, `fields.maxAmount` "The maximum is below the minimum." |
-| Any of the above that is not one text value: given twice, or written as a list or an object (`status[]=APPROVED`, `q[a]=x`) | Refused, never a server error | "Give this filter once." |
-| `page` (slice 3) | A whole number from 1; default 1 | "Page must be 1 or more." |
-| `pageSize` (slice 3) | A whole number from 1 to 100; default 20 | "Page size must be between 1 and 100." |
+| Any parameter of this table that is not one text value: given twice, or written as a list or an object (`status[]=APPROVED`, `q[a]=x`) | Refused, never a server error | "Give this filter once." |
+| `page` (slice 3) | A whole number from 1, written in digits only; default 1 | "Page must be 1 or more." |
+| `pageSize` (slice 3) | A whole number from 1 to 100, written in digits only; default 20 | "Page size must be between 1 and 100." |
 
 Every problem is reported at once.
 
@@ -111,7 +112,7 @@ Every problem is reported at once.
 | Validation | The checks and messages of §1.4 beside the fields, linked with `aria-describedby`; focus moves to the first invalid field; nothing is sent. The API's `fields` messages are shown the same way |
 | No match | "No requests match these filters." The empty messages of F-03 and F-04 stay for a list without filters |
 | Decided requests (slice 2) | A screen "Decided" at `/reviews/decided`; the reviewer's navigation has the link "Decided" after "Review Inbox", and only the link of the open screen is marked as current. Columns: "Number" (opens Request Detail), "Title", "Requester", "Amount (THB)", "Current status", "Your decision" ("Approved", "Rejected", or "First approval"), and "Decided on" (date and time in Asia/Bangkok). Without any decision: "You have not decided any requests yet." Loading and failure as on the other lists |
-| Pager (slice 3) | "Previous" and "Next", "Page n of m", disabled at the ends; the page is in the address; applying filters returns to page 1 |
+| Pager (slice 3) | Below each of the three lists when there is more than one page: **Previous**, "Page n of m", **Next**; "Previous" is disabled on page 1 and "Next" on the last page. The page is in the address as `page`, which page 1 leaves out. Applying or clearing filters returns to page 1. On a page after the last one: "There are no requests on this page.", and "Previous" goes to the last page |
 
 ### 2.2 API
 
@@ -125,6 +126,11 @@ Every problem is reported at once.
 In the decided list, `status` is the request's current status. `myDecision` describes the caller's latest history
 entry of a decision on that request: `type` is `APPROVED`, `REJECTED`, or `FIRST_APPROVED`, and `at` is its time. Two
 decisions with the same time are listed in the order of their history entries, the one recorded later first.
+
+From slice 3, each of the three lists answers one page of itself, in its order, with `total` (the number of requests
+that match, on all pages) and the `page` and `pageSize` that were used:
+`{ "requests": [ ... ], "total": 45, "page": 3, "pageSize": 20 }`. Requests with the same time keep one fixed order, so
+that no request is on two pages or on none.
 
 ```json
 GET /api/reviews/decided?status=APPROVED
@@ -171,10 +177,10 @@ the summary share is added with F-09 (its §2.3).
 | AC-F08-16 | 2 | Decided requests | Mint filters them | The filters of §1.4 apply | normal | FR-16, FR-17 |
 | AC-F08-17 | 2 | | A requester and no session ask | `403`, `401` | role | BR-18, NFR-02 |
 | AC-F08-18 | 2 | A reviewer and a requester signed in | They look at the navigation and open the screen; the reviewer filters it | "Decided" for the reviewer only; the screen shows each decision with the columns of §2.1, the message for none, and the filter bar with every status; the requester sees "not available" and the list is not requested | role | FR-16, FR-17, NFR-11 |
-| AC-F08-19 | 3 | 45 requests | Pages 1, 3, and 4 of size 20 | 20, 5, and 0 requests; `total` 45; no request twice or missing | boundary | FR-16 |
-| AC-F08-20 | 3 | Any list | `page` 0, `pageSize` 101, and a fraction | `400` with the fields | negative | FR-16 |
-| AC-F08-21 | 3 | 45 requests, some matching a filter | A page with filters | `total` counts the matching requests | normal | FR-16 |
-| AC-F08-22 | 3 | A list of three pages | The pager is used, then a filter is applied | Pages follow the address; the ends disable a button; a filter returns to page 1 | normal | FR-16, NFR-11 |
+| AC-F08-19 | 3 | 45 requests in each of the three lists | Pages 1, 2, 3, and 4 of size 20; then no parameter | 20, 20, 5, and 0 requests; `total` 45 each time; the pages follow the order of the list, with no request twice or missing; without a parameter, page 1 of size 20 | boundary | FR-16 |
+| AC-F08-20 | 3 | Any list | `page` 0, a negative number, a fraction, text, and given twice; `pageSize` 0 and 101; several at once | `400` with the exact `fields`; `pageSize` 1 and 100 are accepted | negative | FR-16 |
+| AC-F08-21 | 3 | 45 requests, some matching a filter | A page with filters | `total` counts the matching requests, and the page holds only them | normal | FR-16 |
+| AC-F08-22 | 3 | A list of three pages | The pager is used, then a filter is applied; an address names a page after the last one | Pages follow the address; the ends disable a button; a filter returns to page 1; after the last page the message of §2.1, and "Previous" goes to the last page | normal | FR-16, NFR-11 |
 
 ## 4. Software Test Specification (STS)
 
@@ -201,10 +207,10 @@ Levels as in F-06. Server files are in `server/tests/sprint-3/`, client files in
 | TEST-F08-16 | AC-F08-16 | API-DB | Decided requests that differ in title, status, date, and amount, and a matching one of another reviewer | Each filter, all together, and an invalid one | As the AC; `400` with the fields of §1.4 | `decided.api.test.ts` |
 | TEST-F08-17 | AC-F08-17 | API-DB | | The two callers, with and without filters | `403`, `401`, without any request data | `decided.api.test.ts` |
 | TEST-F08-18 | AC-F08-18 | component | Mocked sessions and API | Navigation; the screen with decisions, without any, and filtered; a requester opens it | As the AC | `Decided.test.tsx` |
-| TEST-F08-19 | AC-F08-19 | API-DB | 45 requests | Pages | As the AC | `paging.api.test.ts` |
-| TEST-F08-20 | AC-F08-20 | API-DB | | Invalid values | `400` | `paging.api.test.ts` |
-| TEST-F08-21 | AC-F08-21 | API-DB | 45 requests | Filtered page | As the AC | `paging.api.test.ts` |
-| TEST-F08-22 | AC-F08-22 | component | Mocked API | Use the pager | As the AC | `Pager.test.tsx` |
+| TEST-F08-19 | AC-F08-19 | API-DB | 45 requests of one requester to one reviewer, some with equal times; the same decided | The pages of the three lists | As the AC | `paging.api.test.ts` |
+| TEST-F08-20 | AC-F08-20 | API-DB | | Table of values on the three lists | `400`, exact `fields`; `200` at the limits | `paging.api.test.ts` |
+| TEST-F08-21 | AC-F08-21 | API-DB | 45 requests, 25 matching | Two pages with the filter | As the AC | `paging.api.test.ts` |
+| TEST-F08-22 | AC-F08-22 | component | Mocked API, three pages | Next and Previous; a filter; an address after the last page | Calls, address, buttons, messages | `Pager.test.tsx` |
 
 **Coverage check:** every AC above maps to one TEST with the same number.
 
