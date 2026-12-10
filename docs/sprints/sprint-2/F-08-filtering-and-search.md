@@ -23,6 +23,7 @@
 | 0.3 | 2026-11-28 | Menelaus122 | Slice 1 is implemented: status, section 6, and section 7 filled in; two further cases under TEST-F08-10. No change to any AC or behaviour. | Evidence of the implementation | #80 |
 | 0.4 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #80 | |
 | 0.5 | 2026-11-29 | Menelaus122 | Status row: released in PR #90. No change to any AC, behaviour, or test. | Issue #86 | |
+| 0.6 | 2026-12-10 | Menelaus122 | Slice 2 in detail, before its tests: the values of `myDecision` and the order of equal times (§2.2); the columns, the message for no decision, and the place in the navigation of the "Decided" screen (§2.1); the index that §2.3 allowed comes with F-09 instead. AC-F08-15 also covers the second approver; AC-F08-18 also covers what the screen shows. Which requests are listed does not change. | Start of slice 2 (#79) | |
 
 ---
 
@@ -109,7 +110,7 @@ Every problem is reported at once.
 | Clearing | The address loses the filters and the full list is shown |
 | Validation | The checks and messages of §1.4 beside the fields, linked with `aria-describedby`; focus moves to the first invalid field; nothing is sent. The API's `fields` messages are shown the same way |
 | No match | "No requests match these filters." The empty messages of F-03 and F-04 stay for a list without filters |
-| Decided requests (slice 2) | A screen "Decided" at `/reviews/decided`, in the reviewer's navigation: number, title, requester, amount, current status, "Your decision", and its date |
+| Decided requests (slice 2) | A screen "Decided" at `/reviews/decided`; the reviewer's navigation has the link "Decided" after "Review Inbox", and only the link of the open screen is marked as current. Columns: "Number" (opens Request Detail), "Title", "Requester", "Amount (THB)", "Current status", "Your decision" ("Approved", "Rejected", or "First approval"), and "Decided on" (date and time in Asia/Bangkok). Without any decision: "You have not decided any requests yet." Loading and failure as on the other lists |
 | Pager (slice 3) | "Previous" and "Next", "Page n of m", disabled at the ends; the page is in the address; applying filters returns to page 1 |
 
 ### 2.2 API
@@ -120,6 +121,19 @@ Every problem is reported at once.
 | `GET` | `/api/reviews/inbox` | as F-04 | §1.4 | As F-04 | `400`, `401`, `403` |
 | `GET` | `/api/reviews/decided` (slice 2) | `REVIEWER` | §1.4 | `200 { "requests": [...] }`, each with `id`, `requestNumber`, `title`, `amount`, `requester`, `status`, `createdAt`, and `myDecision: { "type", "at" }` | `400`, `401`, `403` |
 | (slice 3) | all three | | adds `page`, `pageSize` | gains `"total"`, `"page"`, `"pageSize"` | |
+
+In the decided list, `status` is the request's current status. `myDecision` describes the caller's latest history
+entry of a decision on that request: `type` is `APPROVED`, `REJECTED`, or `FIRST_APPROVED`, and `at` is its time. Two
+decisions with the same time are listed in the order of their history entries, the one recorded later first.
+
+```json
+GET /api/reviews/decided?status=APPROVED
+
+200
+{ "requests": [ { "id": 63, "requestNumber": "REQ-000063", "title": "Lab supplies", "amount": "150000.00",
+  "requester": { "id": 1, "name": "Ploy Srisawat" }, "status": "APPROVED", "createdAt": "2026-12-10T02:10:00.000Z",
+  "myDecision": { "type": "FIRST_APPROVED", "at": "2026-12-10T03:00:00.000Z" } } ] }
+```
 
 ```json
 GET /api/requests/mine?q=lab&status=APPROVED&from=2026-11-01&to=2026-11-30&minAmount=100
@@ -132,8 +146,8 @@ GET /api/requests/mine?q=lab&status=APPROVED&from=2026-11-01&to=2026-11-30&minAm
 
 ### 2.3 Data
 
-Slices 1 and 3: no change. Slice 2 may add an index on `request_event(actor_id)` in an additive migration; no column
-changes.
+No change in any slice. Slice 2 needs no migration to work: the index on `request_event` that the decided list and
+the summary share is added with F-09 (its §2.3).
 
 ## 3. Acceptance criteria
 
@@ -153,10 +167,10 @@ changes.
 | AC-F08-12 | 1 | Review Inbox | Mint applies and clears filters | As AC-F08-10; the status field offers "All", "Submitted", and "Awaiting second approval" | normal | FR-07, FR-16 |
 | AC-F08-13 | 1 | The running stack | Ploy searches her request by number with the keyboard only | The list shows it alone, also after a reload | normal | FR-16, NFR-11 |
 | AC-F08-14 | 2 | Mint has approved and rejected requests; Korn has others; some are undecided or returned | Mint asks for her decided requests | Hers only, newest decision first, with decision and date | normal | FR-17, BR-18 |
-| AC-F08-15 | 2 | A first approval by Mint, and a request she returned | She asks | The first approval is listed; the return is not | boundary | FR-17 |
+| AC-F08-15 | 2 | A first approval by Mint, the second approval of the same request by Anan, and a request Mint returned | Each asks | Mint's list has the request as her first approval, with its current status; Anan's has it as an approval; the returned request is not listed | boundary | FR-17 |
 | AC-F08-16 | 2 | Decided requests | Mint filters them | The filters of §1.4 apply | normal | FR-16, FR-17 |
 | AC-F08-17 | 2 | | A requester and no session ask | `403`, `401` | role | BR-18, NFR-02 |
-| AC-F08-18 | 2 | A reviewer and a requester signed in | They look at the navigation and open the screen | "Decided" for the reviewer only; the requester sees "not available" | role | FR-17, NFR-11 |
+| AC-F08-18 | 2 | A reviewer and a requester signed in | They look at the navigation and open the screen; the reviewer filters it | "Decided" for the reviewer only; the screen shows each decision with the columns of §2.1, the message for none, and the filter bar with every status; the requester sees "not available" and the list is not requested | role | FR-16, FR-17, NFR-11 |
 | AC-F08-19 | 3 | 45 requests | Pages 1, 3, and 4 of size 20 | 20, 5, and 0 requests; `total` 45; no request twice or missing | boundary | FR-16 |
 | AC-F08-20 | 3 | Any list | `page` 0, `pageSize` 101, and a fraction | `400` with the fields | negative | FR-16 |
 | AC-F08-21 | 3 | 45 requests, some matching a filter | A page with filters | `total` counts the matching requests | normal | FR-16 |
@@ -182,11 +196,11 @@ Levels as in F-06. Server files are in `server/tests/sprint-3/`, client files in
 | TEST-F08-11 | AC-F08-11 | component | Mocked API | Invalid values; mocked `400` | As the AC | `MyRequestsFilters.test.tsx` |
 | TEST-F08-12 | AC-F08-12 | component | Mocked API | Apply, clear | As the AC | `ReviewInboxFilters.test.tsx` |
 | TEST-F08-13 | AC-F08-13 | e2e | Running stack, a request made through the API | Keyboard search | As the AC | `search.spec.ts` |
-| TEST-F08-14 | AC-F08-14 | API-DB | Two reviewers | Call | As the AC | `decided.api.test.ts` |
-| TEST-F08-15 | AC-F08-15 | API-DB | First approval and return | Call | As the AC | `decided.api.test.ts` |
-| TEST-F08-16 | AC-F08-16 | API-DB | Decided requests | Filters | As the AC | `decided.api.test.ts` |
-| TEST-F08-17 | AC-F08-17 | API-DB | | The two callers | `403`, `401` | `decided.api.test.ts` |
-| TEST-F08-18 | AC-F08-18 | component | Mocked sessions | Navigation and screen | As the AC | `Decided.test.tsx` |
+| TEST-F08-14 | AC-F08-14 | API-DB | Two reviewers; requests approved, rejected, undecided, and returned, decided through the API | Each calls | As the AC, with the keys of §2.2 | `decided.api.test.ts` |
+| TEST-F08-15 | AC-F08-15 | API-DB | Two approvals by two reviewers, and a return | Each calls | As the AC | `decided.api.test.ts` |
+| TEST-F08-16 | AC-F08-16 | API-DB | Decided requests that differ in title, status, date, and amount, and a matching one of another reviewer | Each filter, all together, and an invalid one | As the AC; `400` with the fields of §1.4 | `decided.api.test.ts` |
+| TEST-F08-17 | AC-F08-17 | API-DB | | The two callers, with and without filters | `403`, `401`, without any request data | `decided.api.test.ts` |
+| TEST-F08-18 | AC-F08-18 | component | Mocked sessions and API | Navigation; the screen with decisions, without any, and filtered; a requester opens it | As the AC | `Decided.test.tsx` |
 | TEST-F08-19 | AC-F08-19 | API-DB | 45 requests | Pages | As the AC | `paging.api.test.ts` |
 | TEST-F08-20 | AC-F08-20 | API-DB | | Invalid values | `400` | `paging.api.test.ts` |
 | TEST-F08-21 | AC-F08-21 | API-DB | 45 requests | Filtered page | As the AC | `paging.api.test.ts` |
