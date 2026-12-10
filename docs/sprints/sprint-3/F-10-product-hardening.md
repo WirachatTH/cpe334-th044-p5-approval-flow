@@ -23,6 +23,7 @@
 | 0.3 | 2026-12-10 | WirachatTH | Parts E and F in detail, before their tests: where the error page sits and when it is left (§2.1); how a tab learns of a sign-in or sign-out in another tab, and that its screens are rebuilt when the user changes (§2.1); the cases of `TEST-F10-09` and `TEST-F10-10` (§4). No AC changes. | Start of Issue #95 | |
 | 0.4 | 2026-12-10 | WirachatTH | Part F: an answer to an earlier check that arrives after this tab has signed in or out is ignored, so a late "still signed in" cannot undo a sign-out (§2.1). `TEST-F10-10` gains case (c), a component test. No AC changes. | Review of PR #97 by Menelaus122 | #97 |
 | 0.5 | 2026-12-10 | Menelaus122 | Part B in detail, before its tests: how the rows of a list look on a phone, and what is never broken across lines (§2.1). No AC changes. (v0.3 and v0.4 are the revisions of parts E and F, Issue #95.) | Start of Issue #99 | |
+| 0.6 | 2026-12-11 | Menelaus122 | Section 6: the completion evidence of parts A and B and of the keyboard journey, with the limitation named in the review of #102. No change to any AC or behaviour. | Issue #100 | |
 
 ---
 
@@ -181,9 +182,9 @@ The [Product Definition of Done](../sprint-1/README.md#product-definition-of-don
 
 | Item | Value |
 |---|---|
-| Contract commit(s) | Parts E and F (Issue #95): `20f6763` (v0.3), `44fd10d` (v0.4). Parts A to D and the rest: not yet |
-| Red commit(s) and failing test | `59171b3`: `TEST-F10-09` (2 cases) fail with `Unable to find role="heading" and name "Something went wrong"`; `TEST-F10-10` (a) and (b) fail on the first tab (`Sign in`, `Review Inbox` not shown). CI run 48577313156. `56aa6c7`: `TEST-F10-10` (c) fails: after the late answer the tab shows Ploy's list again (local run) |
-| Green commit(s) | `3b9f069` (CI run 48577913296: server 244, client 114, end to end 14 passed, 0 failed); `e92ed4f` (local: client 19 files, 122 passed) |
-| PR (author → reviewer) | #97, WirachatTH → Menelaus122 |
-| Test run (command, commit, pass / fail / skip) | The final run of PR #97 is recorded in its description |
-| Known limitations | Parts E and F only. The error page covers rendering failures, not failures inside event handlers or after an `await` (those already show each screen's own error state). A browser without `BroadcastChannel` learns of a sign-out only on focus or when the tab becomes visible |
+| Contract commit(s) | Parts A and B (Issue #99): `88870e2` (v0.5). Parts E and F (Issue #95): `20f6763` (v0.3), `44fd10d` (v0.4). Parts C and D: the contract agreed at v0.2 |
+| Red commit(s) and failing test | Part B: `34bfa6e`: `TEST-F10-03` and `-04` fail (4 of 23 checks): My Requests is 2233px wide in a 390px window, Request Detail 22558px (X-01). Part A: `TEST-F10-01` passed when written; so did `TEST-F10-02` (`e579eab`), which fails when the focus outline is removed. Parts E and F: `59171b3`: `TEST-F10-09` (2 cases) fail with `Unable to find role="heading" and name "Something went wrong"`; `TEST-F10-10` (a) and (b) fail on the first tab (`Sign in`, `Review Inbox` not shown). CI run 48577313156. `56aa6c7`: `TEST-F10-10` (c) fails: after the late answer the tab shows Ploy's list again (local run) |
+| Green commit(s) | Part B: `f99fbf4`. Parts E and F: `3b9f069` (CI run 48577913296: server 244, client 114, end to end 14 passed, 0 failed); `e92ed4f` (local: client 19 files, 122 passed) |
+| PR (author → reviewer) | #102 (parts A and B) and #105 (keyboard journey, timing script), `Menelaus122` → `WirachatTH`; #97 (parts E and F), `WirachatTH` → `Menelaus122` |
+| Test run (command, commit, pass / fail / skip) | Parts A and B at `f99fbf4`, 10 December: `npx playwright test` on an empty database **36 passed**, `npm test` in `client` **126 passed**. With the keyboard journey (`19c160d`): end to end **37 passed**. The final run of PR #97 is recorded in its description |
+| Known limitations | Parts A and B: accessibility is checked by the automated scan and the keyboard journey, not by a screen-reader user. Up to 640px the rows of a list are shown as blocks, and some browsers (Safari with VoiceOver) then no longer announce them as a table (review of #102). The error page is not among the scanned screens. Parts E and F: The error page covers rendering failures, not failures inside event handlers or after an `await` (those already show each screen's own error state). A browser without `BroadcastChannel` learns of a sign-out only on focus or when the tab becomes visible |
