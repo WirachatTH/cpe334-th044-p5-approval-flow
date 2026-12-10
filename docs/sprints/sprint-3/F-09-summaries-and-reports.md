@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-09 |
 | Sprint | 3 |
-| Status | Agreed at v0.2 (review of PR #85); not implemented (Draft → Agreed → Implemented → Verified) |
+| Status | Implemented in PR #101 (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-18; BR-08, BR-18; NFR-01, NFR-02, NFR-06, NFR-11 |
 | GitHub Issue | #84 (contract); #98 (implementation) |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -21,6 +21,7 @@
 | 0.1 | 2026-11-28 | Menelaus122 | First complete draft; proposes the answer to Q-07 | Issue #84 | |
 | 0.2 | 2026-11-29 | Menelaus122 | A period without a submitted request can still hold decisions: `byStatus` and `total` are zero while `myDecisions` follows the decision day (§1.5, §2.1, `AC-F09-09`); `AC-F09-06` names a request submitted before the period and decisions on both sides of both midnights; the counts are read in one `REPEATABLE READ` transaction; Q-07 is decided: no export. | Review of PR #85 | #85 |
 | 0.3 | 2026-12-10 | Menelaus122 | Before the tests: `period` holds `null` for a date that is not given (§2.2); "Summary" is the last link of the navigation (§2.1); the index is added by this feature, because F-08 slice 2 did not add it (§2.3). Which requests are counted does not change. | Start of Issue #98 | |
+| 0.4 | 2026-12-10 | Menelaus122 | The feature is implemented: status, section 5, and section 6. No change to any AC, behaviour, or test. | Issue #100 | |
 
 ---
 
@@ -185,17 +186,17 @@ assertion is removed or loosened.
 
 The [Product Definition of Done](../sprint-1/README.md#product-definition-of-done) applies, plus:
 
-- [ ] All AC in section 3 have a passing automated test
-- [ ] TDD evidence: a failing test commit, then a passing implementation commit
-- [ ] The whole earlier regression passes on the same commit
+- [x] All AC in section 3 have a passing automated test
+- [x] TDD evidence: a failing test commit, then a passing implementation commit
+- [x] The whole earlier regression passes on the same commit
 
 ## 6. Completion evidence (fill in after implementation)
 
 | Item | Value |
 |---|---|
-| Contract commit(s) | |
-| Red commit(s) and failing test | |
-| Green commit(s) | |
-| PR (author → reviewer) | |
-| Test run (command, commit, pass / fail / skip) | |
-| Known limitations | |
+| Contract commit(s) | `42c70de` v0.1 and `87ed0f7` v0.2 (PR #85); `eed32de` v0.3, before the tests |
+| Red commit(s) and failing test | `628021c`: the 9 new server tests failed (`404`), client 9 failed and 117 passed, end to end `TEST-F09-13` failed |
+| Green commit(s) | `9e16806` |
+| PR (author → reviewer) | #101 (`Menelaus122` → `WirachatTH`) |
+| Test run (command, commit, pass / fail / skip) | The code of `9e16806`, 10 December: `cd server && npm test` 32 files, **257 passed, 0 failed, 0 skipped**; `cd client && npm test` 18 files, **126 passed**; `npx playwright test --workers=1` on an empty database **13 passed**; type check exit 0 |
+| Known limitations | Those of section 1.5. No pass by a person on the screen |

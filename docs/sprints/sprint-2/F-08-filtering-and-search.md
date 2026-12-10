@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-08 |
 | Sprint | 3 (slice 1 delivered for Deliverable 2) |
-| Status | Agreed at v0.2; slice 1 implemented, reviewed and merged in PR #80, released in PR #90; slices 2 and 3 not implemented (Draft → Agreed → Implemented → Verified) |
+| Status | Implemented: slice 1 in PR #80 (released in PR #90), slice 2 in PR #94, slice 3 in PR #96 (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | FR-16, FR-17; FR-05, FR-07; BR-08, BR-18; NFR-02, NFR-06, NFR-11 |
 | GitHub Issue | #79 |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -25,6 +25,7 @@
 | 0.5 | 2026-11-29 | Menelaus122 | Status row: released in PR #90. No change to any AC, behaviour, or test. | Issue #86 | |
 | 0.6 | 2026-12-10 | Menelaus122 | Slice 2 in detail, before its tests: the values of `myDecision` and the order of equal times (§2.2); the columns, the message for no decision, and the place in the navigation of the "Decided" screen (§2.1); the index that §2.3 allowed comes with F-09 instead. AC-F08-15 also covers the second approver; AC-F08-18 also covers what the screen shows. Which requests are listed does not change. | Start of slice 2 (#79) | |
 | 0.7 | 2026-12-10 | Menelaus122 | Slice 3 in detail, before its tests: how `page` and `pageSize` are written and refused (§1.4), the fields of a paged answer and the order of equal times (§2.2), and the pager, also on a page after the last one (§2.1). AC-F08-19, -20, and -22 and their tests say so. | Start of slice 3 (#79) | |
+| 0.8 | 2026-12-10 | Menelaus122 | Slices 2 and 3 are implemented: status, section 6, and section 7. No change to any AC, behaviour, or test. | Issue #100 | |
 
 ---
 
@@ -231,17 +232,18 @@ exactly `{ "requests": [] }`, changes.
 
 The [Product Definition of Done](../sprint-1/README.md#product-definition-of-done) applies, plus, for each slice:
 
-- [x] The AC of the slice have a passing automated test (slice 1)
-- [x] TDD evidence: a failing test commit, then a passing implementation commit (slice 1)
-- [x] The whole earlier regression passes on the same commit (slice 1; end to end with one worker)
+- [x] The AC of the slice have a passing automated test (slices 1, 2, and 3)
+- [x] TDD evidence: a failing test commit, then a passing implementation commit (slices 1, 2, and 3)
+- [x] The whole earlier regression passes on the same commit (slice 1, end to end with one worker; slices 2 and 3, with
+  the end-to-end run of CI)
 
 ## 7. Completion evidence (fill in after implementation)
 
 | Item | Value |
 |---|---|
-| Contract commit(s) | `6531308` v0.1; `82fe87a` v0.2 with the five points of the contract review (PR #80), both before any test |
-| Red commit(s) and failing test | `94b6bb2`: server 33 failed and 205 passed (the new test that passed is the case of `TEST-F08-09` for blank and unknown parameters, which guards earlier behaviour); client 11 failed and 93 passed; end to end 1 failed (`TEST-F08-13`) and 11 passed; type check exit 0 |
-| Green commit(s) | `8c571af`. Then `f00597a` adds two cases to `TEST-F08-10` (a late answer must not replace a newer list; clearing empties values never applied): both passed when written, and each fails when the code it covers is removed. `71e32d1` removes a date guard that no test needed, because the database accepts the earliest date |
-| PR (author → reviewer) | #80 (`Menelaus122` → `WirachatTH`) |
-| Test run (command, commit, pass / fail / skip) | At `71e32d1`, local, 28 November: `cd server && npm test` 28 files, **238 passed, 0 failed, 0 skipped**; `cd client && npm test` 15 files, **106 passed**; `cd client && npm run e2e -- --workers=1` **12 passed**; type check and build exit 0 |
-| Known limitations | Those of section 1.5. Slices 2 and 3 are not implemented. No pass by a person on the filter bar; not deployed; no performance measurement (NFR-14, F-10) |
+| Contract commit(s) | `6531308` v0.1; `82fe87a` v0.2 with the five points of the contract review (PR #80), both before any test. Slice 2: `347b2ae` v0.6. Slice 3: `93c65a9` v0.7. Each before its tests |
+| Red commit(s) and failing test | `94b6bb2`: server 33 failed and 205 passed (the new test that passed is the case of `TEST-F08-09` for blank and unknown parameters, which guards earlier behaviour); client 11 failed and 93 passed; end to end 1 failed (`TEST-F08-13`) and 11 passed; type check exit 0. Slice 2: `8f82219`: the 6 new server tests failed (`404`), client 6 failed and 106 passed; `311fd16` then corrects the setup of one of them (a resubmitted request is decided by its revision). Slice 3: `2571137`: server 4 failed, client 6 failed and 113 passed |
+| Green commit(s) | `8c571af`. Then `f00597a` adds two cases to `TEST-F08-10` (a late answer must not replace a newer list; clearing empties values never applied): both passed when written, and each fails when the code it covers is removed. `71e32d1` removes a date guard that no test needed, because the database accepts the earliest date. Slice 2: `eddfbd4`. Slice 3: `70984e8`, and `89baa93` adds a case asked for in the review of #94 (a request with two decisions of one reviewer is counted and listed once), which passed when written |
+| PR (author → reviewer) | #80, #94 (slice 2), #96 (slice 3) (`Menelaus122` → `WirachatTH`) |
+| Test run (command, commit, pass / fail / skip) | At `71e32d1`, local, 28 November: `cd server && npm test` 28 files, **238 passed, 0 failed, 0 skipped**; `cd client && npm test` 15 files, **106 passed**; `cd client && npm run e2e -- --workers=1` **12 passed**; type check and build exit 0. Slice 2 at `eddfbd4`, 10 December: server **244 passed**, client **112 passed**. Slice 3 at `b133de4`: server 30 files, **248 passed**, client **119 passed**; end to end in CI on #96 |
+| Known limitations | Those of section 1.5. The Review Inbox is oldest first, so with more than 20 open requests a new one is on the last page. The date filter of the decided requests is the day of submission, not of the decision. No end-to-end journey with more than one page |
