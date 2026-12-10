@@ -6,12 +6,12 @@ A department's purchase and funding requests: a requester submits a request to a
 reviewer approves or rejects it with a recorded reason, and every decision leaves a permanent history entry.
 Nobody can decide their own request.
 
-> **Status: the features of the three sprints (F-01 to F-10) are implemented, with one part of F-10 left out.** A
-> requester submits a request; the assigned reviewer approves it, rejects it with a category and a reason, or returns
-> it for changes and a resubmission; a request above 100,000.00 THB needs two approvals by different reviewers. The
-> lists have filters, search, and pages, a reviewer can list what they decided, and both roles see a summary by status.
-> Not built: the failed sign-in count shared between instances (F-10 part D); the limit is kept by each instance on its
-> own. [`docs/traceability.md`](docs/traceability.md) gives the state of every requirement.
+> **Status: the features of the three sprints (F-01 to F-10) are implemented.** A requester submits a request; the
+> assigned reviewer approves it, rejects it with a category and a reason, or returns it for changes and a resubmission;
+> a request above 100,000.00 THB needs two approvals by different reviewers. The lists have filters, search, and pages,
+> a reviewer can list what they decided, and both roles see a summary by status. Five failed sign-ins of an e-mail
+> within 15 minutes lock it, counted in the database across all instances.
+> [`docs/traceability.md`](docs/traceability.md) gives the state of every requirement.
 
 **Stack:** Node 24 + TypeScript, Express 4, Prisma 5 + PostgreSQL 16, React 18 + Vite, Vitest + Supertest,
 Playwright, Docker.
