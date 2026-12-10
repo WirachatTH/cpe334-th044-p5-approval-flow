@@ -93,6 +93,36 @@ describe("paged lists", () => {
     }
   });
 
+  // The rules allow one decision of a reviewer on a request. The list still holds a request once if the history ever
+  // holds two, and the total and the pages must agree about it (review of PR #94).
+  it("TEST-F08-19 / AC-F08-19: a request with two decisions of one reviewer is counted and listed once", async () => {
+    const [requester, reviewer] = await Promise.all([person(t, "REQUESTER", "twice"), person(t, "REVIEWER", "twice")]);
+    const made: number[] = [];
+    for (let index = 0; index < 3; index++) {
+      const done = await makeRequest(t, {
+        requesterId: requester.user.id, reviewerId: reviewer.user.id, status: "APPROVED", createdAt: at(index),
+      });
+      made.push(done.id);
+    }
+    const decision = (requestId: number, minute: number) =>
+      t.prisma.requestEvent.create({
+        data: {
+          requestId, actorId: reviewer.user.id, type: "APPROVED", fromStatus: "SUBMITTED", toStatus: "APPROVED",
+          createdAt: new Date(Date.UTC(2026, 10, 2, 3, minute)),
+        },
+      });
+    // The first request has an old decision and, later than all the others, a second one.
+    await decision(made[0], 0);
+    await decision(made[1], 1);
+    await decision(made[2], 2);
+    await decision(made[0], 3);
+
+    const pages = [];
+    for (const page of [1, 2, 3, 4]) pages.push(await get(reviewer.agent, DECIDED, `page=${page}&pageSize=1`));
+    expect(pages.map((body) => body.total)).toEqual([3, 3, 3, 3]);
+    expect(pages.map(ids)).toEqual([[made[0]], [made[2]], [made[1]], []]);
+  });
+
   it("TEST-F08-20 / AC-F08-20: a page or a page size that is not allowed is refused", async () => {
     const refused: [string, Record<string, string>][] = [
       ["page=0", { page: BAD_PAGE }],
