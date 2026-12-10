@@ -25,6 +25,7 @@
 | 0.5 | 2026-11-15 | Menelaus122 | AC-F02-15 and TEST-F02-15: a body of 102,400 bytes is not refused for its size, but only the login route has a handler in #9, so `POST /api/requests` answers `404` until F-03 adds its handler (then `400`). The contract contradicted its own section 1.5 ("handler not built yet: 404"). | Found while writing the #9 tests | #9 |
 | 0.6 | 2026-11-28 | Menelaus122 | F-09 adds the route `GET /api/reports/summary` and the link "Summary" for both roles: AC-F02-11 and TEST-F02-11 are revised with that implementation. No change until then. | Issue #84 (F-09) | #84 |
 | 0.7 | 2026-12-10 | Menelaus122 | F-08 slice 2 adds the route `GET /api/reviews/decided` for reviewers and their link "Decided": the policy table (§1.6), the header navigation (§2.1), and AC-F02-11 name them. | Issue #79 (F-08 slice 2) | |
+| 0.8 | 2026-12-10 | Menelaus122 | The change announced in v0.6: the policy table (§1.6), the header navigation (§2.1), and AC-F02-11 name the summary route and the link "Summary" of both roles. | Issue #98 (F-09) | |
 
 ---
 
@@ -112,6 +113,7 @@ The route-policy table (`ROUTE_POLICIES`) for Sprint 1:
 | `GET` | `/api/requests/:id` | roles: R, V | ✅ (own; scope in F-03) | ✅ (own or assigned) | ❌ 401 | F-03 |
 | `GET` | `/api/reviews/inbox` | roles: V | ❌ 403 | ✅ | ❌ 401 | F-04 |
 | `GET` | `/api/reviews/decided` | roles: V | ❌ 403 | ✅ (own decisions; scope in F-08) | ❌ 401 | F-08 (added in Sprint 3) |
+| `GET` | `/api/reports/summary` | roles: R, V | ✅ (own requests; scope in F-09) | ✅ (visible requests) | ❌ 401 | F-09 (added in Sprint 3) |
 | `POST` | `/api/requests/:id/decision` | roles: V | ❌ 403 | ✅ (assigned; rules in F-04) | ❌ 401 | F-04 |
 
 R = `REQUESTER`, V = `REVIEWER`. Any other method and path answers `404 NOT_FOUND`.
@@ -131,7 +133,7 @@ R = `REQUESTER`, V = `REVIEWER`. Any other method and path answers `404 NOT_FOUN
 
 | Element | Behaviour |
 |---|---|
-| Header navigation | Requester: **My Requests**, **New Request**. Reviewer: **Review Inbox**, **Decided** (F-08 slice 2), **My Requests**, **New Request**. The current page is marked with `aria-current="page"`. |
+| Header navigation | Requester: **My Requests**, **New Request**, **Summary** (F-09). Reviewer: **Review Inbox**, **Decided** (F-08 slice 2), **My Requests**, **New Request**, **Summary**. The current page is marked with `aria-current="page"`. |
 | `RequireAuth` | Wraps every app route; signed out → `/login`. |
 | `RequireRole(["REVIEWER"])` | Wraps `/reviews`. Any other role sees a page titled "Not available" with "This page is not available to you." and a link back to My Requests; the inbox endpoint is not called. |
 
@@ -169,7 +171,7 @@ No change.
 | AC-F02-08 | Test config `CLIENT_ORIGINS=http://localhost:5173` | `POST /api/auth/login` (correct credentials) is sent with `Origin: https://evil.example`, `Origin: null`, no `Origin`, and `Origin: http://localhost:5173`; then a signed-in user calls `POST /api/auth/logout` with `Origin: https://evil.example` | The first two answer `403 FORBIDDEN_ORIGIN`, create no session, and are not counted by the throttle. The last two sign in (`200`). The foreign logout answers `403`, and its session still works afterwards. | negative | NFR-02 |
 | AC-F02-09 | Guard order | (a) A `POST /api/requests` with a foreign `Origin` and no session; (b) a `GET /api/reviews/inbox` with no session | (a) `403 FORBIDDEN_ORIGIN`, not `401`; (b) `401`, not `403` | boundary | NFR-01, NFR-02 |
 | AC-F02-10 | (a) An app whose Prisma stub throws `Error("SECRET-DETAIL")` on the session lookup; (b) the real app | (a) `GET /api/auth/me` with any cookie; (b) `POST /api/auth/login` with the body `{"email":` | (a) `500 INTERNAL_ERROR` with the fixed message; the body contains neither `SECRET-DETAIL` nor a stack line. (b) `400 VALIDATION_ERROR` with the fixed message and no parser text. | negative | NFR-06 |
-| AC-F02-11 | A signed-in requester, then a signed-in reviewer | The header is rendered | The requester sees My Requests and New Request, and neither Review Inbox nor Decided; the reviewer sees all four | normal | FR-10 |
+| AC-F02-11 | A signed-in requester, then a signed-in reviewer | The header is rendered | The requester sees My Requests, New Request, and Summary, and neither Review Inbox nor Decided; the reviewer sees all five | normal | FR-10 |
 | AC-F02-12 | A signed-in requester, and separately a signed-out visitor | The requester opens `/reviews`; the visitor opens `/requests` | The requester sees "This page is not available to you." and the inbox endpoint is not requested. The visitor is sent to `/login`. | negative | FR-10, NFR-02 |
 | AC-F02-13 | An app whose Prisma stub throws on any session lookup but answers `$queryRaw` | `GET /api/health` and `GET /api/ready` are sent with an `af_session` cookie | Both answer `200`, and the stub's session lookup was never called | normal | NFR-06, FR-12 |
 | AC-F02-14 | A signed-in requester | It calls `GET /api/reviews/inbox/`, `GET /API/REVIEWS/INBOX`, `GET //api/reviews/inbox`, `POST /api/requests/1/decision/`, and `POST /api/Requests/1/decision` | Each answers `404 NOT_FOUND`; none answers `200` | negative | NFR-02 |

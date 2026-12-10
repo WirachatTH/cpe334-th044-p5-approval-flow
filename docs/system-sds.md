@@ -29,6 +29,7 @@
 | 0.16 | 2026-11-29 | Menelaus122 | The data diagram shows the first-approval relation of F-07, which the entity table already lists. | Issue #88 |
 | 0.17 | 2026-12-10 | Menelaus122 | F-08 slice 2: the place of "Decided" in the navigation and its empty message. | Issue #79 (F-08 slice 2) |
 | 0.18 | 2026-12-10 | Menelaus122 | F-08 slice 3: the three lists are paged. | Issue #79 (F-08 slice 3) |
+| 0.19 | 2026-12-10 | Menelaus122 | F-09: "Summary" in the navigation of both roles, and the index on `request_event(actor_id, created_at)`. | Issue #98 (F-09) |
 
 ---
 
@@ -95,7 +96,7 @@ The client also hides controls a role cannot use, but that is feedback for peopl
 | `User` | `id`, `name` (1–100), `email` (stored trimmed and lowercased), `passwordHash` (scrypt string), `role` (`REQUESTER` \| `REVIEWER`), `isActive`, `createdAt`, `updatedAt` | has many `Session`, requests as requester, requests as assigned reviewer, events as actor | `email` unique; users are deactivated, never deleted | Self |
 | `Session` | `id`, `tokenHash` (SHA-256 hex of the cookie token), `userId`, `createdAt`, `expiresAt` | belongs to `User` (`ON DELETE CASCADE`: a session is not history) | `tokenHash` unique; indexes on `userId`, `expiresAt` | The user it belongs to |
 | `Request` (Prisma model `ApprovalRequest`) | `id`, `requestNumber` (`REQ-######`), `requesterId`, `assignedReviewerId`, `title` (1–120), `description` (1–2000), `amount` (`DECIMAL(12,2)`, THB), `status`, `decidedById`, `decisionReason` (≤ 1000), `decisionCategory` (nullable `RejectionCategory`), `decidedAt`, `firstApprovedById`, `firstApprovedAt` (both nullable), `revision` (from 0), `createdAt`, `updatedAt` | belongs to `User` (requester), `User` (assigned reviewer), `User` (decider, nullable), `User` (first approver, nullable); has many `RequestEvent` | see 3.3; FKs `ON DELETE RESTRICT`; indexes `(requesterId, createdAt)`, `(assignedReviewerId, status)` | The requester owns it; the assigned reviewer may decide it |
-| `RequestEvent` | `id`, `requestId`, `actorId`, `type` (`SUBMITTED` \| `APPROVED` \| `REJECTED` \| `RETURNED` \| `RESUBMITTED` \| `FIRST_APPROVED`), `fromStatus` (nullable), `toStatus`, `reason` (nullable, ≤ 1000), `category` (nullable `RejectionCategory`), `createdAt` | belongs to `Request` and `User` (actor), both `ON DELETE RESTRICT` | append-only (trigger); index `(requestId, createdAt, id)` | Part of its request's history; visible to whoever may see the request |
+| `RequestEvent` | `id`, `requestId`, `actorId`, `type` (`SUBMITTED` \| `APPROVED` \| `REJECTED` \| `RETURNED` \| `RESUBMITTED` \| `FIRST_APPROVED`), `fromStatus` (nullable), `toStatus`, `reason` (nullable, ≤ 1000), `category` (nullable `RejectionCategory`), `createdAt` | belongs to `Request` and `User` (actor), both `ON DELETE RESTRICT` | append-only (trigger); indexes `(requestId, createdAt, id)` and `(actorId, createdAt)` (F-09) | Part of its request's history; visible to whoever may see the request |
 
 **Enums.**
 - `Role`: `REQUESTER`, `REVIEWER`. One role per account in Sprint 1. A `REVIEWER` may also submit requests, which makes "no self-approval" a real, testable rule (SRS D-02, BR-10).
@@ -215,8 +216,8 @@ The submission handler enforces it inside the same transaction as the insert.
 
 The header shows the product name, the navigation for the caller's role, the caller's name and role, and
 **Log out**. Navigation by role:
-- `REQUESTER`: My Requests and New Request.
-- `REVIEWER`: Review Inbox, Decided (F-08 slice 2), My Requests, and New Request. Both roles gain Summary with F-09.
+- `REQUESTER`: My Requests, New Request, and Summary (F-09).
+- `REVIEWER`: Review Inbox, Decided (F-08 slice 2), My Requests, New Request, and Summary.
 
 After login, a requester lands on My Requests and a reviewer on Review Inbox.
 
