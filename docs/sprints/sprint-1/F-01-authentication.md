@@ -23,6 +23,7 @@
 | 0.3 | 2026-11-14 | Menelaus122 | Sessions are looked up only for `roles` and `optional` routes (F-02 v0.3). AC-F01-05 now sends six invalid bodies for one email. AC-F01-08 pins the exact 15:00 boundary. AC-F01-20 (burst) and AC-F01-21 (independent sessions) added. `roles` instead of `any`. AC-F01-06 relinked. Non-string fields covered in §1.4. Status: Agreed. | Review of PR #23 | #26 |
 | 0.4 | 2026-11-15 | Menelaus122 | §1.5 says an attempt is refused until the oldest failure is *at least* 15 minutes old, so exactly 15:00.000 is allowed, as AC-F01-08 already specifies. | Review of PR #26 | this PR |
 | 0.5 | 2026-11-28 | Menelaus122 | F-10 proposes to count failed sign-ins in PostgreSQL (D-17): AC-F01-07, -08, -16, and -20 still hold, and TEST-F01-08 moves to the shared store. No change until then. | Issue #84 (F-10) | #84 |
+| 0.6 | 2026-12-10 | Menelaus122 | The failed sign-ins are counted in the database (F-10 part D): §1.3, §1.5, and §1.7; TEST-F01-08 runs the same three scenarios against the shared store. No AC changes. | Issue #104 | |
 
 ---
 
@@ -76,7 +77,7 @@ It adapts TokTickIT's `password.ts`, `session.ts`, `loginThrottle.ts`, and auth 
 | One message for an unknown email or a wrong password (no account enumeration) | Same status, code, and message for both; dummy-hash verification for unknown emails (server) |
 | The session is protected and expires after 8 hours (NFR-04) | Cookie attributes and `expires_at`; expiry checked on every request (server, DB) |
 | Sign-out ends the session on the server (FR-02, NFR-04) | The session row is deleted, so the old cookie is useless even if it is kept (server, DB) |
-| At most 5 failed sign-ins per email per 15 minutes (NFR-05) | `LoginThrottle` with reservation before the password check (server, process memory: SRS D-10) |
+| At most 5 failed sign-ins per email per 15 minutes (NFR-05) | `LoginThrottle` with reservation before the password check (server and database: the table `login_attempt`, F-10 §1.2; SRS D-17) |
 
 ### 1.4 Validation
 
@@ -97,7 +98,7 @@ The email format is not otherwise checked: an address that is not on file simply
 - **Account deactivated while signed in** (only possible in the database in Sprint 1): the next request finds no usable session and answers `401`.
 - **Sign-out request fails on the network:** the client shows "Could not sign out. Please try again." and stays signed in, because the server session still exists.
 - **Several sessions per user** (two browsers) are allowed. Signing out ends only the session whose cookie was sent.
-- **Restart of a Cloud Run instance:** sessions survive because they are in the database. Throttle counts on that instance are lost (SRS D-10).
+- **Restart of a Cloud Run instance:** sessions and the count of failed sign-ins survive, because both are in the database (SRS D-17).
 
 ### 1.6 Permissions
 
@@ -111,7 +112,7 @@ The email format is not otherwise checked: an address that is not on file simply
 
 - **F-05:** the `User` and `Session` tables, the seeded accounts, `password.ts`, and `createApp({ prisma, config })`.
 - **F-02:** the origin guard, `attachSession` placement, and the route policy (`public` login, `optional` logout, `roles: REQUESTER, REVIEWER` for `/me`). F-02 runs `attachSession` only for `roles` and `optional` routes.
-- **Testability:** `LoginThrottle.beginAttempt(email, now)` and `endAttempt(email, outcome, now)` take the time as an argument, so the window is tested without waiting.
+- **Testability:** `LoginThrottle.beginAttempt(email, now)` gives the attempt, and `endAttempt(attempt, outcome, now)` records its outcome. Both take the time as an argument, so the window is tested without waiting.
 
 ## 2. Layer specifications
 
@@ -191,7 +192,7 @@ created on sign-in, deleted on sign-out, and deleted when found expired.
 | TEST-F01-05 | AC-F01-05 | API-DB | As above; throttle reset | Send the ten invalid bodies (table-driven; six carry Ploy's email), then a correct sign-in for Ploy | Each `400 VALIDATION_ERROR` with the stated `fields`; the final sign-in `200` | `server/tests/sprint-1/auth.api.test.ts` |
 | TEST-F01-06 | AC-F01-06 | API-DB | A seeded requester updated to `is_active = false` in the test | Correct password, then wrong password | `403 ACCOUNT_INACTIVE`, then `401 INVALID_CREDENTIALS`; session count unchanged | `server/tests/sprint-1/auth.api.test.ts` |
 | TEST-F01-07 | AC-F01-07 | API-DB | Throttle reset | 5 wrong, 1 correct for the requester; then the reviewer signs in | 6th: `429`, `retry-after` parses to an integer in 1–900, no session; reviewer `200` | `server/tests/sprint-1/auth.api.test.ts` |
-| TEST-F01-08 | AC-F01-08 | unit | A new `LoginThrottle`; explicit `now` values | Run scenarios (a), (b), (c) through `beginAttempt` / `endAttempt` | `allowed` values as stated in each scenario | `server/tests/sprint-1/login-throttle.test.ts` |
+| TEST-F01-08 | AC-F01-08 | database | A `LoginThrottle` on a throwaway schema; explicit `now` values | Run scenarios (a), (b), (c) through `beginAttempt` / `endAttempt` | `allowed` values as stated in each scenario | `server/tests/sprint-1/login-throttle.test.ts` |
 | TEST-F01-09 | AC-F01-09 | API-DB | A signed-in agent | `GET /api/auth/me` with the cookie, with none, with `af_session=made-up` | `200` with the sign-in user; `401`; `401` | `server/tests/sprint-1/auth.api.test.ts` |
 | TEST-F01-10 | AC-F01-10 | API-DB | Sign in, then set that session's `expires_at` to now − 1 s | `GET /api/auth/me` | `401`; the row no longer exists | `server/tests/sprint-1/auth.api.test.ts` |
 | TEST-F01-11 | AC-F01-11 | API-DB | Sign in, then set the user `is_active = false` | `GET /api/auth/me` | `401` | `server/tests/sprint-1/auth.api.test.ts` |
