@@ -21,6 +21,7 @@
 | 0.1 | 2026-11-28 | Menelaus122 | First complete draft; proposes the answer to Q-08 and takes in the UAT findings X-01 and X-03 | Issue #84 | |
 | 0.2 | 2026-11-29 | Menelaus122 | The shared table tells a reservation from a failure, and a success removes only the failures and its own row (§1.2, §2.3, new `AC-F10-12`); `403 ACCOUNT_INACTIVE` is not counted; expired rows of every e-mail are removed (§1.5, `AC-F10-07`); another tab also removes the data when another user has signed in (§2.1, `AC-F10-10`); the long description and decision reason are in `AC-F10-04`; the timing run uses its own service and database (`AC-F10-05`); Q-08 is decided. | Review of PR #85 | #85 |
 | 0.3 | 2026-12-10 | WirachatTH | Parts E and F in detail, before their tests: where the error page sits and when it is left (§2.1); how a tab learns of a sign-in or sign-out in another tab, and that its screens are rebuilt when the user changes (§2.1); the cases of `TEST-F10-09` and `TEST-F10-10` (§4). No AC changes. | Start of Issue #95 | |
+| 0.4 | 2026-12-10 | WirachatTH | Part F: an answer to an earlier check that arrives after this tab has signed in or out is ignored, so a late "still signed in" cannot undo a sign-out (§2.1). `TEST-F10-10` gains case (c), a component test. No AC changes. | Review of PR #97 by Menelaus122 | #97 |
 
 ---
 
@@ -109,7 +110,7 @@ No change. The throttle applies before authentication.
 | Long text | A title, description, or decision reason without spaces wraps inside its cell or block at every size |
 | Wide tables on a phone | Rows stay readable without scrolling the page sideways |
 | Error page | If the screen fails while rendering: heading "Something went wrong", the text "Please reload the page.", and a **Reload** button that reloads the page; no technical detail (no error message, no stack, no file name). It replaces the screen area of every route; the build footer stays. Going to another address leaves it |
-| Sign-out in another tab | A tab that gets focus, or is told of a sign-out, asks who the user is. Without a session it shows Login. If another user has signed in, it shows that user's start page. In both cases it first removes everything it loaded for the earlier user. A tab tells the others through a `BroadcastChannel` when it signs in or out; it asks `GET /api/auth/me` on that message, when the window gets focus, and when the tab becomes visible. The same user: nothing changes. When the user changes, every screen is built again, so nothing loaded for the earlier user stays. A failed check (no network) changes nothing |
+| Sign-out in another tab | A tab that gets focus, or is told of a sign-out, asks who the user is. Without a session it shows Login. If another user has signed in, it shows that user's start page. In both cases it first removes everything it loaded for the earlier user. A tab tells the others through a `BroadcastChannel` when it signs in or out; it asks `GET /api/auth/me` on that message, when the window gets focus, and when the tab becomes visible. The same user: nothing changes. When the user changes, every screen is built again, so nothing loaded for the earlier user stays. A failed check (no network) changes nothing. An answer to a check that was sent before this tab signed in or out is ignored |
 
 ### 2.2 API
 
@@ -157,6 +158,7 @@ Server files are in `server/tests/sprint-3/`, client files in `client/tests/spri
 | TEST-F10-08 | AC-F10-08 | API-DB (concurrency) | Two apps | `Promise.all` | As the AC | `throttle-shared.api.test.ts` |
 | TEST-F10-09 | AC-F10-09 | component | A route that throws: My Requests through the app routes, with a mocked row that lacks its reviewer and an error text that must not be shown | Render; then go to another address | As the AC: the heading, the text, and **Reload**; the error text and no stack line absent; the next address shows its screen | `ErrorPage.test.tsx` |
 | TEST-F10-10 | AC-F10-10 | e2e | Two pages in one browser context; Ploy has a request with a unique title | (a) Ploy on both pages; log out on the second; focus the first. (b) Ploy on both; log out on the second, sign in there as Mint; focus the first | (a) Login, without Ploy's name or title; (b) Review Inbox for Mint, without Ploy's title | `sign-out-tabs.spec.ts` |
+| TEST-F10-10 (c) | AC-F10-10 | component | Mocked API; a check of `GET /api/auth/me` held open | Focus the window, then **Log out**; then the held check answers "Ploy" | Login stays; Ploy's data does not come back | `SignOutTabs.test.tsx` |
 | TEST-F10-11 | AC-F10-11 | CI and release run | The candidate commit | All suites | Counts recorded; 0 failed, 0 skipped | `docs/traceability.md` |
 | TEST-F10-12 | AC-F10-12 | API-DB (concurrency) | Two apps; the test holds the password check of one attempt open | The calls in that order | As the AC | `throttle-shared.api.test.ts` |
 
