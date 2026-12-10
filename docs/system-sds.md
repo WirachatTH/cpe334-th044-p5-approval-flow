@@ -27,6 +27,7 @@
 | 0.14 | 2026-11-28 | Menelaus122 | F-10: the shared sign-in count (planned), the error page, and the sign-out of other tabs. | Issue #84 (F-10) |
 | 0.15 | 2026-11-29 | Menelaus122 | F-10: the columns and the clearing of the shared sign-in table (D-17, decided), and a second user in another tab. | Review of PR #85 |
 | 0.16 | 2026-11-29 | Menelaus122 | The data diagram shows the first-approval relation of F-07, which the entity table already lists. | Issue #88 |
+| 0.17 | 2026-12-10 | Menelaus122 | F-08 slice 2: the place of "Decided" in the navigation and its empty message. | Issue #79 (F-08 slice 2) |
 
 ---
 
@@ -214,7 +215,7 @@ The submission handler enforces it inside the same transaction as the insert.
 The header shows the product name, the navigation for the caller's role, the caller's name and role, and
 **Log out**. Navigation by role:
 - `REQUESTER`: My Requests and New Request.
-- `REVIEWER`: Review Inbox, My Requests, and New Request; and Decided from F-08 slice 2. Both roles gain Summary with F-09.
+- `REVIEWER`: Review Inbox, Decided (F-08 slice 2), My Requests, and New Request. Both roles gain Summary with F-09.
 
 After login, a requester lands on My Requests and a reviewer on Review Inbox.
 
@@ -224,7 +225,7 @@ After login, a requester lands on My Requests and a reviewer on Review Inbox.
 |---|---|
 | Validation | Each message appears beneath its field and is linked with `aria-describedby`. Typed values are kept and focus moves to the first invalid field. The client checks the same rules as the API for fast feedback, and the API's `fields` messages are shown the same way. |
 | Loading | Lists and details show a spinner with a text label. A submitting button is disabled and reads "Saving…", which also prevents double submission. |
-| Empty | My Requests: "You have not submitted any requests yet", with a link to New Request. Review Inbox: "No requests are waiting for your review." A filtered list without a match: "No requests match these filters." (F-08) |
+| Empty | My Requests: "You have not submitted any requests yet", with a link to New Request. Review Inbox: "No requests are waiting for your review." Decided: "You have not decided any requests yet." A filtered list without a match: "No requests match these filters." (F-08) |
 | Screen failure (F-10) | If a screen fails while it renders: "Something went wrong" with **Reload**, and no technical detail. After a sign-out in another tab, a tab that gets focus shows Login, or the start page of a user who has signed in since, without any data of the earlier user. |
 | Error | `500` or a network failure: a message with a **Try again** action; values in a form are kept. |
 | Unauthenticated (`401`) | Back to Login, with "Your session has ended. Please log in again." |
