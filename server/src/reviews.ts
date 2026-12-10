@@ -30,7 +30,7 @@ const COMMENT_TEXT = "Enter the comment as text.";
 const COMMENT_TOO_LONG = "Comment must be 1,000 characters or fewer.";
 const SAME_APPROVER = "A different reviewer must give the second approval.";
 // The history entries that are a decision of their actor (F-08 contract §1.2). A return is not one.
-const DECISIONS: RequestEventType[] = ["APPROVED", "FIRST_APPROVED", "REJECTED"];
+export const DECISIONS: RequestEventType[] = ["APPROVED", "FIRST_APPROVED", "REJECTED"];
 
 interface Decision {
   decision: "APPROVE" | "REJECT";

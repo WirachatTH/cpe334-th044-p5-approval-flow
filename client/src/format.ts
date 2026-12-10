@@ -4,7 +4,8 @@ const AMOUNT = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximu
 const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" });
 const TIME = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Bangkok" });
 
-// The API sends amounts as strings so no precision is lost; at most 1,000,000.00 is safe to format as a number.
+// The API sends amounts as strings so no precision is lost. A request is at most 1,000,000.00, and even a total over
+// millions of requests stays far inside what a number holds to the satang.
 export function formatAmount(amount: string): string {
   return AMOUNT.format(Number(amount));
 }
@@ -78,6 +79,15 @@ export interface InboxItem {
 // A row of the decided requests (F-08 contract §2.2): the request as it is now, and what I decided on it.
 export interface DecidedItem extends InboxItem {
   myDecision: { type: "APPROVED" | "REJECTED" | "FIRST_APPROVED"; at: string };
+}
+
+// The answer of the summary (F-09 contract §2.2). `byStatus` holds the five statuses in the order they are shown.
+export interface SummaryReport {
+  period: { from: string | null; to: string | null };
+  byStatus: { status: RequestStatus; count: number; totalAmount: string }[];
+  total: { count: number; totalAmount: string };
+  // For a reviewer only.
+  myDecisions: { approved: number; rejected: number } | null;
 }
 
 export interface HistoryEntry {

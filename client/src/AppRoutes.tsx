@@ -11,6 +11,7 @@ import { NewRequest } from "./screens/NewRequest.js";
 import { NotAvailable } from "./screens/NotAvailable.js";
 import { RequestDetail } from "./screens/RequestDetail.js";
 import { ReviewInbox } from "./screens/ReviewInbox.js";
+import { Summary } from "./screens/Summary.js";
 
 // The routes (SDS §4.1). Guards are a convenience for people: the API refuses the same calls on its own.
 
@@ -30,6 +31,7 @@ export function AppRoutes() {
           <Route path="/requests" element={<MyRequests />} />
           <Route path="/requests/new" element={<NewRequest />} />
           <Route path="/requests/:id" element={<RequestDetail />} />
+          <Route path="/summary" element={<Summary />} />
           <Route element={<RequireRole role="REVIEWER" />}>
             <Route path="/reviews" element={<ReviewInbox />} />
             <Route path="/reviews/decided" element={<Decided />} />
