@@ -38,7 +38,7 @@ export async function startTestApp(): Promise<TestApp> {
   expect(seeded.code, seeded.stderr).toBe(0);
 
   const config: AppConfig = { nodeEnv: "test", port: 3000, databaseUrl: schema.url, clientOrigins: [ORIGIN] };
-  const throttle = new LoginThrottle();
+  const throttle = new LoginThrottle(schema.prisma);
   return {
     app: createApp({ prisma: schema.prisma, config, throttle }),
     prisma: schema.prisma,
@@ -50,7 +50,7 @@ export async function startTestApp(): Promise<TestApp> {
 
 // An agent that keeps its cookies, already signed in.
 export async function signedIn(t: TestApp, email: string) {
-  t.throttle.clear();
+  await t.throttle.clear();
   const agent = request.agent(t.app);
   const res = await agent.post("/api/auth/login").send({ email, password: PASSWORD });
   expect(res.status, `signing in as ${email}: ${res.text}`).toBe(200);
