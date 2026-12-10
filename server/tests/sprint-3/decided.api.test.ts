@@ -123,8 +123,9 @@ describe("decided requests", () => {
     await ok(resubmit(s.requesterAgent, s.request.id));
     expect(await listOf(s.firstAgent)).toEqual([]);
 
-    // The resubmitted amount is the one of VALUES, which needs one approval.
-    await ok(decide(s.firstAgent, s.request.id, { decision: "APPROVE" }));
+    // The resubmitted amount is the one of VALUES, which needs one approval. A resubmitted request is decided by its
+    // revision (F-06).
+    await ok(decide(s.firstAgent, s.request.id, { decision: "APPROVE", revision: 1 }));
     expect(summary(await listOf(s.firstAgent))).toEqual([[s.request.id, "APPROVED", "APPROVED"]]);
   });
 
