@@ -1,9 +1,10 @@
 # AI-use declaration
 
-> For Deliverable 1 (Part F) and Lab 5. Each member writes their own entries; the other member reviews them.
+> For Deliverable 1 (Part F), Lab 5, and the later assessments up to the Final Delivery. Each member writes their own
+> entries; the other member reviews them.
 > The rules for agents are in [`AGENTS.md`](../AGENTS.md) and [`CLAUDE.md`](../CLAUDE.md): AI use is declared here,
 > not in commit trailers or PR footers. Full prompt transcripts are not included.
-> Status: both members' entries written (15 Nov 2026). WirachatTH's entries were drafted with Claude Code and checked by WirachatTH. Menelaus122's review of these entries was AI-assisted. Menelaus122's entries were extended on 22 Nov 2026 to cover 15 to 22 Nov.
+> Status: both members' entries written (15 Nov 2026). WirachatTH's entries were drafted with Claude Code and checked by WirachatTH. Menelaus122's review of these entries was AI-assisted. Menelaus122's entries were extended on 22 Nov 2026 to cover 15 to 22 Nov, and on 10 Dec 2026 to cover 23 Nov to 10 Dec.
 
 ## How AI was used, in short
 
@@ -39,6 +40,18 @@
 | 16 Nov | Claude Code | Review of the release PR #59 (`staging` to `main`) | Claude Code ran the client suite (44 passed), the type-check, the build, and the deploy script tests (11 OK) at `8a49f43`, showed the old workflow fail the new tests (#47) and the footer tests fail before the code (#56), and read all 16 changed files. It did not run the end-to-end tests or the image, because Docker was not running. I posted the review and merged the release PR myself |
 | 18 Nov | Claude Code | Review of PR #60 (the record of the second deployment and of C-04 to C-06) | Claude Code checked the run, the digest, the revision, the tag, and the served script against GitHub and the live service, read-only. I did not sign in on the live service and did not run the Cloud Shell commands in #60, and the review says so |
 | 22 Nov | Claude Code | The Lab 5 report (my part, a check of everything it cites, the PDF) and the updates of this file, of `traceability.md` (version 0.5), and of the private evidence log (part of #35) | All 41 links of the PDF were opened (all answer 200). The run, commit, PR, and Issue data and the CI counts (131, 44, and 11 tests) were compared with GitHub and the run log. Each of the 22 screenshots was looked at against its caption. The PDF text was searched for secrets, local paths, and personal data. I did not check the Secret Manager and Workload Identity names in the Console |
+| 23 to 29 Nov | Claude Code | Lab 6: our UAT cases (#63, PR #92), the acceptance testing of the other team's product, and the report | In many cases the agent operated the browser and ran page scripts; I typed every password. The report records who tested what, and says where a result is only as reported |
+| 25 to 26 Nov | Claude Code | Lab 6 defect exercise and the correction of #64 (PR #67), with its release (PRs #68, #69) | A failing test before the fix (130 of 132 passed, then 132 of 132); review by WirachatTH; the cloud commands were run by a team member in Cloud Shell, not by the agent; the other team re-tested the corrected build |
+| 26 to 28 Nov | Claude Code | Lab 7 change request #65: a rejection needs a category and 10 characters (PRs #66, #70, #72) | The contract was reviewed before any code; failing tests, then the code; review by WirachatTH; checks on the deployed service, where I signed in and the agent operated the browser |
+| 27 to 28 Nov | Claude Code | Sprint 2: return and resubmission (#71, PR #73), second approval (#76, PR #77), and the end-to-end job in CI (#75, PR #78) | Contracts reviewed and revised before the tests; failing tests, then the code; the new CI job was shown to fail on a temporary commit before we relied on it; reviews by WirachatTH |
+| 28 to 29 Nov | Claude Code | F-08 filtering and search (PR #80), the F-09 and F-10 contracts (PR #85), two releases (PRs #82, #83, #87, #90), status documents (PRs #89, #91, #92), and the Lab 6, Lab 7, and Deliverable 2 reports | Failing tests, then the code, for F-08; CI on every PR; sign-in checks on the deployed service after the releases; the reviews and confirmations of WirachatTH |
+| 10 Dec | Claude Code | Final Delivery: the decided requests (PR #94), paging (PR #96), the summary (PR #101), the accessibility scan and layout fixes (PR #102), the keyboard journey and the timing script (PR #105), the shared sign-in count (PR #106), and Issues #98 to #100, #103, and #104 | Contract, failing test, and code as separate commits; the server, client, and end-to-end suites run locally with the counts written in each PR; CI; reviews by WirachatTH |
+| 10 Dec | Claude Code | Review of WirachatTH's pull request #97 (the error page and the sign-out across tabs) | Claude Code ran the type check, the client suite, the end-to-end tests, and the red commits, and showed with a throwaway test that a late answer could undo Log out; WirachatTH fixed it test first. I posted the review myself |
+| 11 Dec | Claude Code | Review of WirachatTH's pull request #108 (the final UAT cases for the other team) | Claude Code compared the quoted screen texts with the source and found a wrong requirement reference. I posted the approval myself, and it says that the cases were not run in a browser |
+| 11 Dec | Claude Code | The release candidate run, the merge of `main` back into `staging` (PR #109), the release PR (#110), the final requirement matrix and completion records, and the PDF appendices (#100) | The server, client, end-to-end, and deploy-script suites run at `93e3f29`, with the counts in #110; the matrix is generated from the contracts and the test reports; reviews of #109 and #110 by WirachatTH |
+| 11 Dec | Claude Code | Review of WirachatTH's pull request #112 (the final UAT cases v0.3, with the release and their dry run) | Claude Code compared the release data with the tag and the deploy log, one known limitation with my comment on #106, and another with the style sheet; it found a wrong time in a heading and a wrong sentence. I posted the approval myself; the cases were not run for this review |
+| 11 Dec | Claude Code | The acceptance testing of the other team's Sprint 3 product, which they asked us to do | The agent ran their test cases in a browser with Playwright scripts, using the shared test password that I put in a local file. The report to them says that an AI agent ran the steps, and leaves the acceptance decision to me |
+| 11 Dec | Claude Code | Checking the other team's acceptance test results for our product, and recording them (#100) | Claude Code read their record, looked through their 30 screenshots, and compared them with the record; the cases were not run again |
 
 ### AI mistakes caught, and how
 
@@ -58,6 +71,14 @@
 | After the first deployment, `deployment.md` section 1 still said "planned" and "once it exists", and section 6.1 said its commands were "checked against the first real deployment" | Review of PR #58 by WirachatTH (AI-assisted, see their section) | I changed only what I could confirm, corrected 6.1, and pushed a new commit (`765d8ba`) |
 | The description of PR #58 said the search of the diff found only the `SMOKE_*` names, but "Secret Manager" matched too | Re-reading the output of the search | The description was corrected to name both |
 | A stray file (`o3.txt`, the output of a `curl` call) was written to the repository root | `git status` before the commit | Removed before committing |
+| The Lab 7 contract described two screen behaviours that no acceptance criterion tested, and missed ten links in the traceability table | Review of PR #66 by WirachatTH | Added before the first test |
+| The return contract gave no message for the loser of two simultaneous actions, and a screen that forgot the revision on Reject or Return would have passed every acceptance criterion | Review of PR #73 by WirachatTH | Revised before the tests |
+| The second-approval contract left two database rules open (a first approval on a submitted request, or by the requester), and the seed contract still said four accounts | Review of PR #77 by WirachatTH | A further constraint and the cases added before the tests |
+| The planned shared sign-in count would have dropped attempts still in progress after a successful sign-in, and the summary contract said every number is zero in an empty period although decisions are counted by their own day | Review of PR #85 by WirachatTH | Both contracts revised |
+| Our UAT plan told the tester to expect "15 minutes" in the lock message, which holds only if the five attempts are made within about a minute | The other team's run showed "14 minutes" | Wording corrected (PR #92) |
+| A new test approved a resubmitted request without naming its revision, so it could never pass | Running it | Fixed in its own `test` commit (`311fd16`) |
+| A new end-to-end test failed with a `TypeError` instead of an assertion, which does not show that it fails for the intended reason | Reading the red run | It checks the status of the answer first |
+| A local end-to-end run reached another project's container, which was using port 3000 | The error message was not one this application writes | The API of this project was run on another port |
 
 ## WirachatTH (Member A)
 

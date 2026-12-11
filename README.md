@@ -6,12 +6,12 @@ A department's purchase and funding requests: a requester submits a request to a
 reviewer approves or rejects it with a recorded reason, and every decision leaves a permanent history entry.
 Nobody can decide their own request.
 
-> **Status: the Sprint 1 and Sprint 2 features (F-01 to F-07) are implemented.** A requester submits a request; the
+> **Status: the features of the three sprints (F-01 to F-10) are implemented.** A requester submits a request; the
 > assigned reviewer approves it, rejects it with a category and a reason, or returns it for changes and a resubmission;
-> a request above 100,000.00 THB needs two approvals by different reviewers. Of Sprint 3, filtering and search of the
-> lists (the first part of F-08) is implemented. The list of decided requests, paging, summaries (F-09), and product
-> hardening (F-10) are not implemented yet. [`docs/traceability.md`](docs/traceability.md) gives the state of every
-> requirement.
+> a request above 100,000.00 THB needs two approvals by different reviewers. The lists have filters, search, and pages,
+> a reviewer can list what they decided, and both roles see a summary by status. Five failed sign-ins of an e-mail
+> within 15 minutes lock it, counted in the database across all instances.
+> [`docs/traceability.md`](docs/traceability.md) gives the state of every requirement.
 
 **Stack:** Node 24 + TypeScript, Express 4, Prisma 5 + PostgreSQL 16, React 18 + Vite, Vitest + Supertest,
 Playwright, Docker.
@@ -109,7 +109,7 @@ browser for the local container. On Cloud Run the address is `https`, so this do
 |---|---|---|
 | Server unit, API, and database tests | `cd server && npm test` | the database running and `server/.env` (or `DATABASE_URL` in your shell) |
 | Client tests | `cd client && npm test` | nothing else |
-| End-to-end tests (Playwright) | `cd client && npm run e2e` | the API running on seeded data, with `CLIENT_ORIGINS` including `http://localhost:5174`; Playwright's dev server uses that port, and `API_PROXY_TARGET` must point at your API |
+| End-to-end tests (Playwright) | `cd client && npm run e2e` | the API running on a freshly seeded database (on one with more than 20 open requests, the journeys do not find theirs on the first page of a list), with `CLIENT_ORIGINS` including `http://localhost:5174`; Playwright's dev server uses that port, and `API_PROXY_TARGET` must point at your API |
 | Type-check | `npm run typecheck` in `server` and in `client` | |
 | Build | `npm run build` in `server` and in `client` | |
 
