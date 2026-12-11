@@ -378,7 +378,7 @@ Changed from Lab 6: the sixth attempt must **always** be refused now. If it is n
 
 ## 5. Our dry run on the release (TH-044_P5, Friday 17:36 to 17:52, on `d93bac9`)
 
-Planned before the handoff; it was run after it, while TH-019 was testing. Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
+Planned before the handoff to TH-019; it was run later than planned. Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
 Do at least R-01, R-02 step 2, N-01 steps 2 to 7, N-02 steps 1 and 2, N-06 step 4, N-07 step 2, and N-09 on an
 **unknown email** (not on a demo account). Record each in this table; correct the case text if it is wrong, and raise
 the version.
