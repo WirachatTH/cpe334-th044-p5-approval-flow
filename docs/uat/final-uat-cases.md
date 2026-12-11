@@ -1,16 +1,19 @@
 # Final Delivery: final user acceptance test (UAT) cases
 
-> Version 0.1 (Issue #107), 2026-12-11, for TH-019. It follows the format of the Lab 6 cases (`docs/labs/lab-06/uat-cases.md`, v0.4).
+> Version 0.4 (Issue #111), 2026-12-11, for TH-019. It follows the format of the Lab 6 cases (`docs/labs/lab-06/uat-cases.md`, v0.4).
 > Contains no secret: the demo password is given privately.
 > Expected results come from the contracts F-01 to F-10 and from the texts the client source actually shows
 > (checked in `client/src` on `staging` `3e5fec1`). Every expected text in quotation marks is exact.
-> **Before sending:** fill in the four `<…>` values of section 1 after the release, and run section 5 (our dry run).
+> The release under test is deployed (section 1). Our dry run on it is recorded in section 5.
 
 ## Version history
 
 | Version | Date | Author | Change | Reason |
 |---|---|---|---|---|
 | 0.1 | 2026-12-11 | WirachatTH | First draft: Sprint 1 journeys re-run where later sprints changed them (R-01 to R-08), new cases for F-06 to F-10 (N-01 to N-08), and the throttle last (N-09) | Final Delivery Part D: re-test the affected journeys on the final version |
+| 0.2 | 2026-12-11 | WirachatTH | Section 1: the deployed release (`v1.5.0-final`, `d93bac9`, revision `approval-flow-00012-sgx`); the test window and freeze from 15:00; KL-7 (a rare `500` when two decisions arrive together). No case changed | The release was deployed at 14:37, later than planned |
+| 0.3 | 2026-12-11 | WirachatTH | Section 5: our dry run on `d93bac9`, every checked step as expected. KL-8: on a desktop, a word in a short column can break in the middle while a request with a long unbroken title is on the same page of a list. No case changed | Dry run on the deployed release, 17:36 to 17:52 |
+| 0.4 | 2026-12-11 | WirachatTH | Section 5: its heading gives the real time of the dry run, after the handoff. KL-7: the two decisions come from one reviewer (for example two tabs), not two reviewers. N-08: NFR-11, NFR-12, NFR-13. Section 1: F-08 is a Sprint 3 feature. No case changed | Review of PR #112 by Menelaus122 |
 
 ---
 
@@ -19,13 +22,13 @@
 | Item | Value |
 |---|---|
 | Product | Approval Flow (TH-044_P5, Theme 5: Workflow & Approval System) |
-| Scope accepted for test | The whole product: F-01 to F-05 (Sprint 1), F-06 return and resubmission, F-07 second approval, F-08 filters, Decided and paging (Sprint 2), F-09 summary, F-10 accessibility, layout, sign-in limit, error page, and sign-out across tabs (Sprint 3) |
-| Release under test | Tag `v1.5.0-final`, commit `<commit>`, Cloud Run revision `<revision>`. The Login page and every signed-in screen show `Build <commit>` |
+| Scope accepted for test | The whole product: F-01 to F-05 (Sprint 1), F-06 return and resubmission, F-07 second approval (Sprint 2), F-08 filters, Decided and paging, F-09 summary, F-10 accessibility, layout, sign-in limit, error page, and sign-out across tabs (Sprint 3) |
+| Release under test | Tag `v1.5.0-final`, commit `d93bac9`, Cloud Run revision `approval-flow-00012-sgx`, deployed on 2026-12-11 at 14:37 (UTC+7). The Login page and every signed-in screen show `Build d93bac9` |
 | Previous release you tested | `v1.1.0-lab5` (`21b7135`), in Lab 6 |
 | URL | `https://approval-flow-rdaxzekvca-as.a.run.app` |
 | Browser | A current Chrome, Edge, Firefox or Safari. Cases N-06 and N-07 need two tabs and a narrow window (or a phone) |
-| Test window | Friday 11 Dec 2026, 14:00 to 18:00 (UTC+7) |
-| Deployment freeze | We do not change the deployed revision from 14:00 to 18:00. If a critical defect forces a fix, we tell you the new build first, and you re-test only that case on it |
+| Test window | Friday 11 Dec 2026, from the handoff (about 15:00) to 18:00 (UTC+7). Priority 1 first |
+| Deployment freeze | We do not change the deployed revision from the handoff to 18:00. If a critical defect forces a fix, we tell you the new build first, and you re-test only that case on it |
 | How to report | The defect form of section 4.2, in the chat. For anything **critical** (section 1.4), message us at once |
 
 ### 1.1 Accounts (the shared password is given privately; it is never in this document)
@@ -61,6 +64,8 @@ All data is synthetic.
 | KL-4 | **Summary** with both dates empty counts all time; the page does not say so | Specified: F-09 §1.4 |
 | KL-5 | A request cannot be deleted, and the reviewer cannot be changed on resubmission | Specified: BR-13, BR-16 |
 | KL-6 | The Lab 6 limitation KL-1 (the sign-in limit counted per server instance) is **fixed**: the count is now shared. N-09 has no exception any more | F-10 part D |
+| KL-7 | When two decisions on the same request arrive at the same moment (for example from two tabs of the assigned reviewer), the second should be told "This request has already been decided." In one local run of the automated tests, the second got an error (`500`) instead; 26 further runs did not repeat it, and the cause is not known. On screen this would read "Something went wrong. Please try again." | Under investigation. If you see it in R-08, report it with the time and the build, and reload the request to see which decision was stored |
+| KL-8 | On a desktop, while a list page holds a request whose title has no spaces (as in N-08), the other columns can be squeezed so that a word breaks in the middle, for example the badge "Approve / d" or "Mint Chaiyapor / n". Nothing is hidden and the page does not scroll sideways | Found in our dry run (screenshot `LC-02-ploy-home.png`). Minor: the cause is the wrapping rule added for long texts (F-10 part B), and the fix waits until after the freeze. If you see it, record it in N-08 as a minor finding |
 
 ### 1.4 Severity (how we will triage what you report)
 
@@ -297,7 +302,7 @@ Priority 1 alone is about 2 hours.
 
 ### N-08 Phone and tablet sizes, long text, keyboard (F-10 A, B; UAT finding X-01 from Lab 6)
 - **Purpose:** The screens fit a phone and a tablet, long words wrap, and the main actions work with the keyboard only.
-- **Requirements / AC:** NFR-09, NFR-10, NFR-11; AC-F10-02, -03, -04
+- **Requirements / AC:** NFR-11, NFR-12, NFR-13; AC-F10-02, -03, -04
 - **Roles:** REQ-A, REV-A. **Inputs:** a request with a title of 120 letters `A` without spaces, and a description of 500 letters `B` without spaces, amount `50`, to Mint
 
 | # | Action | Expected |
@@ -371,12 +376,26 @@ Changed from Lab 6: the sixth attempt must **always** be refused now. If it is n
 | Date | |
 | Conditions and limitations | |
 
-## 5. Our dry run before the handoff (TH-044_P5, Friday 13:00 to 14:00)
+## 5. Our dry run on the release (TH-044_P5, Friday 17:36 to 17:52, on `d93bac9`)
 
-Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
+Planned before the handoff to TH-019; it was run later than planned. Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
 Do at least R-01, R-02 step 2, N-01 steps 2 to 7, N-02 steps 1 and 2, N-06 step 4, N-07 step 2, and N-09 on an
 **unknown email** (not on a demo account). Record each in this table; correct the case text if it is wrong, and raise
 the version.
 
 | Case and step | Who | Time | Build | Matches the expected result? | Correction (version) |
 |---|---|---|---|---|---|
+| Live check: footer on the Login page | WirachatTH | 17:36 | `d93bac9` | Yes: "Build d93bac9". Screenshot `LC-01-footer-build.png` | none |
+| Live check: Ploy signs in; menu | WirachatTH | 17:36 | `d93bac9` | Yes: My Requests; menu My Requests, New Request, Summary. Screenshot `LC-02-ploy-home.png`, which also shows KL-8 | none (KL-8 added, v0.3) |
+| Live check: Mint signs in; menu | WirachatTH | 17:37 | `d93bac9` | Yes: Review Inbox; menu Review Inbox, Decided, My Requests, New Request, Summary. Screenshot `LC-03-mint-home.png` | none |
+| N-09 step 1, on an **unknown email** | WirachatTH | 17:38 | `d93bac9` | Yes: five times "Email or password is incorrect.", the sixth "Too many sign-in attempts. Try again in N minutes." Screenshot `LC-04-throttle.png` | none |
+| N-09 step 4 (another account still signs in), and a correct password after one wrong one | WirachatTH | 17:38 | `d93bac9` | Yes: Ploy signed in at once; one "Email or password is incorrect.", then signed in. No screenshot | none |
+| R-01 steps 2 to 7 | WirachatTH | 17:41 | `d93bac9` | Yes, also after the reload. Screenshot `DR-01-approved-after-reload.png` | none |
+| R-02 steps 1 and 2 | WirachatTH | 17:43 | `d93bac9` | Yes: both empty-field messages, then "Reason must be at least 10 characters." Screenshot `DR-02-reject-messages.png` | none |
+| N-01 steps 2 to 7 | WirachatTH | 17:47 | `d93bac9` | Yes: "Request returned.", the Returned decision for Ploy, the Edit and resubmit form, "Request resubmitted." with the same number. Screenshots `DR-03-returned-ploy-view.png`, `DR-04-resubmitted.png` | none |
+| N-02 steps 1 and 2 | WirachatTH | 17:49 | `d93bac9` | Yes: 100,000.00 Approved at once; 250,000.00 "Request approved. A second approval is needed.", "First approval by Mint Chaiyaporn", "Waiting for a second reviewer." Screenshot `DR-05-second-approval-waiting.png` | none |
+| N-06 step 4 | WirachatTH | 17:50 | `d93bac9` | Yes: "No requests in this period." and every row 0 and 0.00. Screenshot `DR-06-summary-empty.png` | none |
+| N-06 steps 1 and 2 | WirachatTH | 17:51 | `d93bac9` | Yes. Today, as Ploy: 21 requests, 1,968,134.29; the rows add up to the Total. My Requests with the same two dates shows "Page 2 of 2" and 21 requests. The number is high because every tester of the day uses Ploy's account. Screenshot `DR-07-summary-today.png` | none |
+| N-07 step 2 | WirachatTH | 17:52 | `d93bac9` | Yes: the first tab showed Sign in, without Ploy's data. Screenshot `DR-08-tab-signed-out.png` | none |
+
+Times are UTC+7, when each screenshot was saved. The screenshots are kept by the team for the Final Delivery report.
