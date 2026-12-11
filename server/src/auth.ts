@@ -3,7 +3,7 @@ import type { PrismaClient } from "@prisma/client";
 import type { AuthLocals } from "./authorization.js";
 import type { AppConfig } from "./config.js";
 import { sendError } from "./errors.js";
-import type { AttemptOutcome, LoginThrottle } from "./loginThrottle.js";
+import type { Attempt, AttemptOutcome, LoginThrottle } from "./loginThrottle.js";
 import { verifyPasswordForLogin } from "./password.js";
 import {
   SESSION_COOKIE,
@@ -51,34 +51,43 @@ export function registerAuthRoutes(
     const { email, password } = parsed;
 
     // Reserved before the password is checked, so a burst of simultaneous guesses cannot get past the limit.
-    const start = throttle.beginAttempt(email, Date.now());
-    if (!start.allowed) {
-      res.set("Retry-After", String(start.retryAfterSeconds));
-      return sendError(res, 429, "TOO_MANY_ATTEMPTS", "Too many sign-in attempts. Please try again later.");
+    let attempt: Attempt;
+    try {
+      const start = await throttle.beginAttempt(email, Date.now());
+      if (!start.allowed) {
+        res.set("Retry-After", String(start.retryAfterSeconds));
+        return sendError(res, 429, "TOO_MANY_ATTEMPTS", "Too many sign-in attempts. Please try again later.");
+      }
+      attempt = start.attempt;
+    } catch (error) {
+      return next(error);
     }
 
-    // A failure counts; a database error and an inactive account do not.
-    let outcome: AttemptOutcome = "neutral";
+    // The outcome is recorded before the answer is sent, so that the client's next request is counted against it. A
+    // failure counts; a database error and an inactive account do not.
+    const record = (outcome: AttemptOutcome) => throttle.endAttempt(attempt, outcome, Date.now());
     try {
       const user = await prisma.user.findUnique({ where: { email } });
       // An unknown email still runs one full scrypt verification, so the response time reveals nothing.
       const valid = await verifyPasswordForLogin(password, user?.passwordHash ?? null);
       if (!user || !valid) {
-        outcome = "failure";
+        await record("failure");
         return sendError(res, 401, "INVALID_CREDENTIALS", "Email or password is incorrect.");
       }
-      if (!user.isActive) return sendError(res, 403, "ACCOUNT_INACTIVE", "This account is inactive.");
+      if (!user.isActive) {
+        await record("neutral");
+        return sendError(res, 403, "ACCOUNT_INACTIVE", "This account is inactive.");
+      }
 
-      outcome = "success";
       await deleteExpiredSessions(prisma, user.id);
       const { token } = await createSession(prisma, user.id);
+      await record("success");
       res.cookie(SESSION_COOKIE, token, sessionCookieOptions(config.nodeEnv));
       res.json({ user: toSessionUser(user) });
     } catch (error) {
-      outcome = "neutral";
+      // If even this cannot be written, the reservation expires with the window.
+      await record("neutral").catch(() => {});
       next(error);
-    } finally {
-      throttle.endAttempt(email, outcome, Date.now());
     }
   });
 

@@ -2,9 +2,9 @@
 
 > Required by Lab 5 section 4.3. Covers the stack and changes from the reference, every environment variable,
 > the build/test/run/migrate/seed commands, GCP resource names, and the release procedure.
-> Status: sections 1 to 3 are written (#8, #33). Sections 4 to 7 are written for the deploy pipeline (#35). The service
-> has been deployed twice, from the Sprint 1 release and from the Lab 5 release (PR #59); section 6.3 records both runs and
-> what the checks C-04, C-05, and C-06 showed on the live URL (the screenshots are in the Lab 5 report). The project, region,
+> Status: sections 1 to 3 are written (#8, #33). Sections 4 to 7 are written for the deploy pipeline (#35). Section 6.3
+> records the first two deployments, of the Sprint 1 release and of the Lab 5 release (PR #59), with what the checks C-04,
+> C-05, and C-06 showed on the live URL (the screenshots are in the Lab 5 report), and lists the later releases. The project, region,
 > and URL below come from them. The budget is still to be written by the owner of Issue #1.
 > **Never write a real secret value in this file**: names and sources only.
 
@@ -21,6 +21,7 @@
 | 0.7 | 2026-11-16 | WirachatTH | Section 6.3 records the second deployment (release PR #59, tag `v1.1.0-lab5`) and what C-04, C-05, and C-06 showed; the status line and the "not done yet" list are replaced by it. Section 6.1 gives the commands that were run against the deployed service. | Issue #35; review of PR #59, comment 2 |
 | 0.8 | 2026-11-27 | Menelaus122 | Section 5: the CI workflow gains the job `e2e`, which runs the Playwright journeys on every pull request and before a deployment. | Issue #75 (Lab 7 retrospective action) |
 | 0.9 | 2026-11-27 | Menelaus122 | Section 6.2: the rollback exception of the Sprint 2 request states (SRS D-15). | Review of PR #73 |
+| 0.10 | 2026-11-29 | Menelaus122 | Section 6.3 lists the releases after Lab 5; the status line no longer says that the service has been deployed twice. | Issue #86 |
 
 ---
 
@@ -210,6 +211,15 @@ value; otherwise correct the release by rolling forward.
 - **C-06** (a reviewed change goes `staging` to `main` to Cloud Run, and the running revision shows the release commit): the public Login page and every signed-in screen show `Build 21b7135`, the first 7 characters of the release commit. In Cloud Shell, the image digest of revision `approval-flow-00004-rq6` is the digest of the image tagged `21b7135816cd4ba592247b9f0b053e2b51d5ae01`.
 
 **Not covered:** the reject path on the live URL; a sign-in in the pipeline's smoke test (`SMOKE_EMAIL` and `SMOKE_PASSWORD` are not configured); a rollback and a roll-forward on the live service (section 6.2 is not yet run); the Cloud SQL, Secret Manager, and Workload Identity names against the Console; and the budget (Issue #1).
+
+**Later releases.** Each merge of a release PR into `main` deployed. Each run below ended with success.
+
+| Release PR | Commit and tag | Deploy demo run | Revision |
+|---|---|---|---|
+| #69 | `fe232c0`, `v1.1.1-lab6` | 45821451188 | `approval-flow-00007-dlz`, then `approval-flow-00008-wtx` with the same image, after the settings of a test exercise were removed |
+| #72 | `a49ef6f`, `v1.2.0-lab7` | 46013513748 | `approval-flow-00009-6f8` |
+| #83 | `50ae94f`, `v1.3.0-sprint2` | 46167394984 | `approval-flow-00010-gmq` (checks: [`traceability.md`](../../traceability.md) section 10) |
+| #90 | `b2db8d7`, `v1.4.0-d2` | 46240065034 | `approval-flow-00011-nml` (checks: traceability section 11) |
 
 ## 7. Cost control
 

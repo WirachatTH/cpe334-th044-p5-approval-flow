@@ -27,6 +27,10 @@
 | 0.14 | 2026-11-28 | Menelaus122 | F-10: the shared sign-in count (planned), the error page, and the sign-out of other tabs. | Issue #84 (F-10) |
 | 0.15 | 2026-11-29 | Menelaus122 | F-10: the columns and the clearing of the shared sign-in table (D-17, decided), and a second user in another tab. | Review of PR #85 |
 | 0.16 | 2026-11-29 | Menelaus122 | The data diagram shows the first-approval relation of F-07, which the entity table already lists. | Issue #88 |
+| 0.17 | 2026-12-10 | Menelaus122 | F-08 slice 2: the place of "Decided" in the navigation and its empty message. | Issue #79 (F-08 slice 2) |
+| 0.18 | 2026-12-10 | Menelaus122 | F-08 slice 3: the three lists are paged. | Issue #79 (F-08 slice 3) |
+| 0.19 | 2026-12-10 | Menelaus122 | F-09: "Summary" in the navigation of both roles, and the index on `request_event(actor_id, created_at)`. | Issue #98 (F-09) |
+| 0.20 | 2026-12-10 | Menelaus122 | F-10 part D: the table `login_attempt`; the sign-in count is no longer kept in each instance's memory. | Issue #104 |
 
 ---
 
@@ -92,8 +96,9 @@ The client also hides controls a role cannot use, but that is feedback for peopl
 |---|---|---|---|---|
 | `User` | `id`, `name` (1–100), `email` (stored trimmed and lowercased), `passwordHash` (scrypt string), `role` (`REQUESTER` \| `REVIEWER`), `isActive`, `createdAt`, `updatedAt` | has many `Session`, requests as requester, requests as assigned reviewer, events as actor | `email` unique; users are deactivated, never deleted | Self |
 | `Session` | `id`, `tokenHash` (SHA-256 hex of the cookie token), `userId`, `createdAt`, `expiresAt` | belongs to `User` (`ON DELETE CASCADE`: a session is not history) | `tokenHash` unique; indexes on `userId`, `expiresAt` | The user it belongs to |
+| `LoginAttempt` (F-10) | `id`, `emailKey` (the normalised email), `failed` (false: a reservation while the password is checked; true: a failure), `attemptedAt` | none | indexes `(emailKey, attemptedAt)` and `(attemptedAt)` | Only the sign-in reads and writes it. It holds no password and no address; rows 15 minutes old are removed |
 | `Request` (Prisma model `ApprovalRequest`) | `id`, `requestNumber` (`REQ-######`), `requesterId`, `assignedReviewerId`, `title` (1–120), `description` (1–2000), `amount` (`DECIMAL(12,2)`, THB), `status`, `decidedById`, `decisionReason` (≤ 1000), `decisionCategory` (nullable `RejectionCategory`), `decidedAt`, `firstApprovedById`, `firstApprovedAt` (both nullable), `revision` (from 0), `createdAt`, `updatedAt` | belongs to `User` (requester), `User` (assigned reviewer), `User` (decider, nullable), `User` (first approver, nullable); has many `RequestEvent` | see 3.3; FKs `ON DELETE RESTRICT`; indexes `(requesterId, createdAt)`, `(assignedReviewerId, status)` | The requester owns it; the assigned reviewer may decide it |
-| `RequestEvent` | `id`, `requestId`, `actorId`, `type` (`SUBMITTED` \| `APPROVED` \| `REJECTED` \| `RETURNED` \| `RESUBMITTED` \| `FIRST_APPROVED`), `fromStatus` (nullable), `toStatus`, `reason` (nullable, ≤ 1000), `category` (nullable `RejectionCategory`), `createdAt` | belongs to `Request` and `User` (actor), both `ON DELETE RESTRICT` | append-only (trigger); index `(requestId, createdAt, id)` | Part of its request's history; visible to whoever may see the request |
+| `RequestEvent` | `id`, `requestId`, `actorId`, `type` (`SUBMITTED` \| `APPROVED` \| `REJECTED` \| `RETURNED` \| `RESUBMITTED` \| `FIRST_APPROVED`), `fromStatus` (nullable), `toStatus`, `reason` (nullable, ≤ 1000), `category` (nullable `RejectionCategory`), `createdAt` | belongs to `Request` and `User` (actor), both `ON DELETE RESTRICT` | append-only (trigger); indexes `(requestId, createdAt, id)` and `(actorId, createdAt)` (F-09) | Part of its request's history; visible to whoever may see the request |
 
 **Enums.**
 - `Role`: `REQUESTER`, `REVIEWER`. One role per account in Sprint 1. A `REVIEWER` may also submit requests, which makes "no self-approval" a real, testable rule (SRS D-02, BR-10).
@@ -213,8 +218,8 @@ The submission handler enforces it inside the same transaction as the insert.
 
 The header shows the product name, the navigation for the caller's role, the caller's name and role, and
 **Log out**. Navigation by role:
-- `REQUESTER`: My Requests and New Request.
-- `REVIEWER`: Review Inbox, My Requests, and New Request; and Decided from F-08 slice 2. Both roles gain Summary with F-09.
+- `REQUESTER`: My Requests, New Request, and Summary (F-09).
+- `REVIEWER`: Review Inbox, Decided (F-08 slice 2), My Requests, New Request, and Summary.
 
 After login, a requester lands on My Requests and a reviewer on Review Inbox.
 
@@ -224,7 +229,7 @@ After login, a requester lands on My Requests and a reviewer on Review Inbox.
 |---|---|
 | Validation | Each message appears beneath its field and is linked with `aria-describedby`. Typed values are kept and focus moves to the first invalid field. The client checks the same rules as the API for fast feedback, and the API's `fields` messages are shown the same way. |
 | Loading | Lists and details show a spinner with a text label. A submitting button is disabled and reads "Saving…", which also prevents double submission. |
-| Empty | My Requests: "You have not submitted any requests yet", with a link to New Request. Review Inbox: "No requests are waiting for your review." A filtered list without a match: "No requests match these filters." (F-08) |
+| Empty | My Requests: "You have not submitted any requests yet", with a link to New Request. Review Inbox: "No requests are waiting for your review." Decided: "You have not decided any requests yet." A filtered list without a match: "No requests match these filters." (F-08) |
 | Screen failure (F-10) | If a screen fails while it renders: "Something went wrong" with **Reload**, and no technical detail. After a sign-out in another tab, a tab that gets focus shows Login, or the start page of a user who has signed in since, without any data of the earlier user. |
 | Error | `500` or a network failure: a message with a **Try again** action; values in a form are kept. |
 | Unauthenticated (`401`) | Back to Login, with "Your session has ended. Please log in again." |
@@ -242,7 +247,7 @@ After login, a requester lands on My Requests and a reviewer on Review Inbox.
 | Guard order | 1 origin guard (state-changing methods) → 2 policy lookup (an unlisted method or path → `404`; routing is case-sensitive and strict) → 3 session, only for `roles` and `optional` routes → 4 role → 5 record scope → 6 validation → 7 business rules. The first failure answers. The JSON body is read only after step 4, so a caller who may not use a route learns nothing by sending one. `public` routes such as `/api/health` and `/api/ready` never look up a session. |
 | Success | `200` read or decision, `201` create (with the created resource), `204` logout. |
 | Error envelope | `{ "error": { "code": "VALIDATION_ERROR", "message": "Some fields need attention.", "fields": { "amount": "Enter an amount greater than 0." } } }`. `message` is always safe to show: no stack trace, SQL, file path, or secret. |
-| Lists | My Requests, the Review Inbox, and the decided requests accept the filters of the F-08 contract as query parameters; a filter only narrows what the caller may already see (BR-18). The lists are not paginated until F-08 slice 3 adds `page`, `pageSize`, and `total`. |
+| Lists | My Requests, the Review Inbox, and the decided requests accept the filters of the F-08 contract as query parameters; a filter only narrows what the caller may already see (BR-18). Each of the three is paged: `page` and `pageSize` (default 20, at most 100) choose the page, and the answer gives `total`, `page`, and `pageSize` with it. |
 | Logging | One line per request (method, path, status, duration, user ID). Never a password, token, cookie, or `DATABASE_URL`. |
 
 **Endpoints** (detailed in the contracts):
@@ -330,9 +335,9 @@ the caller.
 | Cross-origin guard | A `POST` whose `Origin` header is present and not in `CLIENT_ORIGINS` answers `403 FORBIDDEN_ORIGIN` before the session lookup. This adds to `SameSite=Strict`. The comparison is an exact match of scheme, host, and port, with no trailing slash. `Origin: null` (sandboxed frames) is refused. A request **without** an `Origin` header is not checked: Supertest, `curl`, the smoke test, and other server-to-server calls send none, and browsers always send one on a `POST`. Browsers send it even for a same-origin `POST`, which is why `CLIENT_ORIGINS` must list every URL users open (§8). |
 | Not in Sprint 1 | Self-registration, password recovery, password change, and account administration (SRS §3.2 exclusions). Accounts come only from the seed. |
 
-**Known limitation (decision for the SRS).** The login throttle lives in each process's memory, as it did in
-TokTickIT. On Cloud Run, with up to 3 instances and scale-to-zero, each instance counts separately and a restart
-clears the count. Sprint 1 accepts this; F-10 (hardening) moves the counter into the database (D-17).
+**The count is shared (F-10 part D; D-17).** The attempts are rows in the database, so every instance sees the same
+count and a restart keeps it. A reservation is made in a transaction that holds a lock for the e-mail, so two instances
+cannot both take the fifth place. Until Sprint 3 each instance counted in its own memory.
 
 ## 8. Configuration and secrets
 

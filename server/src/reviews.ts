@@ -29,6 +29,8 @@ const COMMENT_REQUIRED = "Enter a comment to return this request.";
 const COMMENT_TEXT = "Enter the comment as text.";
 const COMMENT_TOO_LONG = "Comment must be 1,000 characters or fewer.";
 const SAME_APPROVER = "A different reviewer must give the second approval.";
+// The history entries that are a decision of their actor (F-08 contract §1.2). A return is not one.
+export const DECISIONS: RequestEventType[] = ["APPROVED", "FIRST_APPROVED", "REJECTED"];
 
 interface Decision {
   decision: "APPROVE" | "REJECT";
@@ -127,11 +129,16 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
           },
         ],
       };
-      const rows = await prisma.approvalRequest.findMany({
-        where: { AND: [scope, ...filters.where] },
-        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-        include: { requester: person },
-      });
+      const where: Prisma.ApprovalRequestWhereInput = { AND: [scope, ...filters.where] };
+      const [total, rows] = await prisma.$transaction([
+        prisma.approvalRequest.count({ where }),
+        prisma.approvalRequest.findMany({
+          where,
+          orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+          include: { requester: person },
+          ...filters.window,
+        }),
+      ]);
       res.json({
         requests: rows.map((row) => ({
           id: row.id,
@@ -142,6 +149,45 @@ export function registerReviewRoutes(app: Express, { prisma }: { prisma: PrismaC
           status: row.status,
           createdAt: row.createdAt.toISOString(),
         })),
+        total,
+        ...filters.paging,
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  // The requests the caller has decided, the newest decision first (F-08 contract §2.2). The list is built from the
+  // history entries whose actor is the caller (BR-18), and a request appears once, with the latest of them.
+  app.get("/api/reviews/decided", async (req, res, next) => {
+    try {
+      const filters = readFilters(req.query);
+      if (!filters.ok) return sendError(res, 400, "VALIDATION_ERROR", "Some fields need attention.", filters.fields);
+      const mine: Prisma.RequestEventWhereInput = { actorId: me(res.locals).id, type: { in: DECISIONS } };
+      // The total counts requests, not history entries, as the list does.
+      const [total, decisions] = await prisma.$transaction([
+        prisma.approvalRequest.count({ where: { AND: [{ events: { some: mine } }, ...filters.where] } }),
+        prisma.requestEvent.findMany({
+          where: { ...mine, request: { AND: filters.where } },
+          orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+          distinct: ["requestId"],
+          include: { request: { include: { requester: person } } },
+          ...filters.window,
+        }),
+      ]);
+      res.json({
+        requests: decisions.map(({ type, createdAt, request }) => ({
+          id: request.id,
+          requestNumber: request.requestNumber,
+          title: request.title,
+          amount: request.amount.toFixed(2),
+          requester: request.requester,
+          status: request.status,
+          createdAt: request.createdAt.toISOString(),
+          myDecision: { type, at: createdAt.toISOString() },
+        })),
+        total,
+        ...filters.paging,
       });
     } catch (error) {
       next(error);

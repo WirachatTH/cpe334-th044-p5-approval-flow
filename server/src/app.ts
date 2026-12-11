@@ -6,6 +6,7 @@ import { serveClientUi } from "./clientUi.js";
 import type { AppConfig } from "./config.js";
 import { errorHandler, notFound } from "./errors.js";
 import { LoginThrottle } from "./loginThrottle.js";
+import { registerReportRoutes } from "./reports.js";
 import { registerRequestRoutes } from "./requests.js";
 import { registerReviewRoutes } from "./reviews.js";
 
@@ -14,11 +15,11 @@ import { registerReviewRoutes } from "./reviews.js";
 export interface AppDeps {
   prisma: PrismaClient;
   config: AppConfig;
-  // The sign-in throttle. Each app gets its own unless a test passes one in, so the tests can reset it.
+  // The sign-in throttle, which counts in the database. A test can pass one in, so that it can reset it.
   throttle?: LoginThrottle;
 }
 
-export function createApp({ prisma, config, throttle = new LoginThrottle() }: AppDeps): Express {
+export function createApp({ prisma, config, throttle = new LoginThrottle(prisma) }: AppDeps): Express {
   const app = express();
   app.disable("x-powered-by");
   app.set("case sensitive routing", true);
@@ -53,6 +54,7 @@ export function createApp({ prisma, config, throttle = new LoginThrottle() }: Ap
   registerAuthRoutes(app, { prisma, config, throttle });
   registerRequestRoutes(app, { prisma });
   registerReviewRoutes(app, { prisma });
+  registerReportRoutes(app, { prisma });
 
   app.use(notFound);
   app.use(errorHandler);

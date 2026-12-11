@@ -22,11 +22,19 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="app-header">
         <span className="brand">Approval Flow</span>
         <nav aria-label="Main">
-          {user.role === "REVIEWER" && <NavLink to="/reviews">Review Inbox</NavLink>}
+          {user.role === "REVIEWER" && (
+            <>
+              <NavLink to="/reviews" end>
+                Review Inbox
+              </NavLink>
+              <NavLink to="/reviews/decided">Decided</NavLink>
+            </>
+          )}
           <NavLink to="/requests" end>
             My Requests
           </NavLink>
           <NavLink to="/requests/new">New Request</NavLink>
+          <NavLink to="/summary">Summary</NavLink>
         </nav>
         <div className="who">
           <span>{user.name}</span>

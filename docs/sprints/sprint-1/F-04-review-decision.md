@@ -33,6 +33,7 @@
 | 0.13 | 2026-11-27 | Menelaus122 | F-07 changes who may decide and see: a second stage above 100,000.00 THB, `403 SAME_APPROVER_FORBIDDEN`, and an inbox that also lists waiting requests and gives each row its `status` (F-07 contract §1.2 and §2.2). The key list of `TEST-F04-01` gains `status`. A request up to 100,000.00 THB is decided as before. | Issue #76 (F-07) | #76 |
 | 0.14 | 2026-11-28 | Menelaus122 | The Review Inbox accepts the filters of the F-08 contract (§1.4, §2.2). Without parameters it answers as before until F-08 slice 3 adds paging. | Issue #79 (F-08) | #79 |
 | 0.15 | 2026-11-29 | Menelaus122 | Status row brought up to date. No change to any AC, behaviour, or test. | Issue #88: the reviews and merges of #66 | |
+| 0.16 | 2026-12-10 | Menelaus122 | The Review Inbox is paged: it answers 20 requests at a time, with `total`, `page`, and `pageSize` (F-08 contract §1.4 and §2.2). AC-F04-02 and TEST-F04-02 expect these three fields beside the empty list. | Issue #79 (F-08 slice 3) | |
 
 ---
 
@@ -163,7 +164,7 @@ decisions safe, because the database lets only one `UPDATE` match `status = 'SUB
 
 | Method | Path | Auth / role | Request | Success | Errors |
 |---|---|---|---|---|---|
-| `GET` | `/api/reviews/inbox` | V | none | `200 { "requests": [ InboxItem ] }`, oldest first | `401`, `403 FORBIDDEN`, `500` |
+| `GET` | `/api/reviews/inbox` | V | none required; the filters and pages of F-08 | `200 { "requests": [ InboxItem ], "total", "page", "pageSize" }`, oldest first | `400` (F-08), `401`, `403 FORBIDDEN`, `500` |
 | `POST` | `/api/requests/:id/decision` | V; record scope; rules | `{ "decision": "APPROVE" \| "REJECT", "reason"?: string \| null, "category"?: "BUDGET" \| "INCOMPLETE" \| "DUPLICATE" \| "POLICY" \| "OTHER" \| null }` | `200 { "request": RequestDetail }` (shape from F-03) | `400 VALIDATION_ERROR`, `401`, `403 FORBIDDEN`, `403 SELF_APPROVAL_FORBIDDEN`, `403 FORBIDDEN_ORIGIN`, `404 NOT_FOUND`, `409 INVALID_TRANSITION`, `500` |
 
 ```json
@@ -213,7 +214,7 @@ From v0.9, wherever AC-F04-05, -06, -11, -12, -13, -21, and -22 reject a request
 | AC ID | Given | When | Then (observable result) | Kind | Linked req. |
 |---|---|---|---|---|---|
 | AC-F04-01 | Mint is assigned two `SUBMITTED` requests (submitted at t1 < t2), one `APPROVED` request, and Korn is assigned one `SUBMITTED` request | Mint calls `GET /api/reviews/inbox` | Exactly Mint's two `SUBMITTED` requests, t1 first; each item has the `InboxItem` keys only | normal | FR-07, BR-08 |
-| AC-F04-02 | Korn has nothing assigned | Korn calls the inbox | `200 { "requests": [] }` | boundary | FR-07 |
+| AC-F04-02 | Korn has nothing assigned | Korn calls the inbox | `200 { "requests": [], "total": 0, "page": 1, "pageSize": 20 }` | boundary | FR-07 |
 | AC-F04-03 | Ploy's `SUBMITTED` request assigned to Mint | Mint approves with no reason | `200`; `status` `APPROVED`; `decidedBy` Mint; `decidedAt` set; `decisionReason` `null`. The database has exactly one new event (`APPROVED`, from `SUBMITTED` to `APPROVED`, actor Mint, reason `NULL`), so 2 events in total, and the request's `decided_at` equals the new event's `created_at`. | normal | FR-08, BR-13 |
 | AC-F04-04 | As above | Mint approves with the reason `"  Within budget  "` | `decisionReason` and the event's `reason` are `"Within budget"` | normal | FR-08, BR-12 |
 | AC-F04-05 | As above | Mint rejects with the reason `"Please get a second quotation."` | `200`; `status` `REJECTED`; the reason is stored on the request and on the new `REJECTED` event | normal | FR-09, BR-12, BR-13 |
@@ -252,7 +253,7 @@ From v0.9, wherever AC-F04-05, -06, -11, -12, -13, -21, and -22 reject a request
 | TEST ID | Linked AC | Level | Preconditions / input | Action | Expected result | File / test name |
 |---|---|---|---|---|---|---|
 | TEST-F04-01 | AC-F04-01 | API-DB | Requests created through the F-03 API and one approved; created in time order | Mint `GET /api/reviews/inbox` | Exact ids in order; item keys exactly `id,requestNumber,title,amount,requester,createdAt` | `server/tests/sprint-1/reviews.api.test.ts` |
-| TEST-F04-02 | AC-F04-02 | API-DB | No request assigned to Korn | Korn calls the inbox | `200`, `requests` is `[]` | `server/tests/sprint-1/reviews.api.test.ts` |
+| TEST-F04-02 | AC-F04-02 | API-DB | No request assigned to Korn | Korn calls the inbox | `200`, the body of the AC | `server/tests/sprint-1/reviews.api.test.ts` |
 | TEST-F04-03 | AC-F04-03 | API-DB | Ploy's request for Mint | Mint `POST .../decision` `{ "decision": "APPROVE" }` | Response fields as stated; `request_event` count for the request = 2; the new row matches; the request's `decided_at` equals the new row's `created_at` | `server/tests/sprint-1/reviews.api.test.ts` |
 | TEST-F04-04 | AC-F04-04 | API-DB | As above | Approve with `"  Within budget  "` | Stored reasons equal `"Within budget"` | `server/tests/sprint-1/reviews.api.test.ts` |
 | TEST-F04-05 | AC-F04-05 | API-DB | As above | Reject with the reason | `REJECTED`; the request and the event hold the reason | `server/tests/sprint-1/reviews.api.test.ts` |

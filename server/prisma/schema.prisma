@@ -53,6 +53,20 @@ model Session {
   @@map("session")
 }
 
+// One sign-in attempt of an e-mail (F-10 contract §2.3): a reservation while the password is checked, a failure after
+// a wrong one. The rows are shared by all instances and removed when they are 15 minutes old. No password and no
+// address is kept.
+model LoginAttempt {
+  id          Int      @id @default(autoincrement())
+  emailKey    String   @map("email_key")
+  failed      Boolean  @default(false)
+  attemptedAt DateTime @default(now()) @map("attempted_at") @db.Timestamptz
+
+  @@index([emailKey, attemptedAt])
+  @@index([attemptedAt])
+  @@map("login_attempt")
+}
+
 enum RequestStatus {
   SUBMITTED
   APPROVED
@@ -136,5 +150,7 @@ model RequestEvent {
   actor   User            @relation(fields: [actorId], references: [id], onDelete: Restrict)
 
   @@index([requestId, createdAt, id])
+  // What a reviewer decided, for the summary (F-09) and the decided requests (F-08).
+  @@index([actorId, createdAt])
   @@map("request_event")
 }
