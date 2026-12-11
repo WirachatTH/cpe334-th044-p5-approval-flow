@@ -51,6 +51,7 @@
 | 11 Dec | Claude Code | The release candidate run, the merge of `main` back into `staging` (PR #109), the release PR (#110), the final requirement matrix and completion records, and the PDF appendices (#100) | The server, client, end-to-end, and deploy-script suites run at `93e3f29`, with the counts in #110; the matrix is generated from the contracts and the test reports; review of #109 by WirachatTH |
 | 11 Dec | Claude Code | Review of WirachatTH's pull request #112 (the final UAT cases v0.3, with the release and their dry run) | Claude Code compared the release data with the tag and the deploy log, one known limitation with my comment on #106, and another with the style sheet; it found a wrong time in a heading and a wrong sentence. I posted the approval myself; the cases were not run for this review |
 | 11 Dec | Claude Code | The acceptance testing of the other team's Sprint 3 product, which they asked us to do | The agent ran their test cases in a browser with Playwright scripts, using the shared test password that I put in a local file. The report to them says that an AI agent ran the steps, and leaves the acceptance decision to me |
+| 11 Dec | Claude Code | Checking the other team's acceptance test results for our product, and recording them (#100) | Claude Code read their record, looked through their 30 screenshots, and compared them with the record; the cases were not run again |
 
 ### AI mistakes caught, and how
 

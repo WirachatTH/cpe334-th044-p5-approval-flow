@@ -40,6 +40,7 @@
 | 0.26 | 2026-11-29 | Menelaus122 | Section 11 adds the check of the filter bar of My Requests that WirachatTH did by hand with the keyboard; the coverage gap of FR-16 follows. No AC, TEST, status, or earlier figure changes. | Issue #86; WirachatTH's report during the review of PR #91 |
 | 0.27 | 2026-12-11 | Menelaus122 | The new section 12 gives the result of every requirement at `93e3f29`, the release candidate of the Final Delivery; the status column of section 1 and the coverage gaps of section 2 follow it; section 3 records the change of BR-12 (#65). | Issue #100 |
 | 0.28 | 2026-12-11 | Menelaus122 | Section 12 records the release (`d93bac9`, revision `approval-flow-00012-sgx`) and the checks after it; NFR-15 passes with the deploy run, so 48 of 52 requirements pass. | The final release was deployed |
+| 0.29 | 2026-12-11 | Menelaus122 | Section 12 records the final acceptance test by TH-019 on `d93bac9`; the coverage gap of FR-13 to FR-18 and BR-16 to BR-18 (not yet tried by an independent tester) is closed. | The other team returned their results |
 
 ---
 
@@ -113,7 +114,6 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 |---|---|---|
 | NFR-14 | The timing run on a temporary deployed service (`AC-F10-05`) is not recorded. Its script is `deploy/timing_check.py`. | Run after the release and record the result. |
 | NFR-08, NFR-10, NFR-16 | They are checked on a fresh clone or on the deployed service, not by an automated test. The checks of Lab 5 passed (section 5); they are not yet repeated on the final release. | Repeat on the final release. |
-| FR-13 to FR-18, BR-16 to BR-18 | Verified by automated tests. The final release has not yet been tried by hand or by an independent tester. | The final user acceptance test with TH-019 (#107). |
 | NFR-11, NFR-12 | Accessibility is checked by an automated scan and by keyboard journeys, not by a screen-reader user. On a phone the rows of a list are shown as blocks, and some browsers then no longer announce them as a table. | Known limitation (F-10 contract, section 6). |
 
 Self-registration, password recovery, account administration, real payments, attachments, notifications, comments, delegation, single sign-on, and multiple organisations are excluded on purpose (SRS section 3.2), so they have no feature.
@@ -576,3 +576,16 @@ Deploy run [48737107155](https://github.com/WirachatTH/cpe334-th044-p5-approval-
 | 2. No session | NFR-01 | My requests, the Review Inbox, the decided list, and the summary answered 401 | pass |
 | 3. Build | NFR-15 | The served script contains `d93bac9` | pass |
 | Not checked here | | Signing in: the smoke test skipped it (no smoke credentials are configured), and these checks did not sign in | |
+
+### Final acceptance test by TH-019 on the final release
+
+TH-019 ran the cases of [`final-uat-cases.md`](uat/final-uat-cases.md), in the version of `d93bac9`, on build `d93bac9` on 11 December, 14:44 to 15:27 and 16:11 to 16:31 (UTC+7).
+
+| Item | As TH-019 reported it |
+|---|---|
+| Cases | 17 of 17 PASS (R-01 to R-08, N-01 to N-09) |
+| Defects filed | none |
+| An observation in their notes | Status badges break in the middle of a word next to a 120-character title without spaces, with no sideways scrolling. This is our known limitation KL-8 (minor) |
+| Decision | Accepted |
+
+Their execution record and 30 screenshots are kept by the team. We looked through the screenshots: they agree with the record, those of the application's pages show `Build d93bac9`, and none shows a password. We did not run the cases again.
