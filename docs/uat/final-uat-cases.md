@@ -62,7 +62,7 @@ All data is synthetic.
 | KL-4 | **Summary** with both dates empty counts all time; the page does not say so | Specified: F-09 §1.4 |
 | KL-5 | A request cannot be deleted, and the reviewer cannot be changed on resubmission | Specified: BR-13, BR-16 |
 | KL-6 | The Lab 6 limitation KL-1 (the sign-in limit counted per server instance) is **fixed**: the count is now shared. N-09 has no exception any more | F-10 part D |
-| KL-7 | When two reviewers decide the same request at the same moment, the second should be told "This request has already been decided." Once in about 280 automated runs it got "Something went wrong. Please try again." instead; nothing was changed by it, and it could not be repeated | Under investigation. If you see it in R-08, record it (time, build) as an observation; reloading shows the first decision |
+| KL-7 | When two reviewers decide the same request at the same moment, the second should be told "This request has already been decided." In one local run of the automated tests, the second got an error (`500`) instead; 26 further runs did not repeat it, and the cause is not known. On screen this would read "Something went wrong. Please try again." | Under investigation. If you see it in R-08, report it with the time and the build, and reload the request to see which decision was stored |
 
 ### 1.4 Severity (how we will triage what you report)
 
