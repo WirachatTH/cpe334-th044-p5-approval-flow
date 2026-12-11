@@ -1,6 +1,6 @@
 # Final Delivery: final user acceptance test (UAT) cases
 
-> Version 0.3 (Issue #111), 2026-12-11, for TH-019. It follows the format of the Lab 6 cases (`docs/labs/lab-06/uat-cases.md`, v0.4).
+> Version 0.4 (Issue #111), 2026-12-11, for TH-019. It follows the format of the Lab 6 cases (`docs/labs/lab-06/uat-cases.md`, v0.4).
 > Contains no secret: the demo password is given privately.
 > Expected results come from the contracts F-01 to F-10 and from the texts the client source actually shows
 > (checked in `client/src` on `staging` `3e5fec1`). Every expected text in quotation marks is exact.
@@ -13,6 +13,7 @@
 | 0.1 | 2026-12-11 | WirachatTH | First draft: Sprint 1 journeys re-run where later sprints changed them (R-01 to R-08), new cases for F-06 to F-10 (N-01 to N-08), and the throttle last (N-09) | Final Delivery Part D: re-test the affected journeys on the final version |
 | 0.2 | 2026-12-11 | WirachatTH | Section 1: the deployed release (`v1.5.0-final`, `d93bac9`, revision `approval-flow-00012-sgx`); the test window and freeze from 15:00; KL-7 (a rare `500` when two decisions arrive together). No case changed | The release was deployed at 14:37, later than planned |
 | 0.3 | 2026-12-11 | WirachatTH | Section 5: our dry run on `d93bac9`, every checked step as expected. KL-8: on a desktop, a word in a short column can break in the middle while a request with a long unbroken title is on the same page of a list. No case changed | Dry run on the deployed release, 17:36 to 17:52 |
+| 0.4 | 2026-12-11 | WirachatTH | Section 5: its heading gives the real time of the dry run, after the handoff. KL-7: the two decisions come from one reviewer (for example two tabs), not two reviewers. N-08: NFR-11, NFR-12, NFR-13. Section 1: F-08 is a Sprint 3 feature. No case changed | Review of PR #112 by Menelaus122 |
 
 ---
 
@@ -21,7 +22,7 @@
 | Item | Value |
 |---|---|
 | Product | Approval Flow (TH-044_P5, Theme 5: Workflow & Approval System) |
-| Scope accepted for test | The whole product: F-01 to F-05 (Sprint 1), F-06 return and resubmission, F-07 second approval, F-08 filters, Decided and paging (Sprint 2), F-09 summary, F-10 accessibility, layout, sign-in limit, error page, and sign-out across tabs (Sprint 3) |
+| Scope accepted for test | The whole product: F-01 to F-05 (Sprint 1), F-06 return and resubmission, F-07 second approval (Sprint 2), F-08 filters, Decided and paging, F-09 summary, F-10 accessibility, layout, sign-in limit, error page, and sign-out across tabs (Sprint 3) |
 | Release under test | Tag `v1.5.0-final`, commit `d93bac9`, Cloud Run revision `approval-flow-00012-sgx`, deployed on 2026-12-11 at 14:37 (UTC+7). The Login page and every signed-in screen show `Build d93bac9` |
 | Previous release you tested | `v1.1.0-lab5` (`21b7135`), in Lab 6 |
 | URL | `https://approval-flow-rdaxzekvca-as.a.run.app` |
@@ -63,7 +64,7 @@ All data is synthetic.
 | KL-4 | **Summary** with both dates empty counts all time; the page does not say so | Specified: F-09 §1.4 |
 | KL-5 | A request cannot be deleted, and the reviewer cannot be changed on resubmission | Specified: BR-13, BR-16 |
 | KL-6 | The Lab 6 limitation KL-1 (the sign-in limit counted per server instance) is **fixed**: the count is now shared. N-09 has no exception any more | F-10 part D |
-| KL-7 | When two reviewers decide the same request at the same moment, the second should be told "This request has already been decided." In one local run of the automated tests, the second got an error (`500`) instead; 26 further runs did not repeat it, and the cause is not known. On screen this would read "Something went wrong. Please try again." | Under investigation. If you see it in R-08, report it with the time and the build, and reload the request to see which decision was stored |
+| KL-7 | When two decisions on the same request arrive at the same moment (for example from two tabs of the assigned reviewer), the second should be told "This request has already been decided." In one local run of the automated tests, the second got an error (`500`) instead; 26 further runs did not repeat it, and the cause is not known. On screen this would read "Something went wrong. Please try again." | Under investigation. If you see it in R-08, report it with the time and the build, and reload the request to see which decision was stored |
 | KL-8 | On a desktop, while a list page holds a request whose title has no spaces (as in N-08), the other columns can be squeezed so that a word breaks in the middle, for example the badge "Approve / d" or "Mint Chaiyapor / n". Nothing is hidden and the page does not scroll sideways | Found in our dry run (screenshot `LC-02-ploy-home.png`). Minor: the cause is the wrapping rule added for long texts (F-10 part B), and the fix waits until after the freeze. If you see it, record it in N-08 as a minor finding |
 
 ### 1.4 Severity (how we will triage what you report)
@@ -301,7 +302,7 @@ Priority 1 alone is about 2 hours.
 
 ### N-08 Phone and tablet sizes, long text, keyboard (F-10 A, B; UAT finding X-01 from Lab 6)
 - **Purpose:** The screens fit a phone and a tablet, long words wrap, and the main actions work with the keyboard only.
-- **Requirements / AC:** NFR-09, NFR-10, NFR-11; AC-F10-02, -03, -04
+- **Requirements / AC:** NFR-11, NFR-12, NFR-13; AC-F10-02, -03, -04
 - **Roles:** REQ-A, REV-A. **Inputs:** a request with a title of 120 letters `A` without spaces, and a description of 500 letters `B` without spaces, amount `50`, to Mint
 
 | # | Action | Expected |
@@ -375,9 +376,9 @@ Changed from Lab 6: the sixth attempt must **always** be refused now. If it is n
 | Date | |
 | Conditions and limitations | |
 
-## 5. Our dry run before the handoff (TH-044_P5, Friday, on `d93bac9` before about 15:00)
+## 5. Our dry run on the release (TH-044_P5, Friday 17:36 to 17:52, on `d93bac9`)
 
-Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
+Planned before the handoff; it was run after it, while TH-019 was testing. Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
 Do at least R-01, R-02 step 2, N-01 steps 2 to 7, N-02 steps 1 and 2, N-06 step 4, N-07 step 2, and N-09 on an
 **unknown email** (not on a demo account). Record each in this table; correct the case text if it is wrong, and raise
 the version.
