@@ -39,6 +39,7 @@
 | 0.25 | 2026-11-29 | Menelaus122 | The new section 11 records the release of PR #90 and the checks on the deployed service after it; the coverage gap of FR-16, FR-17, and BR-18 follows. The extra blank line at the end of the file is removed. No AC, TEST, status of section 1, or earlier figure changes. | Issue #86; review of PR #89 |
 | 0.26 | 2026-11-29 | Menelaus122 | Section 11 adds the check of the filter bar of My Requests that WirachatTH did by hand with the keyboard; the coverage gap of FR-16 follows. No AC, TEST, status, or earlier figure changes. | Issue #86; WirachatTH's report during the review of PR #91 |
 | 0.27 | 2026-12-11 | Menelaus122 | The new section 12 gives the result of every requirement at `93e3f29`, the release candidate of the Final Delivery; the status column of section 1 and the coverage gaps of section 2 follow it; section 3 records the change of BR-12 (#65). | Issue #100 |
+| 0.28 | 2026-12-11 | Menelaus122 | Section 12 records the release (`d93bac9`, revision `approval-flow-00012-sgx`) and the checks after it; NFR-15 passes with the deploy run, so 48 of 52 requirements pass. | The final release was deployed |
 
 ---
 
@@ -101,7 +102,7 @@ How to read it:
 | NFR-12 Accessibility (WCAG 2.1 AA) | F-10, SYS-06 | 3 | AC-F10-01, AC-F10-02 | PASS at `93e3f29` (section 12) |
 | NFR-13 Responsiveness | F-10, SYS-06 | 3 | AC-F10-03, AC-F10-04 | PASS at `93e3f29` (section 12) |
 | NFR-14 Performance | F-10 | 3 | AC-F10-05 | INCOMPLETE (section 12) |
-| NFR-15 Operability | SYS-05; F-10 | Lab 5 (Sprint 1 release) | Lab 5 pipeline run (smoke test after every deploy) and the Cloud Run revision tag (C-06); Sprint 3 (F-10): AC-F10-11 | INCOMPLETE (section 12) |
+| NFR-15 Operability | SYS-05; F-10 | Lab 5 (Sprint 1 release) | Lab 5 pipeline run (smoke test after every deploy) and the Cloud Run revision tag (C-06); Sprint 3 (F-10): AC-F10-11 | PASS at `d93bac9` (section 12) |
 | NFR-16 Cost | SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | INCOMPLETE (section 12) |
 
 ## 2. Coverage gaps
@@ -111,7 +112,7 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 | Requirement | Gap | Plan |
 |---|---|---|
 | NFR-14 | The timing run on a temporary deployed service (`AC-F10-05`) is not recorded. Its script is `deploy/timing_check.py`. | Run after the release and record the result. |
-| NFR-08, NFR-10, NFR-15, NFR-16 | They are checked on a fresh clone or on the deployed service, not by an automated test. The checks of Lab 5 passed (section 5); they are not yet repeated on the final release. | Repeat after the release. |
+| NFR-08, NFR-10, NFR-16 | They are checked on a fresh clone or on the deployed service, not by an automated test. The checks of Lab 5 passed (section 5); they are not yet repeated on the final release. | Repeat on the final release. |
 | FR-13 to FR-18, BR-16 to BR-18 | Verified by automated tests. The final release has not yet been tried by hand or by an independent tester. | The final user acceptance test with TH-019 (#107). |
 | NFR-11, NFR-12 | Accessibility is checked by an automated scan and by keyboard journeys, not by a screen-reader user. On a phone the rows of a list are shown as blocks, and some browsers then no longer announce them as a table. | Known limitation (F-10 contract, section 6). |
 
@@ -496,7 +497,7 @@ as WirachatTH reported it.
 
 ## 12. Final Delivery: every requirement at the release candidate
 
-Release candidate `93e3f29`, 11 December 2026: the code of `staging` at `3e5fec1` with `main` merged back (#109, which changes no file). It goes to `main` as `v1.5.0-final` in pull request #110.
+Release candidate `93e3f29`, 11 December 2026: the code of `staging` at `3e5fec1` with `main` merged back (#109, which changes no file). It was released to `main` by pull request #110 on 11 December as commit `d93bac9`, which differs from the candidate only by one added document (`docs/uat/final-uat-cases.md`).
 
 | Suite | Command | Result |
 |---|---|---|
@@ -508,7 +509,7 @@ No test failed or was skipped.
 
 The table is generated from the acceptance criteria of section 1 and from the JSON reports of these runs, not typed. A requirement is PASS only when every criterion linked to it passes. INCOMPLETE says what is still to be recorded; nothing of it is claimed as passing.
 
-**52 requirements: 47 PASS, 5 INCOMPLETE** (NFR-08, NFR-10, NFR-14, NFR-15, NFR-16).
+**52 requirements: 48 PASS, 4 INCOMPLETE** (NFR-08, NFR-10, NFR-14, NFR-16).
 
 | Requirement | Feature, sprint | AC or target | Actual verification | Result at `93e3f29` |
 |---|---|---|---|---|
@@ -549,7 +550,7 @@ The table is generated from the acceptance criteria of section 1 and from the JS
 | BR-17 Multi-stage threshold | F-07; 2 | AC-F07-01 to 02, 06 to 07, 14 to 15, 20 | TEST second-approval-access.api.test.ts, second-approval-constraints.db.test.ts, second-approval.api.test.ts | PASS |
 | BR-18 Scope of lists and reports | F-08, F-09 (SYS-07); 3 | AC-F08-07 to 08, 14, 17; AC-F09-04 to 06 | TEST decided.api.test.ts, filter-access.api.test.ts, filters.api.test.ts, summary-access.api.test.ts, summary.api.test.ts | PASS |
 | NFR-01 Authentication enforced | F-01, F-02, F-05 (SYS-03); F-09; 1 | AC-F01-09; AC-F02-01 to 02, 09; AC-F05-24; AC-F09-08 | TEST auth.api.test.ts, authorization.api.test.ts, static-ui.api.test.ts, summary-access.api.test.ts | PASS |
-| NFR-02 Authorization in the backend | F-02, F-03, F-04 (SYS-03); F-06; F-07; F-08; F-09; F-10; 1 | AC-F02-03 to 09, 12, 14; AC-F03-13; AC-F04-09 to 10, 27; AC-F06-04, 09, 12; AC-F07-08 to 10; AC-F08-07, 17; AC-F09-04; AC-F10-11 | TEST Navigation.test.tsx, authorization.api.test.ts, decided.api.test.ts, filter-access.api.test.ts, requests.api.test.ts, resubmission.api.test.ts, returns.api.test.ts, reviews.api.test.ts, route-policies.test.ts, second-approval-access.api.test.ts, summary-access.api.test.ts. AC-F10-11: AC-F10-11: the whole regression on the release candidate 93e3f29: server 261, client 129, end to end 39, none failed or skipped | PASS |
+| NFR-02 Authorization in the backend | F-02, F-03, F-04 (SYS-03); F-06; F-07; F-08; F-09; F-10; 1 | AC-F02-03 to 09, 12, 14; AC-F03-13; AC-F04-09 to 10, 27; AC-F06-04, 09, 12; AC-F07-08 to 10; AC-F08-07, 17; AC-F09-04; AC-F10-11 | TEST Navigation.test.tsx, authorization.api.test.ts, decided.api.test.ts, filter-access.api.test.ts, requests.api.test.ts, resubmission.api.test.ts, returns.api.test.ts, reviews.api.test.ts, route-policies.test.ts, second-approval-access.api.test.ts, summary-access.api.test.ts. AC-F10-11: the whole regression on the release candidate 93e3f29: server 261, client 129, end to end 39, none failed or skipped | PASS |
 | NFR-03 Password hashing | F-01, F-05; 1 | AC-F01-01; AC-F05-05, 07 | TEST auth.api.test.ts, seed.test.ts | PASS |
 | NFR-04 Session protection | F-01; F-10; 1 | AC-F01-01, 06, 10 to 12, 19, 21; AC-F10-10 | TEST AuthFlow.test.tsx, SignOutTabs.test.tsx, auth.api.test.ts, sign-out-tabs.spec.ts | PASS |
 | NFR-05 Sign-in throttle | F-01; F-10; 1 | AC-F01-05, 07 to 08, 16, 20; AC-F10-06 to 08, 12 | TEST Login.test.tsx, auth.api.test.ts, login-throttle.test.ts, throttle-shared.api.test.ts | PASS |
@@ -561,6 +562,17 @@ The table is generated from the acceptance criteria of section 1 and from the JS
 | NFR-11 Basic usability | F-01, F-03, F-04 (SYS-06); F-06; F-07; F-08; F-09; F-10; 1 | AC-F01-15; AC-F03-16, 18; AC-F04-17, 28 to 29; AC-F06-19, 21, 24 to 25, 27; AC-F07-17; AC-F08-11, 13, 18, 22; AC-F09-11 to 12; AC-F10-02, 09 | TEST Decided.test.tsx, DecisionPanel.test.tsx, ErrorPage.test.tsx, Login.test.tsx, MyRequests.test.tsx, MyRequestsFilters.test.tsx, NewRequest.test.tsx, Pager.test.tsx, ResubmitForm.test.tsx, ReturnPanel.test.tsx, SecondApproval.test.tsx, Summary.test.tsx, keyboard.spec.ts, return.spec.ts, reviews.spec.ts, search.spec.ts | PASS |
 | NFR-12 Accessibility (WCAG 2.1 AA) | F-10, SYS-06; 3 | AC-F10-01 to 02 | TEST accessibility.spec.ts, keyboard.spec.ts | PASS |
 | NFR-13 Responsiveness | F-10, SYS-06; 3 | AC-F10-03 to 04 | TEST layout.spec.ts | PASS |
-| NFR-14 Performance | F-10; 3 | AC-F10-05 | AC-F10-05: AC-F10-05: timing run on a temporary service with deploy/timing_check.py, not recorded yet | **INCOMPLETE** (0 of 1 pass) |
-| NFR-15 Operability | SYS-05; F-10; Lab 5 (Sprint 1 release) | AC-F10-11 | AC-F10-11: AC-F10-11: the whole regression on the release candidate 93e3f29: server 261, client 129, end to end 39, none failed or skipped. The smoke test of the deploy run of the final release: not run yet | **INCOMPLETE** (1 of 2 pass) |
+| NFR-14 Performance | F-10; 3 | AC-F10-05 | AC-F10-05: timing run on a temporary service with deploy/timing_check.py, not recorded yet | **INCOMPLETE** (0 of 1 pass) |
+| NFR-15 Operability | SYS-05; F-10; Lab 5 (Sprint 1 release) | AC-F10-11 | AC-F10-11: the whole regression on the release candidate 93e3f29: server 261, client 129, end to end 39, none failed or skipped. Deploy run 48737107155 of the release commit d93bac9: the smoke test passed /api/health, /api/ready, and /; revision approval-flow-00012-sgx serves the image tagged with that commit | PASS |
 | NFR-16 Cost | SYS-05; Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | Budget and instance limits shown in the console: not recorded yet | **INCOMPLETE** (0 of 1 pass) |
+
+### Checks on the deployed service after the release of PR #110
+
+Deploy run [48737107155](https://github.com/WirachatTH/cpe334-th044-p5-approval-flow/actions/runs/48737107155) passed: tests, end-to-end tests, image, migration, deploy, and smoke test. Revision `approval-flow-00012-sgx` serves 100 percent of the traffic with the image `sha256:c56ea060db1724dee74985640ed8cc132a4baae2ffe17a4ba83bfb4a76e7dd13` of commit `d93bac9`. The following was read from outside on 11 December at 14:37 (UTC+7).
+
+| Check | Requirement | Observed | Result |
+|---|---|---|---|
+| 1. Health and readiness | FR-12, NFR-15 | `/api/health` and `/api/ready` answered 200 | pass |
+| 2. No session | NFR-01 | My requests, the Review Inbox, the decided list, and the summary answered 401 | pass |
+| 3. Build | NFR-15 | The served script contains `d93bac9` | pass |
+| Not checked here | | Signing in: the smoke test skipped it (no smoke credentials are configured), and these checks did not sign in | |
