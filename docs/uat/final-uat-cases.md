@@ -1,16 +1,17 @@
 # Final Delivery: final user acceptance test (UAT) cases
 
-> Version 0.1 (Issue #107), 2026-12-11, for TH-019. It follows the format of the Lab 6 cases (`docs/labs/lab-06/uat-cases.md`, v0.4).
+> Version 0.2 (Issue #111), 2026-12-11, for TH-019. It follows the format of the Lab 6 cases (`docs/labs/lab-06/uat-cases.md`, v0.4).
 > Contains no secret: the demo password is given privately.
 > Expected results come from the contracts F-01 to F-10 and from the texts the client source actually shows
 > (checked in `client/src` on `staging` `3e5fec1`). Every expected text in quotation marks is exact.
-> **Before sending:** fill in the four `<…>` values of section 1 after the release, and run section 5 (our dry run).
+> The release under test is deployed (section 1). Our dry run on it is recorded in section 5.
 
 ## Version history
 
 | Version | Date | Author | Change | Reason |
 |---|---|---|---|---|
 | 0.1 | 2026-12-11 | WirachatTH | First draft: Sprint 1 journeys re-run where later sprints changed them (R-01 to R-08), new cases for F-06 to F-10 (N-01 to N-08), and the throttle last (N-09) | Final Delivery Part D: re-test the affected journeys on the final version |
+| 0.2 | 2026-12-11 | WirachatTH | Section 1: the deployed release (`v1.5.0-final`, `d93bac9`, revision `approval-flow-00012-sgx`); the test window and freeze from 15:00; KL-7 (a rare `500` when two decisions arrive together). No case changed | The release was deployed at 14:37, later than planned |
 
 ---
 
@@ -20,12 +21,12 @@
 |---|---|
 | Product | Approval Flow (TH-044_P5, Theme 5: Workflow & Approval System) |
 | Scope accepted for test | The whole product: F-01 to F-05 (Sprint 1), F-06 return and resubmission, F-07 second approval, F-08 filters, Decided and paging (Sprint 2), F-09 summary, F-10 accessibility, layout, sign-in limit, error page, and sign-out across tabs (Sprint 3) |
-| Release under test | Tag `v1.5.0-final`, commit `<commit>`, Cloud Run revision `<revision>`. The Login page and every signed-in screen show `Build <commit>` |
+| Release under test | Tag `v1.5.0-final`, commit `d93bac9`, Cloud Run revision `approval-flow-00012-sgx`, deployed on 2026-12-11 at 14:37 (UTC+7). The Login page and every signed-in screen show `Build d93bac9` |
 | Previous release you tested | `v1.1.0-lab5` (`21b7135`), in Lab 6 |
 | URL | `https://approval-flow-rdaxzekvca-as.a.run.app` |
 | Browser | A current Chrome, Edge, Firefox or Safari. Cases N-06 and N-07 need two tabs and a narrow window (or a phone) |
-| Test window | Friday 11 Dec 2026, 14:00 to 18:00 (UTC+7) |
-| Deployment freeze | We do not change the deployed revision from 14:00 to 18:00. If a critical defect forces a fix, we tell you the new build first, and you re-test only that case on it |
+| Test window | Friday 11 Dec 2026, from the handoff (about 15:00) to 18:00 (UTC+7). Priority 1 first |
+| Deployment freeze | We do not change the deployed revision from the handoff to 18:00. If a critical defect forces a fix, we tell you the new build first, and you re-test only that case on it |
 | How to report | The defect form of section 4.2, in the chat. For anything **critical** (section 1.4), message us at once |
 
 ### 1.1 Accounts (the shared password is given privately; it is never in this document)
@@ -61,6 +62,7 @@ All data is synthetic.
 | KL-4 | **Summary** with both dates empty counts all time; the page does not say so | Specified: F-09 §1.4 |
 | KL-5 | A request cannot be deleted, and the reviewer cannot be changed on resubmission | Specified: BR-13, BR-16 |
 | KL-6 | The Lab 6 limitation KL-1 (the sign-in limit counted per server instance) is **fixed**: the count is now shared. N-09 has no exception any more | F-10 part D |
+| KL-7 | When two reviewers decide the same request at the same moment, the second should be told "This request has already been decided." Once in about 280 automated runs it got "Something went wrong. Please try again." instead; nothing was changed by it, and it could not be repeated | Under investigation. If you see it in R-08, record it (time, build) as an observation; reloading shows the first decision |
 
 ### 1.4 Severity (how we will triage what you report)
 
@@ -371,7 +373,7 @@ Changed from Lab 6: the sixth attempt must **always** be refused now. If it is n
 | Date | |
 | Conditions and limitations | |
 
-## 5. Our dry run before the handoff (TH-044_P5, Friday 13:00 to 14:00)
+## 5. Our dry run before the handoff (TH-044_P5, Friday, on `d93bac9` before about 15:00)
 
 Run on the release itself, signed in, in a browser. A wrong expected text here would make TH-019 report a false defect.
 Do at least R-01, R-02 step 2, N-01 steps 2 to 7, N-02 steps 1 and 2, N-06 step 4, N-07 step 2, and N-09 on an
