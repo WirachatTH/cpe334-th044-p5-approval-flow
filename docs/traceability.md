@@ -497,7 +497,7 @@ as WirachatTH reported it.
 
 ## 12. Final Delivery: every requirement at the release candidate
 
-Release candidate `93e3f29`, 11 December 2026: the code of `staging` at `3e5fec1` with `main` merged back (#109, which changes no file). It was released to `main` by pull request #110 on 11 December as commit `d93bac9`, which differs from the candidate only by one added document (`docs/uat/final-uat-cases.md`).
+Release candidate `93e3f29`, 11 December 2026: the code of `staging` at `3e5fec1` with `main` merged back (#109, which changes no file). It was released to `main` by pull request #110 on 11 December as commit `d93bac9` (tag `v1.5.0-final`), which differs from the candidate only by one added document (`docs/uat/final-uat-cases.md`).
 
 | Suite | Command | Result |
 |---|---|---|
