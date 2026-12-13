@@ -8,7 +8,7 @@
 |---|---|
 | Feature ID | F-10 |
 | Sprint | 3 |
-| Status | Implemented: parts A and B (PR #102), the keyboard journey and the timing script (PR #105), part D (PR #106), parts E and F (PR #97). The timing measurement of `AC-F10-05` is still to be recorded (Draft → Agreed → Implemented → Verified) |
+| Status | Verified: parts A and B (PR #102), the keyboard journey and the timing script (PR #105), part D (PR #106), parts E and F (PR #97); the timing measurement of `AC-F10-05` was recorded on 13 December (Draft → Agreed → Implemented → Verified) |
 | Linked requirements | NFR-12, NFR-13, NFR-14; NFR-02, NFR-04, NFR-05, NFR-06, NFR-11, NFR-15 |
 | GitHub Issue | #84 (contract); #99 (parts A and B); #103 (keyboard journey, timing script); #104 (part D); #95 (parts E and F, which also closes #74) |
 | Author / reviewer | `Menelaus122` / `WirachatTH` |
@@ -25,6 +25,7 @@
 | 0.5 | 2026-12-10 | Menelaus122 | Part B in detail, before its tests: how the rows of a list look on a phone, and what is never broken across lines (§2.1). No AC changes. (v0.3 and v0.4 are the revisions of parts E and F, Issue #95.) | Start of Issue #99 | |
 | 0.6 | 2026-12-11 | Menelaus122 | Section 6: the completion evidence of parts A and B and of the keyboard journey, with the limitation named in the review of #102. No change to any AC or behaviour. | Issue #100 | |
 | 0.7 | 2026-12-11 | Menelaus122 | Status and section 6: the completion evidence of part D, and the run of the release candidate. No change to any AC or behaviour. | Issue #100 | |
+| 0.8 | 2026-12-13 | Menelaus122 | Status, section 5, and section 6: the timing measurement of `AC-F10-05` on a temporary Cloud Run service. No change to any AC or behaviour. | Issue #100 | |
 
 ---
 
@@ -175,9 +176,9 @@ shared store. No assertion is removed or loosened.
 
 The [Product Definition of Done](../sprint-1/README.md#product-definition-of-done) applies, plus:
 
-- [ ] All AC in section 3 have a passing automated test or the recorded measurement
+- [x] All AC in section 3 have a passing automated test or the recorded measurement
 - [x] TDD evidence: a failing test commit, then a passing implementation commit, for parts B, D, E, and F
-- [ ] The scan, layout, and timing results are kept with the release evidence
+- [x] The scan, layout, and timing results are kept with the release evidence
 
 ## 6. Completion evidence (fill in after implementation)
 
@@ -188,4 +189,4 @@ The [Product Definition of Done](../sprint-1/README.md#product-definition-of-don
 | Green commit(s) | Part D: `a5a3e9b`. Part B: `f99fbf4`. Parts E and F: `3b9f069` (CI run 48577913296: server 244, client 114, end to end 14 passed, 0 failed); `e92ed4f` (local: client 19 files, 122 passed) |
 | PR (author → reviewer) | #102 (parts A and B), #105 (keyboard journey, timing script), and #106 (part D), `Menelaus122` → `WirachatTH`; #97 (parts E and F), `WirachatTH` → `Menelaus122` |
 | Test run (command, commit, pass / fail / skip) | **Release candidate `93e3f29`, 11 December** (the code of `staging` at `3e5fec1`): server 33 files, **261 passed**; client 20 files, **129 passed**; end to end on an empty database **39 passed**; deploy script tests 14 OK; 0 failed, 0 skipped. Parts A and B at `f99fbf4`, 10 December: `npx playwright test` on an empty database **36 passed**, `npm test` in `client` **126 passed**. With the keyboard journey (`19c160d`): end to end **37 passed**. The final run of PR #97 is recorded in its description |
-| Known limitations | Part C: the timing measurement itself is not recorded yet. Part D: no cap on the number of e-mails within one window (contract §1.5); not tried with two Cloud Run instances. One local run of `TEST-F04-12` answered `500` once and could not be repeated (comment on #106). Parts A and B: accessibility is checked by the automated scan and the keyboard journey, not by a screen-reader user. Up to 640px the rows of a list are shown as blocks, and some browsers (Safari with VoiceOver) then no longer announce them as a table (review of #102). The error page is not among the scanned screens. Parts E and F: The error page covers rendering failures, not failures inside event handlers or after an `await` (those already show each screen's own error state). A browser without `BroadcastChannel` learns of a sign-out only on focus or when the tab becomes visible |
+| Known limitations | Part C: measured once, on 13 December, from Cloud Shell against a temporary service with one instance (p95: list 41 ms, detail 48 ms, submit 61 ms, decision 65 ms; 1,000 requests; the service was called with an identity token, so it was not public as the demo service is). Part D: no cap on the number of e-mails within one window (contract §1.5); not tried with two Cloud Run instances. One local run of `TEST-F04-12` answered `500` once and could not be repeated (comment on #106). Parts A and B: accessibility is checked by the automated scan and the keyboard journey, not by a screen-reader user. Up to 640px the rows of a list are shown as blocks, and some browsers (Safari with VoiceOver) then no longer announce them as a table (review of #102). The error page is not among the scanned screens. Parts E and F: The error page covers rendering failures, not failures inside event handlers or after an `await` (those already show each screen's own error state). A browser without `BroadcastChannel` learns of a sign-out only on focus or when the tab becomes visible |

@@ -3,8 +3,8 @@
 > **Project Deliverable 1, Part B: feature inventory.** The traceability table is in [`traceability.md`](traceability.md).
 > Every requirement in [`srs.md`](srs.md) belongs to one feature (section 1) or one cross-cutting responsibility
 > (section 2). The sprint allocation is explained in [`sprints/plan.md`](sprints/plan.md).
-> Status: F-01 to F-10 are implemented. The timing measurement of NFR-14, part of F-10, is still to be recorded; the
-> result of every requirement is in [`traceability.md`](traceability.md) section 12.
+> Status: F-01 to F-10 are implemented. The result of every requirement is in [`traceability.md`](traceability.md)
+> section 12.
 
 ## Version history
 
@@ -23,6 +23,7 @@
 | 0.11 | 2026-11-29 | Menelaus122 | The status line says what is implemented; the F-10 row names the decided sign-in count (D-17). | Issue #88: review of PR #85 |
 | 0.12 | 2026-12-10 | Menelaus122 | Section 3 records the change of BR-12 (#65), which was approved in November. | Issue #100 |
 | 0.13 | 2026-12-11 | Menelaus122 | The status line says that F-01 to F-10 are implemented. | Issue #100 |
+| 0.14 | 2026-12-13 | Menelaus122 | The status line no longer names the timing measurement of NFR-14 as open: it is recorded. | Issue #100 |
 
 ---
 
