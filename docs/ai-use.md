@@ -4,7 +4,7 @@
 > entries; the other member reviews them.
 > The rules for agents are in [`AGENTS.md`](../AGENTS.md) and [`CLAUDE.md`](../CLAUDE.md): AI use is declared here,
 > not in commit trailers or PR footers. Full prompt transcripts are not included.
-> Status: both members' entries written (15 Nov 2026). WirachatTH's entries were drafted with Claude Code and checked by WirachatTH. Menelaus122's review of these entries was AI-assisted. Menelaus122's entries were extended on 22 Nov 2026 to cover 15 to 22 Nov, and on 10 Dec 2026 to cover 23 Nov to 10 Dec.
+> Status: both members' entries written (15 Nov 2026). WirachatTH's entries were drafted with Claude Code and checked by WirachatTH. Menelaus122's review of these entries was AI-assisted. Menelaus122's entries were extended on 22 Nov 2026 to cover 15 to 22 Nov, and on 10 Dec 2026 to cover 23 Nov to 10 Dec. WirachatTH's entries were extended on 13 Dec 2026 to cover 16 Nov to 13 Dec; Menelaus122's session added WirachatTH's draft after comparing it with GitHub.
 
 ## How AI was used, in short
 
@@ -86,11 +86,13 @@
 
 - **Tool:** Claude Code, run by WirachatTH on their own computer, in this repository and in the folder that holds the course
   handouts. It was used for planning, for the GitHub commands I asked for, for reviewing the teammate's pull requests, and for
-  drafting documents. I did not use an AI tool to write the application code; that was written in the teammate's Claude Code
-  session (see their section).
+  drafting documents.
 - **My reviews were AI-assisted.** For each pull request, Claude Code read the diff, ran checks, and produced findings and a
   suggested review comment. I read the result again, decided what to post, and posted the comments and merged the pull requests
   myself. The AI did not approve or merge anything.
+- **Application code.** Most of it was written in the teammate's Claude Code session (see their section). The exception is
+  F-10 parts E and F (the error page and the sign-out across tabs, Issue #95, PR #97), where Claude Code in my session wrote
+  the contract revision, the failing tests, and the code, as separate commits.
 - **Secrets:** I did not give a password, token, key, or connection string to the AI tool.
 
 | Period | Tool | Task (Issue / PR) | How I verified the result |
@@ -101,6 +103,16 @@
 | 14 to 15 Nov | Claude Code | Reviews of the teammate's pull requests (#13, #14, #17 to #32, and #36 to #47): findings and suggested comments, with checks run in scratch folders (clean installs, type-checks, the tests that need no database, mutation checks, `npm audit`, the offline deploy-script tests, and `gh api` checks) | I read each finding and the evidence, posted the comments, and decided each merge. Results that needed the database or Google Cloud were not rechecked by me |
 | 15 Nov | Claude Code | Google Cloud help for Issue #1: a step list and a checklist to find out whether a Gmail can get the Free Trial (kept outside the repository) | Followed the Student Guide, Episode 1, and checked each step against it |
 | 15 Nov | Claude Code | The three-sprint plan, `docs/sprints/plan.md` (Issue #6, PR #48) | The allocation was checked with a script against `srs.md` and `features.md` (10 of 10 features agree on sprint and dependencies); reviewed by Menelaus122 in PR #48 |
+| 16 to 29 Nov | Claude Code | Reviews of the teammate's pull requests #61 to #92 (as in the second bullet above) | Posted by me on GitHub (22 Nov: #61; 26 Nov: #62, #66 to #69; 27 Nov: #66, #70, #72, #73, #77, #78; 28 Nov: #80, #82, #83, #85, #87; 29 Nov: #85, #89 to #92) |
+| 10 Dec | Claude Code | The plan for the Final Delivery: a read of the handout, an audit of the repository against Parts A to D (read-only, then with GitHub data), a ranked task list, and `final_delivery_plan.md` (outside the repository), which divides the work between us | I compared the audit with the repository and corrected one mistake of the AI (below); Menelaus122 agreed the scope and the tag in reply |
+| 10 Dec | Claude Code | Issue #95 (parts E and F), opened with `gh` at my request | Read the Issue on GitHub |
+| 10 Dec | Claude Code | F-10 parts E and F, PR #97: the contract (v0.3, v0.4), the failing tests (`ErrorPage.test.tsx`, `sign-out-tabs.spec.ts`, `SignOutTabs.test.tsx`), and the code (`ErrorPage.tsx`, `AuthContext.tsx`, `AppRoutes.tsx`), as separate commits; the branch was pushed and the draft PR opened at my request | CI run 48577313156 failed on the red commit for the intended reason, and runs 48577913296 and 48583786224 passed after it (the last: server 248, client 122, end to end 14); local client run 122 passed; reviewed and approved by Menelaus122, whose comment about a late answer after Log out led to a second red and green pair (`56aa6c7`, `e92ed4f`); Menelaus122 merged it |
+| 10 to 11 Dec | Claude Code | Reviews of the teammate's pull requests #94, #96, #101, #102, #105, #106, #109, and #110: the agent read the diffs and the tests, checked the migration order, simulated each merge into `staging` with `git merge-tree`, checked that the merge of #109 changes no file, and drafted the comments | I posted the reviews, approved, and merged them on GitHub myself |
+| 11 Dec | Claude Code | The final UAT cases for TH-019 (`docs/uat/final-uat-cases.md`, Issues #107 and #111, PRs #108 and #112), with every quoted screen text taken from `client/src` | Reviewed by Menelaus122, who found three errors (below); the text of the dry run was checked against my own screenshots |
+| 11 Dec | Claude Code | The tag `v1.5.0-final`, pushed at my request after the deploy run passed | `git ls-remote` showed that it points at `d93bac9`, the merge commit of #110, and the deploy run and the revision were read from GitHub |
+| 11 Dec | Claude Code | The step list for the live check and our dry run on `d93bac9`, and a reading of my screenshots | I ran every step in the browser and typed every password myself; the high count in the Summary was confirmed with My Requests ("Page 2 of 2", 21 requests) |
+| 11 Dec | Claude Code | The runsheet check and the script of the demonstration video | We recorded the video ourselves, both of us on camera; I checked the claims of the closing against the repository |
+| 13 Dec | Claude Code | The review of PR #113 (a request for changes, then an approval after the fix), and a check of the final PDF: the front page, the page numbers, the commit hashes, the counts, the video link | The findings were checked against GitHub before I posted them |
 
 ### AI mistakes caught, and how
 
@@ -109,3 +121,8 @@
 | A check on PR #37 that swaps in a deliberately unsafe file handler to see whether the path-traversal test fails did not change the file, so it proved nothing | The output still showed the original line, so I did not accept the "pass" | The check was redone and the test failed as it should |
 | A script that cross-checked the result table of PR #44 against the contracts matched 0 rows, because it split the table columns wrongly | The output said 0 rows for 108 acceptance criteria | The script was fixed, and it then matched 108 of 108 |
 | The AI told me not to enable "delete branch on merge" for the stacked pull requests, because it said deleting a base branch could close the dependent pull requests. It had not checked this: GitHub retargets them to the merged pull request's base branch | The teammate's review of PR #49, and then GitHub's documentation | The AI's original advice was fine and its retraction was wrong. The real problem in the stack was different: two pull requests were merged into an old branch after their base had already merged, and reached `staging` through PR #36 |
+| The first audit said that the independent UAT results were missing from the repository | I knew that TH-019's results were in the Lab 6 PDF | The audit was corrected: the results are in the PDF, not in the repository |
+| A first version of the end-to-end case (b) of `TEST-F10-10` asserted that "Ploy Srisawat" is absent from Mint's page, which can fail wrongly because Ploy can appear as a requester in Mint's inbox | Reading the case before the commit | Replaced by a check of the address, before the commit |
+| The final UAT cases listed NFR-09, NFR-10, and NFR-11 for N-08, and put F-08 in Sprint 2 | Review of PR #108 by Menelaus122, repeated in the review of #112 | Corrected to NFR-11, NFR-12, NFR-13 and Sprint 3 (v0.4) |
+| KL-7 of the UAT cases said "two reviewers" decide at once, and the first wording said "about 280 runs" and "nothing was changed", which the test run did not record | Review of PR #112 by Menelaus122, and a re-read of the comment of Menelaus122 on #106 | Reworded to what the run recorded (v0.4) |
+| The suggested review of PR #113 was an approval with two fixes | I decided that the review had to request changes, for an outdated count in the description and for the case version of TH-019 | Posted as a request for changes. The count was fixed. The second point was mistaken: the files of TH-019 show v0.1, as the record already said; the sentence was made more precise |
