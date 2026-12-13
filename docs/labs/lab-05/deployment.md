@@ -22,6 +22,7 @@
 | 0.8 | 2026-11-27 | Menelaus122 | Section 5: the CI workflow gains the job `e2e`, which runs the Playwright journeys on every pull request and before a deployment. | Issue #75 (Lab 7 retrospective action) |
 | 0.9 | 2026-11-27 | Menelaus122 | Section 6.2: the rollback exception of the Sprint 2 request states (SRS D-15). | Review of PR #73 |
 | 0.10 | 2026-11-29 | Menelaus122 | Section 6.3 lists the releases after Lab 5; the status line no longer says that the service has been deployed twice. | Issue #86 |
+| 0.11 | 2026-12-10 | Menelaus122 | Section 2: `TIMING_PASSWORD`, which the script of the timing run reads. | Issue #100 |
 
 ---
 
@@ -55,6 +56,7 @@
 | `API_PROXY_TARGET` | client dev server (Vite) | Where `/api` is proxied during local development (default `http://localhost:3000`) | No | `client/.env` (optional) | Not used: the API container serves the built client |
 | `VITE_GIT_SHA` | client build (Vite) | The commit the UI was built from, shown in the footer as `Build <first 7 characters>`. Read when the UI is built, not at run time. Unset, or not a hexadecimal commit, shows `Build dev` (F-05 v0.10) | No | unset (the footer says `Build dev`) | Build argument `GIT_SHA` of the `Dockerfile`; the deploy workflow passes the full commit SHA |
 | `CI` | client Playwright config | Set to a true value by GitHub Actions; Playwright then starts its own dev server | No | unset | Set by GitHub Actions |
+| `TIMING_PASSWORD` | `deploy/timing_check.py`, the timing run of NFR-14, which a team member runs against a temporary service | Password of the seeded accounts of that service; never printed | **Yes** | set in the shell for the run | Not stored |
 | `POSTGRES_USER` | Docker Compose (`db` service) | Database user of the local container (default `approval_flow`) | No | `.env` (git-ignored) | Not used: Cloud SQL |
 | `POSTGRES_PASSWORD` | Docker Compose (`db` service) | Password of the local database user; required | **Yes** | `.env` (git-ignored) | Not used: Cloud SQL |
 | `POSTGRES_DB` | Docker Compose (`db` service) | Database name of the local container (default `approval_flow`) | No | `.env` | Not used: Cloud SQL |
