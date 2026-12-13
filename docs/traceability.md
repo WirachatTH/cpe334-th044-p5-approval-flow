@@ -43,6 +43,7 @@
 | 0.29 | 2026-12-11 | Menelaus122 | Section 12 records the final acceptance test by TH-019 on `d93bac9`; the coverage gap of FR-13 to FR-18 and BR-16 to BR-18 (not yet tried by an independent tester) is closed. | The other team returned their results |
 | 0.30 | 2026-12-13 | Menelaus122 | NFR-08 and NFR-10 pass with checks of 13 December on `d93bac9` (section 12), so 50 of 52 requirements pass. NFR-14 gets a local supplementary timing and stays INCOMPLETE. | Issue #100 |
 | 0.31 | 2026-12-13 | Menelaus122 | NFR-14 passes with the timing run on a temporary Cloud Run service (section 12), so 51 of 52 requirements pass. NFR-16 records the limits read from the project and stays INCOMPLETE for the budget screen. | Issue #100 |
+| 0.32 | 2026-12-13 | Menelaus122 | NFR-16 passes with the budget screen captured beside the limits read from the project, so all 52 requirements pass. | Issue #100 |
 
 ---
 
@@ -106,7 +107,7 @@ How to read it:
 | NFR-13 Responsiveness | F-10, SYS-06 | 3 | AC-F10-03, AC-F10-04 | PASS at `93e3f29` (section 12) |
 | NFR-14 Performance | F-10 | 3 | AC-F10-05 | PASS at `d93bac9` (section 12) |
 | NFR-15 Operability | SYS-05; F-10 | Lab 5 (Sprint 1 release) | Lab 5 pipeline run (smoke test after every deploy) and the Cloud Run revision tag (C-06); Sprint 3 (F-10): AC-F10-11 | PASS at `d93bac9` (section 12) |
-| NFR-16 Cost | SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | INCOMPLETE (section 12) |
+| NFR-16 Cost | SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | PASS at `d93bac9` (section 12) |
 
 ## 2. Coverage gaps
 
@@ -114,7 +115,6 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 
 | Requirement | Gap | Plan |
 |---|---|---|
-| NFR-16 | The instance limits and the database tier were read from the project on 13 December. The budget screen was not captured again; the Lab 5 report shows it. | Capture the budget screen. |
 | NFR-11, NFR-12 | Accessibility is checked by an automated scan and by keyboard journeys, not by a screen-reader user. On a phone the rows of a list are shown as blocks, and some browsers then no longer announce them as a table. | Known limitation (F-10 contract, section 6). |
 
 Self-registration, password recovery, account administration, real payments, attachments, notifications, comments, delegation, single sign-on, and multiple organisations are excluded on purpose (SRS section 3.2), so they have no feature.
@@ -510,7 +510,7 @@ No test failed or was skipped.
 
 The table is generated from the acceptance criteria of section 1 and from the JSON reports of these runs, not typed. A requirement is PASS only when every criterion linked to it passes. INCOMPLETE says what is still to be recorded; nothing of it is claimed as passing.
 
-**52 requirements: 51 PASS, 1 INCOMPLETE** (NFR-16). NFR-08, NFR-10, and NFR-14 were recorded on 13 December on the release `d93bac9` (below).
+**52 requirements: 52 PASS.** NFR-08, NFR-10, NFR-14, and NFR-16 were recorded on 13 December on the release `d93bac9` (below).
 
 | Requirement | Feature, sprint | AC or target | Actual verification | Result at `93e3f29` |
 |---|---|---|---|---|
@@ -565,7 +565,7 @@ The table is generated from the acceptance criteria of section 1 and from the JS
 | NFR-13 Responsiveness | F-10, SYS-06; 3 | AC-F10-03 to 04 | TEST layout.spec.ts | PASS |
 | NFR-14 Performance | F-10; 3 | AC-F10-05 | AC-F10-05: 13 December, a temporary Cloud Run service from the release image with its own database, 1,000 requests, 50 calls each: p95 list 41 ms, detail 48 ms, submit 61 ms, decision 65 ms (section 12) | PASS |
 | NFR-15 Operability | SYS-05; F-10; Lab 5 (Sprint 1 release) | AC-F10-11 | AC-F10-11: the whole regression on the release candidate 93e3f29: server 261, client 129, end to end 39, none failed or skipped. Deploy run 48737107155 of the release commit d93bac9: the smoke test passed /api/health, /api/ready, and /; revision approval-flow-00012-sgx serves the image tagged with that commit | PASS |
-| NFR-16 Cost | SYS-05; Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | 13 December: Cloud Run maximum 3 instances and no minimum (0), Cloud SQL db-f1-micro, 10 GB, storage auto-increase off, read from the project; the budget screen was not captured again | **INCOMPLETE** (0 of 1 pass) |
+| NFR-16 Cost | SYS-05; Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | 13 December: Cloud Run maximum 3 instances and no minimum (0), Cloud SQL db-f1-micro, 10 GB, storage auto-increase off, read from the project; the alerts-only budget seen on the Budgets screen (section 12) | PASS |
 
 ### Checks on the deployed service after the release of PR #110
 
@@ -601,6 +601,6 @@ Run by an AI tool at Menelaus122's request; Menelaus122 put the demo password in
 | Fresh clone in containers | NFR-10 | 20:16 to 20:17: new clone from GitHub at `v1.5.0-final`, `.env` copied from `.env.example` with random passwords, `APP_PORT=3007`, `docker compose --profile app up --build`: all migrations applied, 5 accounts seeded, `/api/ready` and `/` answered 200, a seeded account signed in | pass |
 | Timing, supplementary | NFR-14 | 20:18: `deploy/timing_check.py` against that local stack with 1,000 requests, 50 calls each: p95 list 11 ms, detail 11 ms, submit 24 ms, decision 23 ms | not the target environment; NFR-14 stays INCOMPLETE |
 | Timing on Cloud Run | NFR-14 | 20:31 to 20:37, run by Menelaus122 in Cloud Shell: a temporary database, database user, job, and service from the release image `sha256:c56ea060…dd13`, called with the member's identity token (the service was not public), 1,000 requests made through the API, 50 calls each: p95 list 41 ms, detail 48 ms, submit 61 ms, decision 65 ms; limit 500 ms. The temporary resources were then deleted. The demo database was not written to | pass |
-| Cost limits | NFR-16 | 20:31, read with `gcloud`: service `approval-flow` maximum 3 instances and no minimum (0); instance `approval-flow-pg` `db-f1-micro`, 10 GB, storage auto-increase off. The budget list is not readable from that account | limits as required; budget not captured again |
+| Cost limits | NFR-16 | 20:31, read with `gcloud`: service `approval-flow` maximum 3 instances and no minimum (0); instance `approval-flow-pg` `db-f1-micro`, 10 GB, storage auto-increase off. 21:00, the Budgets screen: `CPE334-TH044-P5-alert`, project `CPE334 TH044-P5`, 15 November to 15 December, alerts at 10, 20, 50, and 90 percent, no spend cap (capture in the Final Delivery report) | pass |
 
 The earlier state of NFR-08 is the written record of those checks, not a copy of the rows taken before a redeploy.
