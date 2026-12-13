@@ -44,6 +44,7 @@
 | 0.30 | 2026-12-13 | Menelaus122 | NFR-08 and NFR-10 pass with checks of 13 December on `d93bac9` (section 12), so 50 of 52 requirements pass. NFR-14 gets a local supplementary timing and stays INCOMPLETE. | Issue #100 |
 | 0.31 | 2026-12-13 | Menelaus122 | NFR-14 passes with the timing run on a temporary Cloud Run service (section 12), so 51 of 52 requirements pass. NFR-16 records the limits read from the project and stays INCOMPLETE for the budget screen. | Issue #100 |
 | 0.32 | 2026-12-13 | Menelaus122 | NFR-16 passes with the budget screen captured beside the limits read from the project, so all 52 requirements pass. | Issue #100 |
+| 0.33 | 2026-12-13 | Menelaus122 | Section 12: which version of the cases TH-019 used and where that comes from; how the timing run called the private service, with its script and output; the header of the result column. No result changes. | Review of PR #113 |
 
 ---
 
@@ -512,7 +513,7 @@ The table is generated from the acceptance criteria of section 1 and from the JS
 
 **52 requirements: 52 PASS.** NFR-08, NFR-10, NFR-14, and NFR-16 were recorded on 13 December on the release `d93bac9` (below).
 
-| Requirement | Feature, sprint | AC or target | Actual verification | Result at `93e3f29` |
+| Requirement | Feature, sprint | AC or target | Actual verification | Result at `93e3f29` (NFR-08, -10, -14, -16: at `d93bac9`, 13 December) |
 |---|---|---|---|---|
 | FR-01 Sign in | F-01; 1 | AC-F01-01 to 06, 14 to 15 | TEST Login.test.tsx, auth.api.test.ts | PASS |
 | FR-02 Sign out | F-01; 1 | AC-F01-12 to 13, 18, 21 | TEST auth.api.test.ts, auth.spec.ts | PASS |
@@ -580,7 +581,7 @@ Deploy run [48737107155](https://github.com/WirachatTH/cpe334-th044-p5-approval-
 
 ### Final acceptance test by TH-019 on the final release
 
-TH-019 ran the cases of [`final-uat-cases.md`](uat/final-uat-cases.md), in the version of `d93bac9`, on build `d93bac9` on 11 December, 14:44 to 15:27 and 16:11 to 16:31 (UTC+7).
+TH-019 ran the cases of [`final-uat-cases.md`](uat/final-uat-cases.md) as they were at commit `d93bac9` (v0.1), which their README and execution record name, on build `d93bac9` on 11 December, 14:44 to 15:27 and 16:11 to 16:31 (UTC+7). v0.2 (`573a679`) was committed at 14:41 on the branch of #112; it fills in the release and the test window and adds KL-7, and changes no case step or expected result.
 
 | Item | As TH-019 reported it |
 |---|---|
@@ -600,7 +601,7 @@ Run by an AI tool at Menelaus122's request; Menelaus122 put the demo password in
 | Records from earlier releases | NFR-08 | 20:15, signed in once as Ploy, reading only, on build `d93bac9`: `REQ-000004` (made 16 November, left Submitted on revision `00003-l98`, approved after the redeploy), `REQ-000069` (27 November: Rejected, two history entries), `REQ-000072` to `REQ-000075` (29 November: statuses, amounts, and history as recorded in sections 10 and 11). All six were there and matched. The service was redeployed for five releases after the oldest of them was made | pass |
 | Fresh clone in containers | NFR-10 | 20:16 to 20:17: new clone from GitHub at `v1.5.0-final`, `.env` copied from `.env.example` with random passwords, `APP_PORT=3007`, `docker compose --profile app up --build`: all migrations applied, 5 accounts seeded, `/api/ready` and `/` answered 200, a seeded account signed in | pass |
 | Timing, supplementary | NFR-14 | 20:18: `deploy/timing_check.py` against that local stack with 1,000 requests, 50 calls each: p95 list 11 ms, detail 11 ms, submit 24 ms, decision 23 ms | not the target environment; NFR-14 stays INCOMPLETE |
-| Timing on Cloud Run | NFR-14 | 20:31 to 20:37, run by Menelaus122 in Cloud Shell: a temporary database, database user, job, and service from the release image `sha256:c56ea060…dd13`, called with the member's identity token (the service was not public), 1,000 requests made through the API, 50 calls each: p95 list 41 ms, detail 48 ms, submit 61 ms, decision 65 ms; limit 500 ms. The temporary resources were then deleted. The demo database was not written to | pass |
+| Timing on Cloud Run | NFR-14 | Finished 20:36, run by Menelaus122 in Cloud Shell: a temporary database, database user, job, and service from the release image `sha256:c56ea060…dd13`, 1,000 requests made through the API, 50 calls each: p95 list 41 ms, detail 48 ms, submit 61 ms, decision 65 ms; limit 500 ms. The temporary resources were then deleted. The demo database was not written to. The service was not public: a few lines of the Cloud Shell script added the member's identity token, as the header `X-Serverless-Authorization`, to each request of the unchanged `deploy/timing_check.py`, with no proxy, so the times include Cloud Run's check of the token. [Script and output](evidence/nfr14-cloud-run-2026-12-13.md) | pass |
 | Cost limits | NFR-16 | 20:31, read with `gcloud`: service `approval-flow` maximum 3 instances and no minimum (0); instance `approval-flow-pg` `db-f1-micro`, 10 GB, storage auto-increase off. 21:00, the Budgets screen: `CPE334-TH044-P5-alert`, project `CPE334 TH044-P5`, 15 November to 15 December, alerts at 10, 20, 50, and 90 percent, no spend cap (capture in the Final Delivery report) | pass |
 
 The earlier state of NFR-08 is the written record of those checks, not a copy of the rows taken before a redeploy.
