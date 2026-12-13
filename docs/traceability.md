@@ -41,6 +41,7 @@
 | 0.27 | 2026-12-11 | Menelaus122 | The new section 12 gives the result of every requirement at `93e3f29`, the release candidate of the Final Delivery; the status column of section 1 and the coverage gaps of section 2 follow it; section 3 records the change of BR-12 (#65). | Issue #100 |
 | 0.28 | 2026-12-11 | Menelaus122 | Section 12 records the release (`d93bac9`, revision `approval-flow-00012-sgx`) and the checks after it; NFR-15 passes with the deploy run, so 48 of 52 requirements pass. | The final release was deployed |
 | 0.29 | 2026-12-11 | Menelaus122 | Section 12 records the final acceptance test by TH-019 on `d93bac9`; the coverage gap of FR-13 to FR-18 and BR-16 to BR-18 (not yet tried by an independent tester) is closed. | The other team returned their results |
+| 0.30 | 2026-12-13 | Menelaus122 | NFR-08 and NFR-10 pass with checks of 13 December on `d93bac9` (section 12), so 50 of 52 requirements pass. NFR-14 gets a local supplementary timing and stays INCOMPLETE. | Issue #100 |
 
 ---
 
@@ -96,9 +97,9 @@ How to read it:
 | NFR-05 Sign-in throttle | F-01; F-10 | 1 | AC-F01-05, AC-F01-07, AC-F01-08, AC-F01-16, AC-F01-20; Sprint 3 (F-10): AC-F10-06, AC-F10-07, AC-F10-08, AC-F10-12 | PASS at `93e3f29` (section 12) |
 | NFR-06 Safe errors | F-01, F-02, F-05 (SYS-01); F-08; F-09; F-10 | 1 | AC-F01-04, AC-F02-05, AC-F02-10, AC-F02-13, AC-F02-15, AC-F05-10, AC-F05-24, AC-F05-25; Sprint 3 (F-08): AC-F08-06; Sprint 3 (F-09): AC-F09-07; Sprint 3 (F-10): AC-F10-09 | PASS at `93e3f29` (section 12) |
 | NFR-07 Database integrity | F-03, F-04 (SYS-04); F-06; F-07 | 1 | AC-F03-09, AC-F04-14; revised (#65): AC-F04-33; Sprint 2 (F-06): AC-F06-18; Sprint 2 (F-07): AC-F07-15, AC-F07-20 | PASS at `93e3f29` (section 12) |
-| NFR-08 Persistence | F-05, SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 check C-05: a request created before a restart and a redeploy is still there afterwards, with before and after evidence on the deployed service | INCOMPLETE (section 12) |
+| NFR-08 Persistence | F-05, SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 check C-05: a request created before a restart and a redeploy is still there afterwards, with before and after evidence on the deployed service | PASS at `d93bac9` (section 12) |
 | NFR-09 Configuration and secrets | F-05 (SYS-02) | 1 | AC-F05-03, AC-F05-04, AC-F05-05, AC-F05-06, AC-F05-18, AC-F05-20, AC-F05-21, AC-F05-22, AC-F05-27 | PASS at `93e3f29` (section 12) |
-| NFR-10 Reproducible build | F-05, SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 check C-03: a fresh clone builds, migrates, seeds, and answers 200 on `/api/ready` | INCOMPLETE (section 12) |
+| NFR-10 Reproducible build | F-05, SYS-05 | Lab 5 (Sprint 1 release) | Lab 5 check C-03: a fresh clone builds, migrates, seeds, and answers 200 on `/api/ready` | PASS at `d93bac9` (section 12) |
 | NFR-11 Basic usability | F-01, F-03, F-04 (SYS-06); F-06; F-07; F-08; F-09; F-10 | 1 | AC-F01-15, AC-F03-16, AC-F03-18, AC-F04-17; revised (#65): AC-F04-28, AC-F04-29; Sprint 2 (F-06): AC-F06-19, AC-F06-21, AC-F06-24, AC-F06-25, AC-F06-27; Sprint 2 (F-07): AC-F07-17; Sprint 3 (F-08): AC-F08-11, AC-F08-13, AC-F08-18, AC-F08-22; Sprint 3 (F-09): AC-F09-11, AC-F09-12; Sprint 3 (F-10): AC-F10-02, AC-F10-09 | PASS at `93e3f29` (section 12) |
 | NFR-12 Accessibility (WCAG 2.1 AA) | F-10, SYS-06 | 3 | AC-F10-01, AC-F10-02 | PASS at `93e3f29` (section 12) |
 | NFR-13 Responsiveness | F-10, SYS-06 | 3 | AC-F10-03, AC-F10-04 | PASS at `93e3f29` (section 12) |
@@ -113,7 +114,7 @@ Every requirement has a feature or responsibility and a sprint, so no requiremen
 | Requirement | Gap | Plan |
 |---|---|---|
 | NFR-14 | The timing run on a temporary deployed service (`AC-F10-05`) is not recorded. Its script is `deploy/timing_check.py`. | Run after the release and record the result. |
-| NFR-08, NFR-10, NFR-16 | They are checked on a fresh clone or on the deployed service, not by an automated test. The checks of Lab 5 passed (section 5); they are not yet repeated on the final release. | Repeat on the final release. |
+| NFR-16 | It is read in the cloud console, not by an automated test. The Lab 5 check covers the budget and the database tier; no console capture of the final release exists. | Capture the budget and the instance limits. |
 | NFR-11, NFR-12 | Accessibility is checked by an automated scan and by keyboard journeys, not by a screen-reader user. On a phone the rows of a list are shown as blocks, and some browsers then no longer announce them as a table. | Known limitation (F-10 contract, section 6). |
 
 Self-registration, password recovery, account administration, real payments, attachments, notifications, comments, delegation, single sign-on, and multiple organisations are excluded on purpose (SRS section 3.2), so they have no feature.
@@ -509,7 +510,7 @@ No test failed or was skipped.
 
 The table is generated from the acceptance criteria of section 1 and from the JSON reports of these runs, not typed. A requirement is PASS only when every criterion linked to it passes. INCOMPLETE says what is still to be recorded; nothing of it is claimed as passing.
 
-**52 requirements: 48 PASS, 4 INCOMPLETE** (NFR-08, NFR-10, NFR-14, NFR-16).
+**52 requirements: 50 PASS, 2 INCOMPLETE** (NFR-14, NFR-16). NFR-08 and NFR-10 were recorded on 13 December on the release `d93bac9` (below).
 
 | Requirement | Feature, sprint | AC or target | Actual verification | Result at `93e3f29` |
 |---|---|---|---|---|
@@ -556,13 +557,13 @@ The table is generated from the acceptance criteria of section 1 and from the JS
 | NFR-05 Sign-in throttle | F-01; F-10; 1 | AC-F01-05, 07 to 08, 16, 20; AC-F10-06 to 08, 12 | TEST Login.test.tsx, auth.api.test.ts, login-throttle.test.ts, throttle-shared.api.test.ts | PASS |
 | NFR-06 Safe errors | F-01, F-02, F-05 (SYS-01); F-08; F-09; F-10; 1 | AC-F01-04; AC-F02-05, 10, 13, 15; AC-F05-10, 24 to 25; AC-F08-06; AC-F09-07; AC-F10-09 | TEST ErrorPage.test.tsx, auth.api.test.ts, authorization.api.test.ts, errors.api.test.ts, filter-validation.api.test.ts, health.api.test.ts, static-ui.api.test.ts, summary-access.api.test.ts | PASS |
 | NFR-07 Database integrity | F-03, F-04 (SYS-04); F-06; F-07; 1 | AC-F03-09; AC-F04-14, 33; AC-F06-18; AC-F07-15, 20 | TEST request-constraints.db.test.ts, return-constraints.db.test.ts, second-approval-constraints.db.test.ts | PASS |
-| NFR-08 Persistence | F-05, SYS-05; Lab 5 (Sprint 1 release) | Lab 5 check C-05: a request created before a restart and a redeploy is still there afterwards, with before and after evidence on the deployed service | A request survives a restart or redeploy of the final release: not recorded yet | **INCOMPLETE** (0 of 1 pass) |
+| NFR-08 Persistence | F-05, SYS-05; Lab 5 (Sprint 1 release) | Lab 5 check C-05: a request created before a restart and a redeploy is still there afterwards, with before and after evidence on the deployed service | 13 December on the deployed release d93bac9: six requests made on 16 to 29 November, before many redeploys, were still there with the recorded values and history (section 12) | PASS |
 | NFR-09 Configuration and secrets | F-05 (SYS-02); 1 | AC-F05-03 to 06, 18, 20 to 22, 27 | TEST config.test.ts, seed.test.ts, static-ui.api.test.ts | PASS |
-| NFR-10 Reproducible build | F-05, SYS-05; Lab 5 (Sprint 1 release) | Lab 5 check C-03: a fresh clone builds, migrates, seeds, and answers 200 on `/api/ready` | A fresh clone of the final release builds and runs in containers: not recorded yet | **INCOMPLETE** (0 of 1 pass) |
+| NFR-10 Reproducible build | F-05, SYS-05; Lab 5 (Sprint 1 release) | Lab 5 check C-03: a fresh clone builds, migrates, seeds, and answers 200 on `/api/ready` | 13 December: a new clone of v1.5.0-final (d93bac9) from GitHub, .env copied from .env.example, docker compose --profile app up --build: migrations applied, 5 accounts seeded, /api/ready 200, sign-in 200 (section 12) | PASS |
 | NFR-11 Basic usability | F-01, F-03, F-04 (SYS-06); F-06; F-07; F-08; F-09; F-10; 1 | AC-F01-15; AC-F03-16, 18; AC-F04-17, 28 to 29; AC-F06-19, 21, 24 to 25, 27; AC-F07-17; AC-F08-11, 13, 18, 22; AC-F09-11 to 12; AC-F10-02, 09 | TEST Decided.test.tsx, DecisionPanel.test.tsx, ErrorPage.test.tsx, Login.test.tsx, MyRequests.test.tsx, MyRequestsFilters.test.tsx, NewRequest.test.tsx, Pager.test.tsx, ResubmitForm.test.tsx, ReturnPanel.test.tsx, SecondApproval.test.tsx, Summary.test.tsx, keyboard.spec.ts, return.spec.ts, reviews.spec.ts, search.spec.ts | PASS |
 | NFR-12 Accessibility (WCAG 2.1 AA) | F-10, SYS-06; 3 | AC-F10-01 to 02 | TEST accessibility.spec.ts, keyboard.spec.ts | PASS |
 | NFR-13 Responsiveness | F-10, SYS-06; 3 | AC-F10-03 to 04 | TEST layout.spec.ts | PASS |
-| NFR-14 Performance | F-10; 3 | AC-F10-05 | AC-F10-05: timing run on a temporary service with deploy/timing_check.py, not recorded yet | **INCOMPLETE** (0 of 1 pass) |
+| NFR-14 Performance | F-10; 3 | AC-F10-05 | AC-F10-05: timing run on a temporary deployed service not done; a local run of deploy/timing_check.py on v1.5.0-final in containers (13 December, 1,000 requests) had p95 of 11 to 24 ms, which is not the environment the target names (section 12) | **INCOMPLETE** (0 of 1 pass) |
 | NFR-15 Operability | SYS-05; F-10; Lab 5 (Sprint 1 release) | AC-F10-11 | AC-F10-11: the whole regression on the release candidate 93e3f29: server 261, client 129, end to end 39, none failed or skipped. Deploy run 48737107155 of the release commit d93bac9: the smoke test passed /api/health, /api/ready, and /; revision approval-flow-00012-sgx serves the image tagged with that commit | PASS |
 | NFR-16 Cost | SYS-05; Lab 5 (Sprint 1 release) | Lab 5 console screenshots: instance limits, database tier, budget | Budget and instance limits shown in the console: not recorded yet | **INCOMPLETE** (0 of 1 pass) |
 
@@ -589,3 +590,15 @@ TH-019 ran the cases of [`final-uat-cases.md`](uat/final-uat-cases.md), in the v
 | Decision | Accepted |
 
 Their execution record and 30 screenshots are kept by the team. We looked through the screenshots: they agree with the record, those of the application's pages show `Build d93bac9`, and none shows a password. We did not run the cases again.
+
+### Persistence and fresh clone on the final release (13 December)
+
+Run by an AI tool at Menelaus122's request; Menelaus122 put the demo password in a local file that the script read and did not print. Times are Thai time (UTC+7).
+
+| Check | Requirement | What was done | Result |
+|---|---|---|---|
+| Records from earlier releases | NFR-08 | 20:15, signed in once as Ploy, reading only, on build `d93bac9`: `REQ-000004` (made 16 November, left Submitted on revision `00003-l98`, approved after the redeploy), `REQ-000069` (27 November: Rejected, two history entries), `REQ-000072` to `REQ-000075` (29 November: statuses, amounts, and history as recorded in sections 10 and 11). All six were there and matched. The service was redeployed for five releases after the oldest of them was made | pass |
+| Fresh clone in containers | NFR-10 | 20:16 to 20:17: new clone from GitHub at `v1.5.0-final`, `.env` copied from `.env.example` with random passwords, `APP_PORT=3007`, `docker compose --profile app up --build`: all migrations applied, 5 accounts seeded, `/api/ready` and `/` answered 200, a seeded account signed in | pass |
+| Timing, supplementary | NFR-14 | 20:18: `deploy/timing_check.py` against that local stack with 1,000 requests, 50 calls each: p95 list 11 ms, detail 11 ms, submit 24 ms, decision 23 ms | not the target environment; NFR-14 stays INCOMPLETE |
+
+The earlier state of NFR-08 is the written record of those checks, not a copy of the rows taken before a redeploy.

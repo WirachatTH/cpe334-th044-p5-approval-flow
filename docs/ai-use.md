@@ -52,6 +52,7 @@
 | 11 Dec | Claude Code | Review of WirachatTH's pull request #112 (the final UAT cases v0.3, with the release and their dry run) | Claude Code compared the release data with the tag and the deploy log, one known limitation with my comment on #106, and another with the style sheet; it found a wrong time in a heading and a wrong sentence. I posted the approval myself; the cases were not run for this review |
 | 11 Dec | Claude Code | The acceptance testing of the other team's Sprint 3 product, which they asked us to do | The agent ran their test cases in a browser with Playwright scripts, using the shared test password that I put in a local file. The report to them says that an AI agent ran the steps, and leaves the acceptance decision to me |
 | 11 Dec | Claude Code | Checking the other team's acceptance test results for our product, and recording them (#100) | Claude Code read their record, looked through their 30 screenshots, and compared them with the record; the cases were not run again |
+| 13 Dec | Claude Code | The last checks of the final release and the assembly of the final PDF (#100) | The agent read six earlier requests on the live service (the member put the demo password in a local file that a script read and did not print), built a fresh clone of `v1.5.0-final` in containers, ran the timing script on that local stack, recorded the results, and assembled the PDF from the repository, the CI logs, and the other team's acceptance records. The members check the PDF before it is submitted |
 
 ### AI mistakes caught, and how
 
@@ -79,6 +80,7 @@
 | A new test approved a resubmitted request without naming its revision, so it could never pass | Running it | Fixed in its own `test` commit (`311fd16`) |
 | A new end-to-end test failed with a `TypeError` instead of an assertion, which does not show that it fails for the intended reason | Reading the red run | It checks the status of the answer first |
 | A local end-to-end run reached another project's container, which was using port 3000 | The error message was not one this application writes | The API of this project was run on another port |
+| In the acceptance test of the other team's product, the case about data after a restart was entered as passed on the report that they had restarted, when the operation the case names had not been done | The member asked what had really been restarted | The pass was withdrawn, and recorded only after the other team redeployed and gave both revisions |
 
 ## WirachatTH (Member A)
 
